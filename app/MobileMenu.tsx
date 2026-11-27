@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const items = [
-  ["Music", "#music"],
+  ["Music", "#salthick"],
   ["Master", "#master"],
   ["About", "#about"],
   ["Projects", "#projects"],

@@ -80,6 +80,31 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.match(homepage, /<h3>SOFIÁNIMA<\/h3>/);
     assert.match(homepage, /<h3>SOFIÁNIMA<\/h3><p>15 May 2026(?:<!-- -->)? \/ (?:<!-- -->)?Album<\/p>/);
 
+    const salthick = homepage.match(/<section\b[^>]* id="salthick"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(salthick, "SALTHICK feature should be rendered");
+    assert.ok(homepage.indexOf(salthick) < homepage.indexOf('id="music"'));
+    assert.match(salthick, /<h2 id="salthick-title">SALTHICK<\/h2>/);
+    assert.match(salthick, /Out now/);
+    assert.match(salthick, /Some places never leave us/);
+    assert.doesNotMatch(salthick, /midnight/i);
+    assert.match(salthick, /<time dateTime="2026-11-27">27 Nov 2026<\/time>/i);
+    assert.ok(salthick.includes('href="https://open.spotify.com/album/45YYfYYAmwaOqoaLSt8FE1"'));
+    assert.ok(salthick.includes('href="https://youtu.be/4fvTcTHSOD8"'));
+    assert.match(salthick, /Play official film/);
+    assert.doesNotMatch(salthick, /<iframe\b/);
+    const catalogue = homepage.match(/<section\b[^>]* id="releases"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(catalogue);
+    assert.equal([...catalogue.matchAll(/<h3>SALTHICK<\/h3>/g)].length, 1);
+    assert.ok(catalogue.indexOf("<h3>SALTHICK</h3>") < catalogue.indexOf("<h3>SOFIÁNIMA</h3>"));
+
+    for (const asset of ["/salthick-cover.webp", "/salthick-film.webp"]) {
+      assert.ok(salthick.includes(`src="${asset}"`));
+      const response = await fetch(`${baseUrl}${asset}`);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get("content-type"), "image/webp");
+      await response.body?.cancel();
+    }
+
     const robots = await (await fetch(`${baseUrl}/robots.txt`)).text();
     assert.match(robots, /Allow: \/Beatmaker_Cues\.html/);
     assert.match(robots, /Allow: \/Swiss-VJ\.html/);

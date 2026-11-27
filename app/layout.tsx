@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { salthick } from "@/lib/salthick";
 import "./globals.css";
 
 const siteUrl = "https://owae.ga";
@@ -61,6 +62,30 @@ const structuredData = {
         "https://open.spotify.com/artist/3CHA9jnHDxkhqaOvWoRWoJ",
         "https://www.instagram.com/owae.ga",
       ],
+    },
+    {
+      "@type": "MusicAlbum",
+      "@id": `${siteUrl}/#salthick`,
+      name: salthick.title,
+      description: salthick.description,
+      url: `${siteUrl}/#salthick`,
+      sameAs: [salthick.href],
+      albumReleaseType: "https://schema.org/SingleRelease",
+      datePublished: salthick.releaseDate,
+      image: `${siteUrl}${salthick.cover}`,
+      numTracks: 1,
+      byArtist: { "@id": `${siteUrl}/#carlos-abeijon-martinez` },
+      subjectOf: { "@id": `${siteUrl}/#salthick-film` },
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${siteUrl}/#salthick-film`,
+      name: salthick.film.title,
+      description: `The official film for ${salthick.title} by owae.ga, directed by ${salthick.film.director}.`,
+      thumbnailUrl: `${siteUrl}${salthick.film.poster}`,
+      uploadDate: salthick.film.uploadDate,
+      embedUrl: salthick.film.embedUrl,
+      url: salthick.film.href,
     },
     {
       "@type": "MusicAlbum",

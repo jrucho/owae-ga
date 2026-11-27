@@ -1,7 +1,11 @@
+import Image from "next/image";
 import MobileMenu from "./MobileMenu";
 import MasteringBlock from "./MasteringBlock";
 import DecayEngine from "./DecayEngine";
+import SalthickFilm from "./SalthickFilm";
+import salthickStyles from "./SalthickFeature.module.css";
 import { getLatestBooks, getLatestReleases } from "@/lib/feeds";
+import { salthick } from "@/lib/salthick";
 
 export const revalidate = 21600;
 
@@ -117,10 +121,14 @@ const ExternalArrow = () => (
 );
 
 export default async function Home() {
-  const [latestBooks, releases] = await Promise.all([
+  const [latestBooks, bandcampReleases] = await Promise.all([
     getLatestBooks(),
     getLatestReleases(),
   ]);
+  const releases = [
+    salthick,
+    ...bandcampReleases.filter((release) => release.title.trim().toUpperCase() !== salthick.title),
+  ];
 
   return (
     <>
@@ -130,7 +138,7 @@ export default async function Home() {
           <img src="/logo-owae.png" width="1000" height="1000" alt="owae.ga" />
         </a>
         <nav aria-label="Main navigation">
-          <a href="#music">Music</a>
+          <a href="#salthick">Music</a>
           <a href="#master">Master</a>
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
@@ -157,8 +165,8 @@ export default async function Home() {
             making, performing, and exploring.
           </p>
           <div className="hero-actions">
-            <a className="button button-acid" href={links.bandcamp} target="_blank" rel="noreferrer">
-              Listen to SOFIÁNIMA <ExternalArrow />
+            <a className="button button-acid" href="#salthick">
+              SALTHICK / Listen &amp; watch ↓
             </a>
             <a className="button button-line" href="#projects">
               Explore projects ↓
@@ -172,15 +180,54 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className={salthickStyles.section} id="salthick" aria-labelledby="salthick-title">
+        <header className={salthickStyles.heading}>
+          <p className="section-label">01 / CURRENT TRANSMISSION</p>
+          <p className={`section-label ${salthickStyles.status}`}>Out now</p>
+        </header>
+        <div className={salthickStyles.layout}>
+          <div className={salthickStyles.copy}>
+            <p className="section-label">OWAE.GA / Single + official film</p>
+            <h2 id="salthick-title">{salthick.title}</h2>
+            <p className={salthickStyles.intro}>{salthick.description}</p>
+            <a className={`button button-acid ${salthickStyles.listen}`} href={salthick.href} target="_blank" rel="noreferrer">
+              Listen on Spotify <ExternalArrow />
+            </a>
+          </div>
+          <figure className={salthickStyles.film} id="salthick-film">
+            <SalthickFilm />
+            <figcaption className={salthickStyles.filmCaption}>
+              <span>Directed by {salthick.film.director}</span>
+              <a href={salthick.film.href} target="_blank" rel="noreferrer">Watch on YouTube <ExternalArrow /></a>
+            </figcaption>
+          </figure>
+        </div>
+        <div className={salthickStyles.liner}>
+          <figure className={salthickStyles.single}>
+            <Image src={salthick.cover} width={640} height={640} alt="SALTHICK cover: a window in the weathered siding of a house" unoptimized />
+            <figcaption>
+              <p className="section-label">{salthick.kind} / <time dateTime={salthick.releaseDate}>{salthick.date}</time></p>
+              <p>From the forthcoming album <cite>DOME</cite>.</p>
+            </figcaption>
+          </figure>
+          <figure className={salthickStyles.note}>
+            <figcaption className="section-label">Artist note / OWAE.GA</figcaption>
+            <blockquote>
+              <p>“Some places never leave us.<br />This one became music.”</p>
+            </blockquote>
+          </figure>
+        </div>
+      </section>
+
       <section className="current-release" id="music" aria-labelledby="current-title">
-        <div className="section-label">01 / CURRENT TRANSMISSION</div>
+        <div className="section-label">ALBUM FEATURE</div>
         <div className="album-cover-wrap">
           <picture>
             <source srcSet="/sofianima-cover.avif" type="image/avif" />
             <source srcSet="/sofianima-cover.webp" type="image/webp" />
             <img src="/sofianima-cover.png" width="1200" height="1200" loading="lazy" alt="SOFIÁNIMA album cover" />
           </picture>
-          <span>New album / 15.05.2026</span>
+          <span>Album / 15.05.2026</span>
         </div>
         <div className="album-copy">
           <p className="kicker">Music / image / object</p>
@@ -333,7 +380,7 @@ export default async function Home() {
         <div className="releases-heading">
           <p className="section-label">06 / LATEST RELEASES</p>
           <h2 id="releases-title">THE<br />CATALOGUE.</h2>
-          <p>Recent owae.ga releases. Each cover opens its Bandcamp page.</p>
+          <p>Recent owae.ga releases on Bandcamp and Spotify.</p>
         </div>
         <div className="release-grid">
           {releases.map((release, index) => (
