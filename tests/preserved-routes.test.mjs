@@ -92,6 +92,18 @@ test("homepage live-tool links use preserved local routes", async () => {
   assert.doesNotMatch(page, /<span aria-hidden="true">↗<\/span>/);
 });
 
+test("Beatmaker Cues shows the ten pads on startup without waiting for media", async () => {
+  const html = await readFile(new URL("../public/Beatmaker_Cues.html", import.meta.url), "utf8");
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+
+  assert.ok(script);
+  assert.match(html, /id="cueButtons" role="group" aria-label="Cue buttons"/);
+  assert.match(script, /const cueState = \{ list: new Array\(10\)\.fill\(null\) \}/);
+  const boot = script.slice(script.lastIndexOf("(async function(){"));
+  assert.match(boot, /requestRenderCues\(true\);[\s\S]*await initMIDI\(\);[\s\S]*await loadYT\(\)/);
+  assert.doesNotThrow(() => new Function(script));
+});
+
 test("Swiss VJ includes its iPhone safeguards", async () => {
   const html = await readFile(new URL("../public/Swiss-VJ.html", import.meta.url), "utf8");
   const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
