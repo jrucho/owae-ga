@@ -8,7 +8,13 @@ export const salthick = {
   href: "https://open.spotify.com/album/45YYfYYAmwaOqoaLSt8FE1",
   film: {
     title: "SALTHICK — Official Film",
-    director: "Valentín Barreto",
+    director: {
+      name: "Valentín Barreto",
+      socials: [
+        { label: "Instagram", href: "https://www.instagram.com/carlosvalentinbarreto/" },
+        { label: "YouTube", href: "https://www.youtube.com/@valentinbarreto" },
+      ],
+    },
     poster: "/salthick-film.webp",
     href: "https://youtu.be/4fvTcTHSOD8",
     embedUrl: "https://www.youtube-nocookie.com/embed/4fvTcTHSOD8",

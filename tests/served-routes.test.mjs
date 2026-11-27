@@ -92,6 +92,11 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.ok(salthick.includes('href="https://youtu.be/4fvTcTHSOD8"'));
     assert.match(salthick, /Play official film/);
     assert.doesNotMatch(salthick, /<iframe\b/);
+    const directorCredit = salthick.match(/<details\b[^>]*>[\s\S]*?<\/details>/)?.[0];
+    assert.ok(directorCredit, "Director's links should be in a disclosure");
+    assert.match(directorCredit, /<summary>Valentín Barreto/);
+    assert.ok(directorCredit.includes('href="https://www.instagram.com/carlosvalentinbarreto/"'));
+    assert.ok(directorCredit.includes('href="https://www.youtube.com/@valentinbarreto"'));
     const catalogue = homepage.match(/<section\b[^>]* id="releases"[\s\S]*?<\/section>/)?.[0];
     assert.ok(catalogue);
     assert.equal([...catalogue.matchAll(/<h3>SALTHICK<\/h3>/g)].length, 1);

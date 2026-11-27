@@ -81,7 +81,12 @@ const structuredData = {
       "@type": "VideoObject",
       "@id": `${siteUrl}/#salthick-film`,
       name: salthick.film.title,
-      description: `The official film for ${salthick.title} by owae.ga, directed by ${salthick.film.director}.`,
+      description: `The official film for ${salthick.title} by owae.ga, directed by ${salthick.film.director.name}.`,
+      director: {
+        "@type": "Person",
+        name: salthick.film.director.name,
+        sameAs: salthick.film.director.socials.map(({ href }) => href),
+      },
       thumbnailUrl: `${siteUrl}${salthick.film.poster}`,
       uploadDate: salthick.film.uploadDate,
       embedUrl: salthick.film.embedUrl,

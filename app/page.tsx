@@ -2,6 +2,7 @@ import Image from "next/image";
 import MobileMenu from "./MobileMenu";
 import MasteringBlock from "./MasteringBlock";
 import DecayEngine from "./DecayEngine";
+import SalthickDirectorCredit from "./SalthickDirectorCredit";
 import SalthickFilm from "./SalthickFilm";
 import salthickStyles from "./SalthickFeature.module.css";
 import { getLatestBooks, getLatestReleases } from "@/lib/feeds";
@@ -197,7 +198,7 @@ export default async function Home() {
           <figure className={salthickStyles.film} id="salthick-film">
             <SalthickFilm />
             <figcaption className={salthickStyles.filmCaption}>
-              <span>Directed by {salthick.film.director}</span>
+              <SalthickDirectorCredit />
               <a href={salthick.film.href} target="_blank" rel="noreferrer">Watch on YouTube <ExternalArrow /></a>
             </figcaption>
           </figure>
