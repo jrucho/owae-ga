@@ -80,6 +80,34 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.match(homepage, /<h3>SOFIÁNIMA<\/h3>/);
     assert.match(homepage, /<h3>SOFIÁNIMA<\/h3><p>15 May 2026(?:<!-- -->)? \/ (?:<!-- -->)?Album<\/p>/);
 
+    const beatmakerStart = homepage.indexOf('id="beatmaker-cues"');
+    const masteringStart = homepage.indexOf('id="master"');
+    assert.ok(homepage.indexOf('id="play"') > -1 && homepage.indexOf('id="play"') < beatmakerStart);
+    assert.ok(beatmakerStart < masteringStart);
+    const beatmaker = homepage.slice(beatmakerStart, masteringStart);
+    assert.match(beatmaker, /href="#beatmaker-downloads"/);
+    assert.match(beatmaker, /href="\/Beatmaker_Cues\.html"/);
+    assert.match(beatmaker, /href="#beatmaker-studio-downloads"/);
+    const editionOrder = [...beatmaker.matchAll(/<article\b[^>]* id="beatmaker-(mobile|native|studio)-downloads"/g)].map(([, id]) => id);
+    assert.deepEqual(editionOrder, ["mobile", "native", "studio"]);
+    assert.match(beatmaker, /experimental desktop port of the Chrome extension/);
+    const screenshotSwitcher = beatmaker.match(/aria-label="Beatmaker Cues screenshot view"[\s\S]*?<\/div>/)?.[0];
+    assert.ok(screenshotSwitcher);
+    assert.deepEqual([...screenshotSwitcher.matchAll(/<button\b[^>]*>([^<]+)<\/button>/g)].map(([, label]) => label), [
+      "Portrait", "Landscape", "Desktop",
+    ]);
+    assert.match(beatmaker, /Standalone &amp; plug-ins/);
+    assert.match(beatmaker, /Sign with your own Apple team/);
+    const packageLinks = [...beatmaker.matchAll(/href="https:\/\/github\.com\/jrucho\/YT-Beatmaker-Cues-Desktop\/releases\/download\/v1\.0\.8\/([^"]+)"/g)]
+      .map(([, file]) => file)
+      .filter((file) => !file.startsWith("SHA256SUMS-"));
+    assert.equal(packageLinks.length, 17);
+    assert.equal(new Set(packageLinks).size, packageLinks.length);
+    assert.ok(packageLinks.every((file) => file.includes("1.0.8-r2")));
+    assert.ok(packageLinks.includes("Beatmaker-Cues-1.0.8-r2-iOS-unsigned.ipa"));
+    assert.ok(packageLinks.includes("Beatmaker-Cues-Plugin-Xcode-1.0.8-r2.zip"));
+    assert.ok(packageLinks.includes("Beatmaker-Cues-1.0.8-r2-Android-arm64.apk"));
+
     const salthick = homepage.match(/<section\b[^>]* id="salthick"[\s\S]*?<\/section>/)?.[0];
     assert.ok(salthick, "SALTHICK feature should be rendered");
     assert.ok(homepage.indexOf(salthick) < homepage.indexOf('id="music"'));
@@ -105,8 +133,12 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.equal(catalogueLinks[0], "https://owaega.bandcamp.com/track/salthick");
     assert.ok(catalogueLinks.every((href) => new URL(href).origin === "https://owaega.bandcamp.com"));
 
-    for (const asset of ["/salthick-cover.webp", "/salthick-film.webp"]) {
-      assert.ok(salthick.includes(`src="${asset}"`));
+    const images = [
+      "/salthick-cover.webp", "/salthick-film.webp",
+      "/beatmaker-cues/portrait.webp", "/beatmaker-cues/landscape.webp", "/beatmaker-cues/desktop.webp",
+    ];
+    for (const asset of images) {
+      if (asset.startsWith("/salthick-")) assert.ok(salthick.includes(`src="${asset}"`));
       const response = await fetch(`${baseUrl}${asset}`);
       assert.equal(response.status, 200);
       assert.equal(response.headers.get("content-type"), "image/webp");

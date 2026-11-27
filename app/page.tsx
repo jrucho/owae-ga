@@ -2,6 +2,7 @@ import Image from "next/image";
 import MobileMenu from "./MobileMenu";
 import MasteringBlock from "./MasteringBlock";
 import DecayEngine from "./DecayEngine";
+import BeatmakerCues from "./BeatmakerCues";
 import SalthickDirectorCredit from "./SalthickDirectorCredit";
 import SalthickFilm from "./SalthickFilm";
 import salthickStyles from "./SalthickFeature.module.css";
@@ -327,6 +328,8 @@ export default async function Home() {
           </div>
         </a>
       </section>
+
+      <BeatmakerCues />
 
       <MasteringBlock />
 
