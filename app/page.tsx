@@ -51,6 +51,7 @@ const projects = [
   {
     index: "04",
     name: "Epoch Writer",
+    anchor: "epoch-writer",
     kind: "Writing tool",
     description:
       "A distraction-free browser writing environment built around focus, rhythm, and long-form work.",
@@ -317,7 +318,7 @@ export default async function Home() {
             <span>Open full instrument <ExternalArrow /></span>
           </div>
         </a>
-        <a className="live-tool swiss-vj" href="/Swiss-VJ.html" target="_blank" rel="noreferrer">
+        <a className="live-tool swiss-vj" id="swiss-vj" href="/Swiss-VJ.html" target="_blank" rel="noreferrer">
           <div className="tool-visual vj-visual" aria-hidden="true">
             <i /><i /><i />
           </div>
@@ -348,12 +349,12 @@ export default async function Home() {
             experimentation. Each project explores a different way of making,
             performing, presenting, or experiencing creative work.
           </p>
-          <div className="practice-tags" aria-label="Areas of practice">
-            <span>Music releases</span>
-            <span>Live visuals</span>
-            <span>Writing tools</span>
-            <span>Browser instruments</span>
-          </div>
+          <nav className="practice-tags" aria-label="Areas of practice">
+            <a href="#releases">Music releases <span aria-hidden="true">→</span></a>
+            <a href="#swiss-vj">Live visuals <span aria-hidden="true">→</span></a>
+            <a href="#epoch-writer">Writing tools <span aria-hidden="true">→</span></a>
+            <a href="#play">Browser instruments <span aria-hidden="true">→</span></a>
+          </nav>
         </div>
       </section>
 
@@ -365,7 +366,7 @@ export default async function Home() {
         </div>
         <div className="project-grid">
           {projects.map((project) => (
-            <a className="project-card" href={project.href} target="_blank" rel="noreferrer" key={project.name}>
+            <a className="project-card" id={project.anchor} href={project.href} target="_blank" rel="noreferrer" key={project.name}>
               <div className="project-meta">
                 <span>{project.index}</span>
                 <span>{project.kind}</span>

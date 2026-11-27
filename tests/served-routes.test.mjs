@@ -80,6 +80,12 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.match(homepage, /<h3>SOFIÁNIMA<\/h3>/);
     assert.match(homepage, /<h3>SOFIÁNIMA<\/h3><p>15 May 2026(?:<!-- -->)? \/ (?:<!-- -->)?Album<\/p>/);
 
+    const practiceNav = homepage.match(/<nav\b[^>]* aria-label="Areas of practice"[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(practiceNav);
+    const practiceTargets = [...practiceNav.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id);
+    assert.deepEqual(practiceTargets, ["releases", "swiss-vj", "epoch-writer", "play"]);
+    assert.ok(practiceTargets.every((id) => homepage.includes(`id="${id}"`)));
+
     const beatmakerStart = homepage.indexOf('id="beatmaker-cues"');
     const masteringStart = homepage.indexOf('id="master"');
     assert.ok(homepage.indexOf('id="play"') > -1 && homepage.indexOf('id="play"') < beatmakerStart);
@@ -96,6 +102,12 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.deepEqual([...screenshotSwitcher.matchAll(/<button\b[^>]*>([^<]+)<\/button>/g)].map(([, label]) => label), [
       "Portrait", "Landscape", "Desktop",
     ]);
+    const screenSwitcher = beatmaker.match(/aria-label="Beatmaker Cues mobile screens"[\s\S]*?<\/div>/)?.[0];
+    assert.ok(screenSwitcher);
+    assert.deepEqual([...screenSwitcher.matchAll(/<button\b[^>]*>([^<]+)<\/button>/g)].map(([, label]) => label), [
+      "Home", "Search", "Library", "Cues",
+    ]);
+    assert.match(screenSwitcher, /<button\b[^>]*aria-pressed="true"[^>]*>Cues<\/button>/);
     assert.match(beatmaker, /Standalone &amp; plug-ins/);
     assert.match(beatmaker, /Sign with your own Apple team/);
     const packageLinks = [...beatmaker.matchAll(/href="https:\/\/github\.com\/jrucho\/YT-Beatmaker-Cues-Desktop\/releases\/download\/v1\.0\.8\/([^"]+)"/g)]
@@ -136,6 +148,8 @@ test("serves the homepage and every preserved legacy route", async () => {
     const images = [
       "/salthick-cover.webp", "/salthick-film.webp",
       "/beatmaker-cues/portrait.webp", "/beatmaker-cues/landscape.webp", "/beatmaker-cues/desktop.webp",
+      "/beatmaker-cues/portrait-home.webp", "/beatmaker-cues/portrait-search.webp", "/beatmaker-cues/portrait-library.webp",
+      "/beatmaker-cues/landscape-home.webp", "/beatmaker-cues/landscape-search.webp", "/beatmaker-cues/landscape-library.webp",
     ];
     for (const asset of images) {
       if (asset.startsWith("/salthick-")) assert.ok(salthick.includes(`src="${asset}"`));

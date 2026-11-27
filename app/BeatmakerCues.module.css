@@ -12,10 +12,10 @@
 
 .preview { container-type: inline-size; justify-self: center; width: 100%; min-width: 0; margin: 0; }
 .previewStage { --landscape-height: calc(100cqi * 1395 / 2000); --preview-height: var(--landscape-height); display: grid; place-items: end center; height: var(--preview-height); }
-.imageTrigger { display: block; width: 100%; padding: 0; outline: 1px solid var(--line); outline-offset: -1px; color: var(--acid); cursor: zoom-in; }
+.imageTrigger { --shown-ratio: var(--landscape-ratio); display: block; width: min(100%, calc(var(--preview-height) * var(--shown-ratio))); padding: 0; outline: 1px solid var(--line); outline-offset: -1px; color: var(--acid); cursor: zoom-in; }
 .imageTrigger:focus-visible { outline: 2px solid var(--acid); outline-offset: 4px; }
-.preview[data-view="auto"] .imageTrigger, .preview[data-view="portrait"] .imageTrigger { width: calc(var(--preview-height) * 1040 / 1932); }
-.preview[data-view="desktop"] .imageTrigger { max-width: 760px; }
+.preview[data-view="auto"] .imageTrigger, .preview[data-view="portrait"] .imageTrigger { --shown-ratio: var(--portrait-ratio); }
+.preview[data-view="desktop"] .imageTrigger { --shown-ratio: var(--desktop-ratio); max-width: 760px; }
 .imageTrigger picture { display: block; }
 .imageTrigger img { display: block; width: 100%; height: auto; }
 .switcher { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 420px); margin: 12px auto 0; border: 1px solid var(--line); }
@@ -24,10 +24,18 @@
 .switcher button:hover { color: var(--acid); }
 .switcher button[aria-pressed="true"] { background: var(--acid); color: var(--ink); }
 .switcher button:focus-visible { outline-offset: -4px; }
+.screenControls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 420px); margin: 0 auto; border: 1px solid var(--line); border-top: 0; }
+.screenControls button, .screenControls a { min-height: 44px; padding: 8px 5px; color: var(--muted); font-size: 10px; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; }
+.screenControls button { cursor: pointer; }
+.screenControls button + button { border-left: 1px solid var(--line); }
+.screenControls button[aria-pressed="true"] { background: #25291b; color: var(--acid); font-weight: 800; }
+.screenControls a { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 9px; }
+.screenControls button:hover, .screenControls a:hover { color: var(--acid); }
+.screenControls button:focus-visible, .screenControls a:focus-visible { outline-offset: -4px; color: var(--acid); }
 .previewCaption { margin-top: 10px; text-align: center; }
-.dialog { --image-ratio: 1.4337; width: min(1800px, calc(100vw - 20px), max(240px, calc((100dvh - 155px) * var(--image-ratio) + 30px))); max-height: calc(100dvh - 20px); margin: auto; padding: 14px; border: 1px solid var(--line); background: var(--ink); color: var(--paper); overflow: auto; }
-.dialog[data-view="portrait"] { --image-ratio: .5383; }
-.dialog[data-view="desktop"] { --image-ratio: 1.5855; }
+.dialog { --image-ratio: var(--landscape-ratio); width: min(1800px, calc(100vw - 20px), max(240px, calc((100dvh - 155px) * var(--image-ratio) + 30px))); max-height: calc(100dvh - 20px); margin: auto; padding: 14px; border: 1px solid var(--line); background: var(--ink); color: var(--paper); overflow: auto; }
+.dialog[data-view="portrait"] { --image-ratio: var(--portrait-ratio); }
+.dialog[data-view="desktop"] { --image-ratio: var(--desktop-ratio); }
 .dialog::backdrop { background: rgba(0,0,0,.9); }
 .dialogBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .dialogBar p, .dialog > a { color: var(--acid); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
@@ -88,7 +96,7 @@
 }
 
 @media (min-width: 761px), (orientation: landscape) and (min-width: 600px) {
-  .preview[data-view="auto"] .imageTrigger { width: 100%; }
+  .preview[data-view="auto"] .imageTrigger { --shown-ratio: var(--landscape-ratio); }
 }
 
 @media (max-width: 760px) and (orientation: portrait) {
