@@ -12,7 +12,7 @@ export const salthick = {
       name: "Valentín Barreto",
       socials: [
         { label: "Instagram", href: "https://www.instagram.com/carlosvalentinbarreto/" },
-        { label: "YouTube", href: "https://www.youtube.com/@valentinbarreto" },
+        { label: "YouTube", href: "https://www.youtube.com/@valentinbarreto." },
       ],
     },
     poster: "/salthick-film.webp",
