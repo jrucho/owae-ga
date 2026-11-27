@@ -5,7 +5,8 @@ export const salthick = {
   releaseDate: "2026-11-27",
   kind: "Single",
   cover: "/salthick-cover.webp",
-  href: "https://open.spotify.com/album/45YYfYYAmwaOqoaLSt8FE1",
+  spotify: "https://open.spotify.com/album/45YYfYYAmwaOqoaLSt8FE1",
+  bandcamp: "https://owaega.bandcamp.com/track/salthick",
   film: {
     title: "SALTHICK — Official Film",
     director: {

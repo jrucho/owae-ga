@@ -101,6 +101,9 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.ok(catalogue);
     assert.equal([...catalogue.matchAll(/<h3>SALTHICK<\/h3>/g)].length, 1);
     assert.ok(catalogue.indexOf("<h3>SALTHICK</h3>") < catalogue.indexOf("<h3>SOFIÁNIMA</h3>"));
+    const catalogueLinks = [...catalogue.matchAll(/<a\b[^>]* href="([^"]+)"/g)].map(([, href]) => href);
+    assert.equal(catalogueLinks[0], "https://owaega.bandcamp.com/track/salthick");
+    assert.ok(catalogueLinks.every((href) => new URL(href).origin === "https://owaega.bandcamp.com"));
 
     for (const asset of ["/salthick-cover.webp", "/salthick-film.webp"]) {
       assert.ok(salthick.includes(`src="${asset}"`));

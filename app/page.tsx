@@ -127,7 +127,7 @@ export default async function Home() {
     getLatestReleases(),
   ]);
   const releases = [
-    salthick,
+    { ...salthick, href: salthick.bandcamp },
     ...bandcampReleases.filter((release) => release.title.trim().toUpperCase() !== salthick.title),
   ];
 
@@ -191,7 +191,7 @@ export default async function Home() {
             <p className="section-label">OWAE.GA / Single + official film</p>
             <h2 id="salthick-title">{salthick.title}</h2>
             <p className={salthickStyles.intro}>{salthick.description}</p>
-            <a className={`button button-acid ${salthickStyles.listen}`} href={salthick.href} target="_blank" rel="noreferrer">
+            <a className={`button button-acid ${salthickStyles.listen}`} href={salthick.spotify} target="_blank" rel="noreferrer">
               Listen on Spotify <ExternalArrow />
             </a>
           </div>
@@ -381,7 +381,7 @@ export default async function Home() {
         <div className="releases-heading">
           <p className="section-label">06 / LATEST RELEASES</p>
           <h2 id="releases-title">THE<br />CATALOGUE.</h2>
-          <p>Recent owae.ga releases on Bandcamp and Spotify.</p>
+          <p>Recent owae.ga releases. Each cover opens its Bandcamp page.</p>
         </div>
         <div className="release-grid">
           {releases.map((release, index) => (

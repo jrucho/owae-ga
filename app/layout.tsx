@@ -69,7 +69,7 @@ const structuredData = {
       name: salthick.title,
       description: salthick.description,
       url: `${siteUrl}/#salthick`,
-      sameAs: [salthick.href],
+      sameAs: [salthick.spotify, salthick.bandcamp],
       albumReleaseType: "https://schema.org/SingleRelease",
       datePublished: salthick.releaseDate,
       image: `${siteUrl}${salthick.cover}`,
