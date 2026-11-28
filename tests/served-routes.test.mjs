@@ -93,27 +93,30 @@ test("serves the homepage and every preserved legacy route", async () => {
     const beatmaker = homepage.slice(beatmakerStart, masteringStart);
     assert.match(beatmaker, /href="#beatmaker-downloads"/);
     assert.match(beatmaker, /href="\/Beatmaker_Cues\.html"/);
-    assert.match(beatmaker, /href="#beatmaker-studio-downloads"/);
     const editionOrder = [...beatmaker.matchAll(/<article\b[^>]* id="beatmaker-(mobile|native|studio)-downloads"/g)].map(([, id]) => id);
-    assert.deepEqual(editionOrder, ["mobile", "native", "studio"]);
-    assert.match(beatmaker, /experimental desktop port of the Chrome extension/);
-    const screenshotSwitcher = beatmaker.match(/aria-label="Beatmaker Cues screenshot view"[\s\S]*?<\/div>/)?.[0];
-    assert.ok(screenshotSwitcher);
-    assert.deepEqual([...screenshotSwitcher.matchAll(/<button\b[^>]*>([^<]+)<\/button>/g)].map(([, label]) => label), [
-      "Portrait", "Landscape", "Desktop",
-    ]);
-    const screenSwitcher = beatmaker.match(/aria-label="Beatmaker Cues mobile screens"[\s\S]*?<\/div>/)?.[0];
-    assert.ok(screenSwitcher);
-    assert.deepEqual([...screenSwitcher.matchAll(/<button\b[^>]*>([^<]+)<\/button>/g)].map(([, label]) => label), [
-      "Home", "Search", "Library", "Cues",
-    ]);
-    assert.match(screenSwitcher, /<button\b[^>]*aria-pressed="true"[^>]*>Cues<\/button>/);
+    assert.deepEqual(editionOrder, ["native", "mobile"]);
+    const studioLinks = beatmaker.match(/<a\b[^>]* href="https:\/\/github\.com\/jrucho\/YT-Beatmaker-Cues-Desktop\/blob\/[a-f0-9]+\/docs\/downloads-1\.0\.8-r2\.md#full-desktop-studio"[^>]*>[\s\S]*?<\/a>/g);
+    assert.equal(studioLinks?.length, 1);
+    assert.match(studioLinks[0], /<strong>Full Desktop Studio /);
+    assert.match(studioLinks[0], /Experimental Chrome extension port/);
+    assert.ok(beatmaker.indexOf(studioLinks[0]) > beatmaker.indexOf('id="beatmaker-mobile-downloads"'));
+    assert.doesNotMatch(beatmaker, /desktop\.webp/);
+    const cuePreview = beatmaker.match(/<button\b[^>]* aria-label="Enlarge Beatmaker Cues: Cues \/ Landscape"[\s\S]*?<\/button>/)?.[0];
+    assert.ok(cuePreview);
+    assert.match(cuePreview, /<img\b[^>]*src="\/beatmaker-cues\/landscape\.webp"/);
+    const caption = beatmaker.match(/<figcaption\b[^>]*>[\s\S]*?<\/figcaption>/)?.[0];
+    assert.ok(caption);
+    assert.match(caption, /Cues · 1\/4/);
+    assert.equal([...caption.matchAll(/<button\b/g)].length, 2);
+    assert.match(caption, /aria-label="Next screenshot"/);
+    assert.match(caption, /Portrait(?:<!-- -->)? view/);
+    assert.doesNotMatch(beatmaker, /Beatmaker Cues (?:screenshot view|mobile screens)/);
     assert.match(beatmaker, /Standalone &amp; plug-ins/);
     assert.match(beatmaker, /Sign with your own Apple team/);
     const packageLinks = [...beatmaker.matchAll(/href="https:\/\/github\.com\/jrucho\/YT-Beatmaker-Cues-Desktop\/releases\/download\/v1\.0\.8\/([^"]+)"/g)]
       .map(([, file]) => file)
       .filter((file) => !file.startsWith("SHA256SUMS-"));
-    assert.equal(packageLinks.length, 17);
+    assert.equal(packageLinks.length, 10);
     assert.equal(new Set(packageLinks).size, packageLinks.length);
     assert.ok(packageLinks.every((file) => file.includes("1.0.8-r2")));
     assert.ok(packageLinks.includes("Beatmaker-Cues-1.0.8-r2-iOS-unsigned.ipa"));
@@ -147,7 +150,7 @@ test("serves the homepage and every preserved legacy route", async () => {
 
     const images = [
       "/salthick-cover.webp", "/salthick-film.webp",
-      "/beatmaker-cues/portrait.webp", "/beatmaker-cues/landscape.webp", "/beatmaker-cues/desktop.webp",
+      "/beatmaker-cues/portrait.webp", "/beatmaker-cues/landscape.webp",
       "/beatmaker-cues/portrait-home.webp", "/beatmaker-cues/portrait-search.webp", "/beatmaker-cues/portrait-library.webp",
       "/beatmaker-cues/landscape-home.webp", "/beatmaker-cues/landscape-search.webp", "/beatmaker-cues/landscape-library.webp",
     ];
