@@ -123,6 +123,20 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.ok(packageLinks.includes("Beatmaker-Cues-Plugin-Xcode-1.0.8-r2.zip"));
     assert.ok(packageLinks.includes("Beatmaker-Cues-1.0.8-r2-Android-arm64.apk"));
 
+    const owaeMasterStart = homepage.indexOf('id="owae-master"');
+    const aboutStart = homepage.indexOf('id="about"');
+    assert.ok(masteringStart < owaeMasterStart && owaeMasterStart < aboutStart);
+    const owaeMaster = homepage.slice(owaeMasterStart, aboutStart);
+    assert.match(owaeMaster, /v(?:<!-- -->)?1\.4\.0(?:<!-- -->)? \/ Public beta/);
+    assert.match(owaeMaster, /id="owae-master-requirements">Apple Silicon · macOS 14 or later/);
+    assert.match(owaeMaster, /ad hoc signed, not notarized/);
+    const masterDownloads = [...owaeMaster.matchAll(/href="https:\/\/github\.com\/jrucho\/owae-master-downloads\/releases\/download\/v1\.4\.0\/([^"]+)"/g)]
+      .map(([, file]) => file);
+    assert.deepEqual(masterDownloads, ["OWAE-Master.zip", "OWAE-Master-VST3.zip", "SHA256SUMS.txt"]);
+    assert.match(owaeMaster, /href="https:\/\/github\.com\/jrucho\/owae-master-downloads\/releases\/tag\/v1\.4\.0"/);
+    assert.match(owaeMaster, /href="\/owae-master-v1\.4\.0\.webp"/);
+    assert.match(owaeMaster, /<img\b[^>]*width="1650"[^>]*height="1080"[^>]*src="\/owae-master-v1\.4\.0\.webp"/);
+
     const salthick = homepage.match(/<section\b[^>]* id="salthick"[\s\S]*?<\/section>/)?.[0];
     assert.ok(salthick, "SALTHICK feature should be rendered");
     assert.ok(homepage.indexOf(salthick) < homepage.indexOf('id="music"'));
@@ -153,6 +167,7 @@ test("serves the homepage and every preserved legacy route", async () => {
       "/beatmaker-cues/portrait.webp", "/beatmaker-cues/landscape.webp",
       "/beatmaker-cues/portrait-home.webp", "/beatmaker-cues/portrait-search.webp", "/beatmaker-cues/portrait-library.webp",
       "/beatmaker-cues/landscape-home.webp", "/beatmaker-cues/landscape-search.webp", "/beatmaker-cues/landscape-library.webp",
+      "/owae-master-v1.4.0.webp",
     ];
     for (const asset of images) {
       if (asset.startsWith("/salthick-")) assert.ok(salthick.includes(`src="${asset}"`));

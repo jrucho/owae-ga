@@ -1,6 +1,7 @@
 import Image from "next/image";
 import MobileMenu from "./MobileMenu";
 import MasteringBlock from "./MasteringBlock";
+import OwaeMaster from "./OwaeMaster";
 import DecayEngine from "./DecayEngine";
 import BeatmakerCues from "./BeatmakerCues";
 import SalthickDirectorCredit from "./SalthickDirectorCredit";
@@ -333,6 +334,8 @@ export default async function Home() {
       <BeatmakerCues />
 
       <MasteringBlock />
+
+      <OwaeMaster />
 
       <section className="about" id="about" aria-labelledby="about-title">
         <p className="section-label">04 / ABOUT</p>
