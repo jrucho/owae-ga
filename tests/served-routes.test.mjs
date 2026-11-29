@@ -127,12 +127,14 @@ test("serves the homepage and every preserved legacy route", async () => {
     const aboutStart = homepage.indexOf('id="about"');
     assert.ok(masteringStart < owaeMasterStart && owaeMasterStart < aboutStart);
     const owaeMaster = homepage.slice(owaeMasterStart, aboutStart);
+    assert.match(owaeMaster, /MASTERING \/ STANDALONE APP/);
+    assert.doesNotMatch(owaeMaster, /VST3/i);
     assert.match(owaeMaster, /v(?:<!-- -->)?1\.4\.0(?:<!-- -->)? \/ Public beta/);
     assert.match(owaeMaster, /id="owae-master-requirements">Apple Silicon · macOS 14 or later/);
     assert.match(owaeMaster, /ad hoc signed, not notarized/);
     const masterDownloads = [...owaeMaster.matchAll(/href="https:\/\/github\.com\/jrucho\/owae-master-downloads\/releases\/download\/v1\.4\.0\/([^"]+)"/g)]
       .map(([, file]) => file);
-    assert.deepEqual(masterDownloads, ["OWAE-Master.zip", "OWAE-Master-VST3.zip", "SHA256SUMS.txt"]);
+    assert.deepEqual(masterDownloads, ["OWAE-Master.zip", "SHA256SUMS.txt"]);
     assert.match(owaeMaster, /href="https:\/\/github\.com\/jrucho\/owae-master-downloads\/releases\/tag\/v1\.4\.0"/);
     assert.match(owaeMaster, /href="\/owae-master-v1\.4\.0\.webp"/);
     assert.match(owaeMaster, /<img\b[^>]*width="1650"[^>]*height="1080"[^>]*src="\/owae-master-v1\.4\.0\.webp"/);

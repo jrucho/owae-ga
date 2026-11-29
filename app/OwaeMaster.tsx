@@ -17,7 +17,7 @@ export default function OwaeMaster() {
   return (
     <section className={styles.section} id="owae-master" aria-labelledby="owae-master-title">
       <header className={styles.header}>
-        <p className="section-label">MASTERING / STANDALONE &amp; VST3</p>
+        <p className="section-label">MASTERING / STANDALONE APP</p>
         <p className={styles.version}>v{version} / Public beta</p>
       </header>
 
@@ -25,15 +25,12 @@ export default function OwaeMaster() {
         <div className={styles.copy}>
           <h2 id="owae-master-title">OWAE<br /><span>MASTER.</span></h2>
           <p className={styles.description}>
-            Compare your original and master, set loudness targets, and save projects in the standalone app. Use the VST3 to master directly in your DAW.
+            Compare your original and master, set loudness targets, and save projects in the standalone app.
           </p>
           <p className={styles.requirements} id="owae-master-requirements">Apple Silicon · macOS 14 or later</p>
           <div className={styles.actions}>
             <a className="button button-acid" href={`${downloads}/OWAE-Master.zip`} aria-describedby="owae-master-requirements">
               Download app <span aria-hidden="true">↓</span>
-            </a>
-            <a className="button button-line" href={`${downloads}/OWAE-Master-VST3.zip`} aria-describedby="owae-master-requirements">
-              Download VST3 <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
@@ -55,7 +52,7 @@ export default function OwaeMaster() {
       </div>
 
       <div className={styles.notes}>
-        <p>Both ZIPs are ad hoc signed, not notarized.</p>
+        <p>The app is ad hoc signed, not notarized.</p>
         <div className={styles.supportLinks}>
           <a href={releaseNotes} target="_blank" rel="noreferrer">Release notes <ExternalArrow /></a>
           <a href={`${downloads}/SHA256SUMS.txt`}>SHA-256 checksums <ExternalArrow /></a>
