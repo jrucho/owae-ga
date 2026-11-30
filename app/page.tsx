@@ -6,6 +6,7 @@ import DecayEngine from "./DecayEngine";
 import BeatmakerCues from "./BeatmakerCues";
 import SalthickDirectorCredit from "./SalthickDirectorCredit";
 import SalthickFilm from "./SalthickFilm";
+import VisualReels from "./VisualReels";
 import salthickStyles from "./SalthickFeature.module.css";
 import { getLatestBooks, getLatestReleases } from "@/lib/feeds";
 import { salthick } from "@/lib/salthick";
@@ -223,6 +224,8 @@ export default async function Home() {
         </div>
       </section>
 
+      <VisualReels />
+
       <section className="current-release" id="music" aria-labelledby="current-title">
         <div className="section-label">ALBUM FEATURE</div>
         <div className="album-cover-wrap">
@@ -354,7 +357,7 @@ export default async function Home() {
           </p>
           <nav className="practice-tags" aria-label="Areas of practice">
             <a href="#releases">Music releases <span aria-hidden="true">→</span></a>
-            <a href="#swiss-vj">Live visuals <span aria-hidden="true">→</span></a>
+            <a href="#visual-reels">Visuals <span aria-hidden="true">→</span></a>
             <a href="#epoch-writer">Writing tools <span aria-hidden="true">→</span></a>
             <a href="#play">Browser instruments <span aria-hidden="true">→</span></a>
           </nav>

@@ -83,7 +83,8 @@ test("serves the homepage and every preserved legacy route", async () => {
     const practiceNav = homepage.match(/<nav\b[^>]* aria-label="Areas of practice"[\s\S]*?<\/nav>/)?.[0];
     assert.ok(practiceNav);
     const practiceTargets = [...practiceNav.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id);
-    assert.deepEqual(practiceTargets, ["releases", "swiss-vj", "epoch-writer", "play"]);
+    assert.deepEqual(practiceTargets, ["releases", "visual-reels", "epoch-writer", "play"]);
+    assert.match(practiceNav, /href="#visual-reels">Visuals /);
     assert.ok(practiceTargets.every((id) => homepage.includes(`id="${id}"`)));
 
     const beatmakerStart = homepage.indexOf('id="beatmaker-cues"');
@@ -159,6 +160,34 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.match(directorCredit, /<summary>Valentín Barreto/);
     assert.ok(directorCredit.includes('href="https://www.instagram.com/carlosvalentinbarreto/"'));
     assert.ok(directorCredit.includes('href="https://www.youtube.com/@valentinbarreto."'));
+
+    const reels = homepage.match(/<section\b[^>]* id="visual-reels"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(reels, "Audiovisual reels should be rendered");
+    const salthickEnd = homepage.indexOf(salthick) + salthick.length;
+    assert.ok(salthickEnd <= homepage.indexOf(reels) && homepage.indexOf(reels) < homepage.indexOf('id="music"'));
+    assert.doesNotMatch(homepage.slice(salthickEnd, homepage.indexOf(reels)), /<section\b/);
+    assert.match(reels, /aria-label="Scroll audiovisual reels horizontally" tabindex="0"/i);
+    assert.doesNotMatch(reels, /<(?:iframe|video)\b/);
+    assert.doesNotMatch(reels, /<time\b/);
+    assert.match(reels, /<dialog\b[^>]*aria-label="Full-screen reel viewer"/);
+    assert.match(reels, /aria-label="Previous reel"/);
+    assert.match(reels, /aria-label="Next reel"/);
+    assert.match(reels, />Exit full screen<\/button>/);
+    const reelCodes = [
+      "DR9dEMBDD29", "DSa-sx4jAmn", "DVy428MjJDQ", "DRNdvCUjBVE", "DRKiCLujBMI",
+      "DQ1qFZqjFY0", "DQsh6gpCLDV", "DQhdzzDjDx4", "DQSJK7xDPO6", "DPfF2fMCPgk",
+      "DPcqWrQiCa-", "DPcnwiZiGxo", "DPWrJbfDKiM",
+    ];
+    const reelLinks = [...reels.matchAll(/href="https:\/\/www\.instagram\.com\/owae\.ga\/reel\/([^"/]+)\/"/g)].map(([, code]) => code);
+    assert.deepEqual(reelLinks, reelCodes);
+    assert.equal([...reels.matchAll(/<span>Watch reel<\/span>/g)].length, reelCodes.length);
+    assert.doesNotMatch(reels, />Reel \d+</);
+    const instagramOnly = [...reels.matchAll(/aria-label="Watch reel (\d+) on Instagram"/g)].map(([, number]) => Number(number));
+    assert.deepEqual(instagramOnly, [10, 11, 12, 13]);
+    const reelCovers = reelCodes.map((code) => `/visual-reels/${code}.webp`);
+    const renderedCovers = [...reels.matchAll(/<img\b[^>]*loading="lazy"[^>]*src="([^"]+)"/g)].map(([, src]) => src);
+    assert.deepEqual(renderedCovers, reelCovers);
+
     const catalogue = homepage.match(/<section\b[^>]* id="releases"[\s\S]*?<\/section>/)?.[0];
     assert.ok(catalogue);
     assert.equal([...catalogue.matchAll(/<h3>SALTHICK<\/h3>/g)].length, 1);
@@ -173,6 +202,7 @@ test("serves the homepage and every preserved legacy route", async () => {
       "/beatmaker-cues/portrait-home.webp", "/beatmaker-cues/portrait-search.webp", "/beatmaker-cues/portrait-library.webp",
       "/beatmaker-cues/landscape-home.webp", "/beatmaker-cues/landscape-search.webp", "/beatmaker-cues/landscape-library.webp",
       "/owae-master-v1.4.0.webp",
+      ...reelCovers,
     ];
     for (const asset of images) {
       if (asset.startsWith("/salthick-")) assert.ok(salthick.includes(`src="${asset}"`));
