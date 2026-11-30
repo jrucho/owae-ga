@@ -27,11 +27,19 @@ export default function OwaeMaster() {
           <p className={styles.description}>
             Compare your original and master, set loudness targets, and save projects in the standalone app.
           </p>
-          <p className={styles.requirements} id="owae-master-requirements">Apple Silicon · macOS 14 or later</p>
           <div className={styles.actions}>
-            <a className="button button-acid" href={`${downloads}/OWAE-Master.zip`} aria-describedby="owae-master-requirements">
-              Download app <span aria-hidden="true">↓</span>
-            </a>
+            <div>
+              <a className="button button-acid" href={`${downloads}/OWAE-Master.zip`} aria-describedby="owae-master-macos-requirements">
+                Download macOS <span aria-hidden="true">↓</span>
+              </a>
+              <p className={styles.requirements} id="owae-master-macos-requirements">Apple Silicon · macOS 14 or later</p>
+            </div>
+            <div>
+              <a className="button button-line" href={`${downloads}/OWAE-Master-Windows-x64.zip`} aria-describedby="owae-master-windows-requirements">
+                Download Windows <span aria-hidden="true">↓</span>
+              </a>
+              <p className={styles.requirements} id="owae-master-windows-requirements">Windows 10 (22H2) or 11 · x64</p>
+            </div>
           </div>
         </div>
 
@@ -40,11 +48,11 @@ export default function OwaeMaster() {
             src={screenshot}
             width={1650}
             height={1080}
-            alt="OWAE Master standalone app showing A/B playback, the waveform, loudness measurements, and mastering controls."
+            alt="OWAE Master on macOS showing A/B playback, the waveform, loudness measurements, and mastering controls."
             unoptimized
           />
           <span className={styles.previewCaption}>
-            <span aria-hidden="true">Standalone app</span>
+            <span aria-hidden="true">Standalone app · macOS</span>
             <span className={styles.enlarge}>View full size <ExternalArrow /></span>
           </span>
           <span className="visually-hidden">(opens in a new tab)</span>
@@ -52,7 +60,7 @@ export default function OwaeMaster() {
       </div>
 
       <div className={styles.notes}>
-        <p>The app is ad hoc signed, not notarized.</p>
+        <p>macOS: ad hoc signed, not notarized. Windows: unsigned.</p>
         <div className={styles.supportLinks}>
           <a href={releaseNotes} target="_blank" rel="noreferrer">Release notes <ExternalArrow /></a>
           <a href={`${downloads}/SHA256SUMS.txt`}>SHA-256 checksums <ExternalArrow /></a>
