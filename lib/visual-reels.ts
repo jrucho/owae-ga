@@ -15,7 +15,7 @@ export const visualReels = [
   "DPWrJbfDKiM",
 ] as const;
 
-// These public posts supply cover art but no playable video in Instagram's embed.
+// These reels have a cover and a link but no local MP4.
 export const instagramOnlyReels: ReadonlySet<string> = new Set([
   "DPfF2fMCPgk",
   "DPcqWrQiCa-",

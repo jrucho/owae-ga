@@ -172,18 +172,19 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.match(reels, /<dialog\b[^>]*aria-label="Full-screen reel viewer"/);
     assert.match(reels, /aria-label="Previous reel"/);
     assert.match(reels, /aria-label="Next reel"/);
-    assert.match(reels, />Exit full screen<\/button>/);
+    assert.match(reels, /aria-label="Exit full screen"/);
     const reelCodes = [
       "DR9dEMBDD29", "DSa-sx4jAmn", "DVy428MjJDQ", "DRNdvCUjBVE", "DRKiCLujBMI",
       "DQ1qFZqjFY0", "DQsh6gpCLDV", "DQhdzzDjDx4", "DQSJK7xDPO6", "DPfF2fMCPgk",
       "DPcqWrQiCa-", "DPcnwiZiGxo", "DPWrJbfDKiM",
     ];
-    const reelLinks = [...reels.matchAll(/href="https:\/\/www\.instagram\.com\/owae\.ga\/reel\/([^"/]+)\/"/g)].map(([, code]) => code);
-    assert.deepEqual(reelLinks, reelCodes);
+    const reelLinks = [...reels.matchAll(/<a\b[^>]*href="https:\/\/www\.instagram\.com\/owae\.ga\/reel\/([^"/]+)\/"[^>]*>/g)];
+    assert.deepEqual(reelLinks.map(([, code]) => code), reelCodes);
+    assert.ok(reelLinks.every(([link]) => /target="_blank"/.test(link) && /rel="noreferrer"/.test(link)));
     assert.equal([...reels.matchAll(/<span>Watch reel<\/span>/g)].length, reelCodes.length);
     assert.doesNotMatch(reels, />Reel \d+</);
-    const instagramOnly = [...reels.matchAll(/aria-label="Watch reel (\d+) on Instagram"/g)].map(([, number]) => Number(number));
-    assert.deepEqual(instagramOnly, [10, 11, 12, 13]);
+    const inlineReels = [...reels.matchAll(/<button\b[^>]* aria-label="Play Reel (\d+) here"/g)].map(([, number]) => Number(number));
+    assert.deepEqual(inlineReels, [1, 2, 3, 4, 5, 6, 7, 8, 9]);
     const reelCovers = reelCodes.map((code) => `/visual-reels/${code}.webp`);
     const renderedCovers = [...reels.matchAll(/<img\b[^>]*loading="lazy"[^>]*src="([^"]+)"/g)].map(([, src]) => src);
     assert.deepEqual(renderedCovers, reelCovers);
@@ -210,6 +211,16 @@ test("serves the homepage and every preserved legacy route", async () => {
       assert.equal(response.status, 200);
       assert.equal(response.headers.get("content-type"), "image/webp");
       await response.body?.cancel();
+    }
+
+    for (const number of inlineReels) {
+      const response = await fetch(`${baseUrl}/visual-reels/${reelCodes[number - 1]}.mp4`, {
+        headers: { Range: "bytes=0-63" },
+      });
+      assert.equal(response.status, 206);
+      assert.equal(response.headers.get("content-type"), "video/mp4");
+      assert.match(response.headers.get("content-range") ?? "", /^bytes 0-63\/\d+$/);
+      assert.equal(Buffer.from(await response.arrayBuffer()).toString("ascii", 4, 8), "ftyp");
     }
 
     const robots = await (await fetch(`${baseUrl}/robots.txt`)).text();
