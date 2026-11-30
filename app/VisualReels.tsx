@@ -3,14 +3,14 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import { flushSync } from "react-dom";
-import { instagramOnlyReels, visualReels } from "@/lib/visual-reels";
+import { playableReels } from "@/lib/visual-reels";
 import styles from "./VisualReels.module.css";
 
 const instagram = "https://www.instagram.com/owae.ga";
 const reelUrl = (code: string) => `${instagram}/reel/${code}/`;
 const coverUrl = (code: string) => `/visual-reels/${code}.webp`;
 const videoUrl = (code: string) => `/visual-reels/${code}.mp4`;
-const total = visualReels.length;
+const total = playableReels.length;
 const controlsTimeout = 3200;
 
 type Playback = { card: number; reel: number };
@@ -46,10 +46,7 @@ const FullscreenIcon = () => (
 );
 
 function ReelMedia({ index }: { index: number }) {
-  const code = visualReels[index];
-  if (instagramOnlyReels.has(code)) {
-    return <Image src={coverUrl(code)} width={540} height={960} alt="" unoptimized />;
-  }
+  const code = playableReels[index];
   return (
     <video
       key={code}
@@ -82,7 +79,7 @@ function ViewerBar({
       </div>
       <div className={styles.viewerActions}>
         {index !== null && (
-          <a className={styles.watch} href={reelUrl(visualReels[index])} target="_blank" rel="noreferrer" aria-label={`Watch Reel ${index + 1} on Instagram (opens in a new tab)`}>
+          <a className={styles.watch} href={reelUrl(playableReels[index])} target="_blank" rel="noreferrer" aria-label={`Watch Reel ${index + 1} on Instagram (opens in a new tab)`}>
             Watch reel <ExternalArrow />
           </a>
         )}
@@ -101,7 +98,6 @@ export default function VisualReels() {
   const [playing, setPlaying] = useState<Playback | null>(null);
   const [view, setView] = useState<View>("inline");
   const [controlsHidden, setControlsHidden] = useState(false);
-  const hideViewerControls = controlsHidden && !!playing && !instagramOnlyReels.has(visualReels[playing.reel]);
 
   const focusCard = useCallback((index: number, selector: string) => {
     requestAnimationFrame(() => {
@@ -122,15 +118,14 @@ export default function VisualReels() {
     const video = (view === "dialog" ? dialog.current : player.current)?.querySelector("video");
     const progress = progressOf(video);
     const current = playing?.reel;
-    const instagramOnly = current !== undefined && instagramOnlyReels.has(visualReels[current]);
     flushSync(() => {
       setView("inline");
-      setPlaying(current === undefined || instagramOnly ? null : { card: current, reel: current });
+      setPlaying(current === undefined ? null : { card: current, reel: current });
     });
     if (current !== undefined) {
       const inlineVideo = player.current?.querySelector("video");
       if (inlineVideo !== video) startVideo(inlineVideo, progress);
-      focusCard(current, instagramOnly ? "a" : "[data-open-viewer]");
+      focusCard(current, "[data-open-viewer]");
     }
   }, [focusCard, playing, view]);
 
@@ -238,10 +233,9 @@ export default function VisualReels() {
 
       <div className={styles.rail} ref={rail} role="region" aria-label="Scroll audiovisual reels horizontally" tabIndex={0}>
         <ol className={styles.cards} role="list">
-          {visualReels.map((reel, index) => {
+          {playableReels.map((reel, index) => {
             const label = `Reel ${index + 1}`;
             const poster = <Image src={coverUrl(reel)} width={540} height={960} alt="" unoptimized />;
-            const instagramOnly = instagramOnlyReels.has(reel);
             const active = playing?.card === index;
             return (
               <li key={reel} className={styles.card} data-reel-index={index}>
@@ -250,13 +244,13 @@ export default function VisualReels() {
                     <div
                       ref={player}
                       className={view === "fullscreen" ? styles.viewer : styles.inlinePlayer}
-                      data-controls-hidden={(view === "fullscreen" && hideViewerControls) || undefined}
+                      data-controls-hidden={(view === "fullscreen" && controlsHidden) || undefined}
                       {...(view === "fullscreen" ? viewerInteractions : {})}
                     >
                       <div className={styles.media}><ReelMedia index={playing.reel} /></div>
                       {view === "fullscreen" && <ViewerBar index={playing.reel} step={step} close={closeViewer} />}
                     </div>
-                  ) : instagramOnly || active ? poster : (
+                  ) : active ? poster : (
                     <button type="button" className={styles.play} aria-label={`Play ${label} here`} onClick={() => playReel(index)}>
                       {poster}
                       <span><PlayIcon /></span>
@@ -291,7 +285,7 @@ export default function VisualReels() {
         aria-label="Full-screen reel viewer"
         onClose={returnToStrip}
       >
-        <div className={styles.viewer} data-controls-hidden={hideViewerControls || undefined} {...viewerInteractions}>
+        <div className={styles.viewer} data-controls-hidden={controlsHidden || undefined} {...viewerInteractions}>
           {view === "dialog" && playing && (
             <div className={styles.media}>
               <ReelMedia index={playing.reel} />

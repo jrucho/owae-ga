@@ -175,8 +175,7 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.match(reels, /aria-label="Exit full screen"/);
     const reelCodes = [
       "DR9dEMBDD29", "DSa-sx4jAmn", "DVy428MjJDQ", "DRNdvCUjBVE", "DRKiCLujBMI",
-      "DQ1qFZqjFY0", "DQsh6gpCLDV", "DQhdzzDjDx4", "DQSJK7xDPO6", "DPfF2fMCPgk",
-      "DPcqWrQiCa-", "DPcnwiZiGxo", "DPWrJbfDKiM",
+      "DQ1qFZqjFY0", "DQsh6gpCLDV", "DQhdzzDjDx4", "DQSJK7xDPO6",
     ];
     const reelLinks = [...reels.matchAll(/<a\b[^>]*href="https:\/\/www\.instagram\.com\/owae\.ga\/reel\/([^"/]+)\/"[^>]*>/g)];
     assert.deepEqual(reelLinks.map(([, code]) => code), reelCodes);
@@ -184,7 +183,7 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.equal([...reels.matchAll(/<span>Watch reel<\/span>/g)].length, reelCodes.length);
     assert.doesNotMatch(reels, />Reel \d+</);
     const inlineReels = [...reels.matchAll(/<button\b[^>]* aria-label="Play Reel (\d+) here"/g)].map(([, number]) => Number(number));
-    assert.deepEqual(inlineReels, [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    assert.deepEqual(inlineReels, reelCodes.map((_, index) => index + 1));
     const reelCovers = reelCodes.map((code) => `/visual-reels/${code}.webp`);
     const renderedCovers = [...reels.matchAll(/<img\b[^>]*loading="lazy"[^>]*src="([^"]+)"/g)].map(([, src]) => src);
     assert.deepEqual(renderedCovers, reelCovers);
