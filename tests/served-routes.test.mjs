@@ -86,6 +86,8 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.ok(index, "The corner control should open a single site index");
     assert.doesNotMatch(index, /<dialog\b[^>]*\sopen(?:[=\s>])/);
     assert.match(index, /aria-label="Close site index"/);
+    assert.match(index, /href="#releases">Recent releases/);
+    assert.match(index, /href="#beatmaker-cues">Beatmaker Cues downloads/);
     const indexTargets = [...index.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id);
     assert.deepEqual(indexTargets, [
       "salthick", "music", "releases", "visual-reels", "books", "play", "swiss-vj", "beatmaker-cues",
@@ -104,17 +106,21 @@ test("serves the homepage and every preserved legacy route", async () => {
 
     const beatmakerStart = homepage.indexOf('id="beatmaker-cues"');
     const masteringStart = homepage.indexOf('id="master"');
-    assert.ok(homepage.indexOf('id="play"') > -1 && homepage.indexOf('id="play"') < beatmakerStart);
+    const playStart = homepage.indexOf('id="play"');
+    assert.ok(playStart > -1 && playStart < beatmakerStart);
     assert.ok(beatmakerStart < masteringStart);
+    const browserTools = homepage.slice(playStart, beatmakerStart);
+    assert.match(browserTools, /href="\/Beatmaker_Cues\.html"[\s\S]*?YouTube cue pads \/ No install<\/p><h3>Beatmaker Cues Web<\/h3>/);
     const beatmaker = homepage.slice(beatmakerStart, masteringStart);
     assert.match(beatmaker, /href="#beatmaker-downloads"/);
-    assert.match(beatmaker, /href="\/Beatmaker_Cues\.html"/);
+    assert.match(beatmaker, /href="\/Beatmaker_Cues\.html"[^>]*>Open web version/);
+    assert.match(beatmaker, /href="https:\/\/github\.com\/jrucho\/YTbeatmakercues-v2"[^>]*>Chrome extension/);
     const editionOrder = [...beatmaker.matchAll(/<article\b[^>]* id="beatmaker-(mobile|native|studio)-downloads"/g)].map(([, id]) => id);
     assert.deepEqual(editionOrder, ["native", "mobile"]);
     const studioLinks = beatmaker.match(/<a\b[^>]* href="https:\/\/github\.com\/jrucho\/YT-Beatmaker-Cues-Desktop\/blob\/[a-f0-9]+\/docs\/downloads-1\.0\.8-r2\.md#full-desktop-studio"[^>]*>[\s\S]*?<\/a>/g);
     assert.equal(studioLinks?.length, 1);
     assert.match(studioLinks[0], /<strong>Full Desktop Studio /);
-    assert.match(studioLinks[0], /Experimental Chrome extension port/);
+    assert.match(studioLinks[0], /Experimental desktop port of the Chrome extension/);
     assert.ok(beatmaker.indexOf(studioLinks[0]) > beatmaker.indexOf('id="beatmaker-mobile-downloads"'));
     assert.doesNotMatch(beatmaker, /desktop\.webp/);
     const cuePreview = beatmaker.match(/<button\b[^>]* aria-label="Enlarge Beatmaker Cues: Cues \/ Landscape"[\s\S]*?<\/button>/)?.[0];

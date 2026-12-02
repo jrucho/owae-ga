@@ -8,6 +8,7 @@ import SalthickDirectorCredit from "./SalthickDirectorCredit";
 import SalthickFilm from "./SalthickFilm";
 import VisualReels from "./VisualReels";
 import salthickStyles from "./SalthickFeature.module.css";
+import { beatmakerChromeRepository } from "@/lib/beatmaker-cues";
 import { getLatestBooks, getLatestReleases } from "@/lib/feeds";
 import { salthick } from "@/lib/salthick";
 
@@ -26,11 +27,11 @@ const projects = [
   {
     index: "01",
     name: "YT Beatmaker Cues",
-    kind: "Browser instrument",
+    kind: "Chrome extension",
     description:
-      "Set cue points in a YouTube video, then play or loop them from pads or a MIDI controller.",
-    href: "https://github.com/jrucho/YTbeatmakercues-v2",
-    cta: "Open on GitHub",
+      "Install in Chrome to add cue pads, loops and live effects to YouTube’s own player.",
+    href: beatmakerChromeRepository,
+    cta: "Chrome extension on GitHub",
   },
   {
     index: "02",
@@ -301,8 +302,8 @@ export default async function Home() {
             <span>K</span><span>S</span><span>H</span><span>LOOP</span>
           </div>
           <div>
-            <p>YouTube cue pads</p>
-            <h3>Beatmaker Cues</h3>
+            <p>YouTube cue pads / No install</p>
+            <h3>Beatmaker Cues Web</h3>
             <span>Play in the browser <ExternalArrow /></span>
           </div>
         </a>
@@ -332,8 +333,8 @@ export default async function Home() {
             I’m based in Lausanne, with roots in Galicia. I put out records as owae.ga.
           </p>
           <p>
-            I make the software here, too. You can play a YouTube clip from cue pads,
-            run sound-reactive visuals or master a mix without uploading it.
+            I made Swiss VJ for live visuals. I wanted Swiss graphic design off the page
+            and in motion, with its hard edges intact.
           </p>
           <nav className="practice-tags" aria-label="Areas of practice">
             <a href="#releases">Music releases <span aria-hidden="true">→</span></a>

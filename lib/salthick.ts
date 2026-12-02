@@ -1,6 +1,6 @@
 export const salthick = {
   title: "SALTHICK",
-  description: "A house facing the Atlantic, worn by salt. SALTHICK is about what remains of a place in memory.",
+  description: "A house facing the Atlantic, worn by salt.",
   date: "27 Nov 2026",
   releaseDate: "2026-11-27",
   kind: "Single",

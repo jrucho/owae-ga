@@ -1,4 +1,5 @@
 export const beatmakerRepository = "https://github.com/jrucho/YT-Beatmaker-Cues-Desktop";
+export const beatmakerChromeRepository = "https://github.com/jrucho/YTbeatmakercues-v2";
 const beatmakerVersion = "1.0.8";
 export const beatmakerBuild = `${beatmakerVersion}-r2`;
 export const beatmakerRelease = `${beatmakerRepository}/releases/tag/v${beatmakerVersion}`;

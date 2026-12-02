@@ -14,7 +14,7 @@ const groups: IndexGroup[] = [
     links: [
       { id: "salthick", label: "SALTHICK" },
       { id: "music", label: "SOFIÁNIMA" },
-      { id: "releases", label: "All releases" },
+      { id: "releases", label: "Recent releases" },
     ],
   },
   {
@@ -29,7 +29,7 @@ const groups: IndexGroup[] = [
     links: [
       { id: "play", label: "Play the Browser" },
       { id: "swiss-vj", label: "Swiss VJ" },
-      { id: "beatmaker-cues", label: "Beatmaker Cues" },
+      { id: "beatmaker-cues", label: "Beatmaker Cues downloads" },
       { id: "master", label: "Browser Mastering" },
       { id: "owae-master", label: "OWAE Master" },
       { id: "decay-engine", label: "DECAY ENGINE" },

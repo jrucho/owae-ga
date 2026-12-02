@@ -1,6 +1,7 @@
 import {
   beatmakerAsset,
   beatmakerBuild,
+  beatmakerChromeRepository,
   beatmakerEditions,
   beatmakerRelease,
   beatmakerRepository,
@@ -60,7 +61,7 @@ export default function BeatmakerCues() {
   return (
     <section className={styles.section} id="beatmaker-cues" aria-labelledby="beatmaker-title" tabIndex={-1}>
       <header className={styles.header}>
-        <p className="section-label">TOOLS / STANDALONE &amp; PLUG-INS</p>
+        <p className="section-label">DOWNLOADS / STANDALONE &amp; PLUG-INS</p>
         <p className={styles.version}>{beatmakerBuild}</p>
       </header>
 
@@ -68,12 +69,13 @@ export default function BeatmakerCues() {
         <div className={styles.copy}>
           <h2 id="beatmaker-title">BEATMAKER<br /><span>CUES.</span></h2>
           <p className={styles.description}>
-            Set cue points in a track and play them from pads. Use Beatmaker Cues on its own,
-            as a DAW plug-in, or on a phone or tablet.
+            Run Beatmaker Cues as a standalone app or load it as a plug-in in your DAW.
+            Phone and tablet builds are listed below.
           </p>
           <div className={styles.actions}>
-            <a className="button button-acid" href="#beatmaker-downloads">Downloads <span aria-hidden="true">↓</span></a>
-            <a className={styles.textLink} href="/Beatmaker_Cues.html" target="_blank" rel="noreferrer">Try in the browser <ExternalArrow /></a>
+            <a className="button button-acid" href="#beatmaker-downloads">App &amp; plug-in downloads <span aria-hidden="true">↓</span></a>
+            <a className={styles.textLink} href="/Beatmaker_Cues.html" target="_blank" rel="noreferrer">Open web version <ExternalArrow /></a>
+            <a className={styles.textLink} href={beatmakerChromeRepository} target="_blank" rel="noreferrer">Chrome extension <ExternalArrow /></a>
           </div>
         </div>
         <BeatmakerCuesPreview />
@@ -94,7 +96,7 @@ export default function BeatmakerCues() {
         <div className={styles.downloadFooter}>
           <a className={styles.studioLink} href={beatmakerStudioDownloads} target="_blank" rel="noreferrer">
             <strong>Full Desktop Studio <ExternalArrow /></strong>
-            <small>Experimental Chrome extension port</small>
+            <small>Experimental desktop port of the Chrome extension</small>
           </a>
           <div className={styles.supportLinks}>
             <a className={styles.textLink} href={`${beatmakerRelease}#install`} target="_blank" rel="noreferrer">Install notes</a>
