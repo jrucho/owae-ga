@@ -13,6 +13,7 @@ import { getLatestBooks, getLatestReleases } from "@/lib/feeds";
 import { salthick } from "@/lib/salthick";
 import { translator } from "@/lib/site-copy";
 import { beatmakerWebPath, localDate, type SiteLocale } from "@/lib/site-language";
+import { numberedSections, type NumberedSectionId } from "@/lib/site-sections";
 
 const links = {
   bandcamp: "https://owaega.bandcamp.com/album/sofi-nima",
@@ -128,6 +129,10 @@ const ExternalArrow = () => (
 
 export default async function HomePage({ locale }: { locale: SiteLocale }) {
   const t = translator(locale);
+  const sectionLabel = (id: NumberedSectionId) => {
+    const { number, label } = numberedSections[id];
+    return `${number} / ${t(label)}`;
+  };
   const [beforeDome, afterDome] = t("From the forthcoming album {title}.").split("{title}");
   const [latestBooks, bandcampReleases] = await Promise.all([
     getLatestBooks(),
@@ -177,7 +182,7 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
 
       <section className={salthickStyles.section} id="salthick" aria-labelledby="salthick-title" tabIndex={-1}>
         <header className={salthickStyles.heading}>
-          <p className="section-label">{t("01 / FEATURED RELEASE")}</p>
+          <p className="section-label">{sectionLabel("salthick")}</p>
           <p className={`section-label ${salthickStyles.status}`}>{t("Out now")}</p>
         </header>
         <div className={salthickStyles.layout}>
@@ -244,9 +249,9 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
         </div>
       </section>
 
-      <section className="sofianima-sequence" aria-labelledby="sequence-title">
+      <section className="sofianima-sequence" id="tracklist" aria-labelledby="sequence-title" tabIndex={-1}>
         <div className="sequence-heading">
-          <p className="section-label">{t("02 / TRACKLIST")}</p>
+          <p className="section-label">{sectionLabel("tracklist")}</p>
           <h2 id="sequence-title">{t("OUTWARD")}<br />{t("TO INWARD.")}</h2>
           <p>{t("Nine tracks. The 12-inch vinyl edition includes a booklet.")}</p>
         </div>
@@ -293,7 +298,7 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
 
       <section className="live-tools" id="play" aria-labelledby="live-tools-title" tabIndex={-1}>
         <div className="tools-heading">
-          <p className="section-label">{t("03 / LIVE TOOLS")}</p>
+          <p className="section-label">{sectionLabel("play")}</p>
           <h2 id="live-tools-title">{t("PLAY THE")}<br />{t("BROWSER.")}</h2>
         </div>
         <a className="live-tool beatmaker" href={beatmakerWebPath(locale)} target="_blank" rel="noreferrer">
@@ -328,7 +333,7 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
       <OwaeMaster locale={locale} />
 
       <section className="about" id="about" aria-labelledby="about-title" tabIndex={-1}>
-        <p className="section-label">{t("04 / ABOUT")}</p>
+        <p className="section-label">{sectionLabel("about")}</p>
         <h2 id="about-title">{t("LAUSANNE.")}<br />{t("GALICIA.")}</h2>
         <div className="about-copy">
           <p>
@@ -348,7 +353,7 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
 
       <section className="projects" id="projects" aria-labelledby="projects-title" tabIndex={-1}>
         <div className="projects-heading">
-          <p className="section-label">{t("05 / PROJECTS")}</p>
+          <p className="section-label">{sectionLabel("projects")}</p>
           <h2 id="projects-title">{t("TOOLS FOR")}<br />{t("MAKING.")}</h2>
           <p>{t("Instruments, publishing sites and writing tools I’ve built.")}</p>
         </div>
@@ -371,7 +376,7 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
 
       <section className="releases" id="releases" aria-labelledby="releases-title" tabIndex={-1}>
         <div className="releases-heading">
-          <p className="section-label">{t("06 / LATEST RELEASES")}</p>
+          <p className="section-label">{sectionLabel("releases")}</p>
           <h2 id="releases-title">{t("THE")}<br />{t("CATALOGUE.")}</h2>
           <p>{t("Albums, singles and beat tapes. Pick a cover to listen on Bandcamp.")}</p>
         </div>

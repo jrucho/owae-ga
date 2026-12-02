@@ -32,6 +32,35 @@ async function waitForServer() {
   throw new Error("Production server did not start");
 }
 
+function assertIndexMatchesPage(html, aboutLabel) {
+  const index = html.match(/<dialog\b[^>]* id="site-index"[^>]*>[\s\S]*?<\/dialog>/)?.[0];
+  assert.ok(index, "The corner control should open a single site index");
+  const nav = index.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(nav, "The index should have a section navigation list");
+  const entries = [...nav.matchAll(/<a\b[^>]* href="#([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  const targets = entries.map(([, id]) => id);
+  assert.deepEqual(targets, [
+    "salthick", "visual-reels", "music", "tracklist", "books", "play", "swiss-vj", "beatmaker-cues",
+    "master", "owae-master", "about", "projects", "decay-engine", "releases", "contact",
+  ]);
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id);
+  assert.deepEqual(ids.filter((id) => targets.includes(id)), targets, "Index targets should be unique and follow page order");
+  assert.match(index, /href="#top"/);
+  assert.equal(ids.filter((id) => id === "top").length, 1);
+
+  const numbers = [];
+  for (const [, id, link] of entries) {
+    const indexNumber = link.match(/^<span\b[^>]*>(\d{2}) \/<\/span>/)?.[1];
+    const section = html.match(new RegExp(`<section\\b[^>]* id="${id}"[^>]*>[\\s\\S]*?<\\/section>`))?.[0];
+    const pageNumber = section?.match(/<p class="section-label">(\d{2}) \//)?.[1];
+    assert.equal(indexNumber, pageNumber, `#${id} should have the same number in the index and on the page`);
+    if (indexNumber) numbers.push(indexNumber);
+  }
+  assert.deepEqual(numbers, ["01", "02", "03", "04", "05", "06"]);
+  assert.ok(index.includes(`>04 /</span>${aboutLabel}</a>`), "The index should show the localized About link with number 04");
+  return index;
+}
+
 test("serves the homepage and every preserved legacy route", async () => {
   const server = spawn(
     process.execPath,
@@ -82,20 +111,11 @@ test("serves the homepage and every preserved legacy route", async () => {
 
     assert.match(homepage, /<button\b[^>]* aria-label="Open site index"[^>]* aria-expanded="false"[^>]* aria-controls="site-index"/);
     assert.doesNotMatch(homepage, /class="site-header"/);
-    const index = homepage.match(/<dialog\b[^>]* id="site-index"[^>]*>[\s\S]*?<\/dialog>/)?.[0];
-    assert.ok(index, "The corner control should open a single site index");
+    const index = assertIndexMatchesPage(homepage, "About");
     assert.doesNotMatch(index, /<dialog\b[^>]*\sopen(?:[=\s>])/);
     assert.match(index, /aria-label="Close site index"/);
-    assert.match(index, /href="#releases">Recent releases/);
+    assert.match(index, /href="#releases"[^>]*><span[^>]*>06 \/<\/span>Latest releases/);
     assert.match(index, /href="#beatmaker-cues">Beatmaker Cues downloads/);
-    const indexTargets = [...index.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id);
-    assert.deepEqual(indexTargets, [
-      "salthick", "music", "releases", "visual-reels", "books", "play", "swiss-vj", "beatmaker-cues",
-      "master", "owae-master", "decay-engine", "projects", "about", "contact", "top",
-    ]);
-    for (const id of indexTargets) {
-      assert.equal([...homepage.matchAll(new RegExp(`\\bid="${id}"`, "g"))].length, 1, `#${id} should be a unique jump target`);
-    }
 
     const practiceNav = homepage.match(/<nav\b[^>]* aria-label="Areas of practice"[\s\S]*?<\/nav>/)?.[0];
     assert.ok(practiceNav);
@@ -266,10 +286,10 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.match(sitemap, /https:\/\/owae\.ga\/Swiss-VJ\.html/);
     assert.doesNotMatch(sitemap, /owae_ga_anime|Console%20Booth/);
 
-    for (const [locale, heading, introduction, aboutLine] of [
-      ["fr", "FAIRE DU SON.", "Je suis Carlos Abeijón Martínez.", "Je vis à Lausanne. Mes racines sont en Galice. Je signe mes disques sous le nom owae.ga."],
-      ["gl", "FACER MÚSICA.", "Son Carlos Abeijón Martínez.", "Vivo en Lausana e teño raíces en Galicia."],
-      ["es", "HACER MÚSICA.", "Soy Carlos Abeijón Martínez.", "Vivo en Lausana y tengo raíces en Galicia."],
+    for (const [locale, heading, introduction, aboutLine, aboutLabel] of [
+      ["fr", "FAIRE DU SON.", "Je suis Carlos Abeijón Martínez.", "Je vis à Lausanne. Mes racines sont en Galice. Je signe mes disques sous le nom owae.ga.", "À propos"],
+      ["gl", "FACER MÚSICA.", "Son Carlos Abeijón Martínez.", "Vivo en Lausana e teño raíces en Galicia.", "Sobre min"],
+      ["es", "HACER MÚSICA.", "Soy Carlos Abeijón Martínez.", "Vivo en Lausana y tengo raíces en Galicia.", "Sobre mí"],
     ]) {
       const response = await fetch(`${baseUrl}/${locale}`, { headers: { "Accept-Language": "en-US" } });
       assert.equal(response.status, 200);
@@ -282,6 +302,7 @@ test("serves the homepage and every preserved legacy route", async () => {
       assert.match(html, /<time dateTime="2026-11-27">27\b/i);
       assert.ok(html.includes(`href="/Beatmaker_Cues.html?lang=${locale}"`));
       assert.ok(sitemap.includes(`https://owae.ga/${locale}`));
+      assertIndexMatchesPage(html, aboutLabel);
       const localizedAbout = html.match(/<section\b[^>]* id="about"[\s\S]*?<\/section>/)?.[0];
       const hero = html.match(/<section\b[^>]* id="top"[\s\S]*?<\/section>/)?.[0];
       assert.ok(hero?.includes(introduction));
