@@ -151,6 +151,9 @@ test("serves the homepage and every preserved legacy route", async () => {
     const aboutStart = homepage.indexOf('id="about"');
     const about = homepage.match(/<section\b[^>]* id="about"[\s\S]*?<\/section>/)?.[0];
     assert.ok(about, "An About section should be rendered");
+    assert.match(homepage, /class="hero-copy"[\s\S]*?I’m Carlos Abeijón Martínez\./);
+    assert.match(about, /I live in Lausanne, with roots in Galicia\./);
+    assert.doesNotMatch(about, /Carlos Abeijón Martínez/);
     assert.match(about, /sound, moving images and books/);
     assert.match(about, /SOFIÁNIMA is both an album and a book/);
     assert.match(about, /software for mastering, writing and publishing/);
@@ -263,7 +266,11 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.match(sitemap, /https:\/\/owae\.ga\/Swiss-VJ\.html/);
     assert.doesNotMatch(sitemap, /owae_ga_anime|Console%20Booth/);
 
-    for (const [locale, heading] of [["fr", "FAIRE DU SON."], ["gl", "FACER MÚSICA."], ["es", "HACER MÚSICA."]]) {
+    for (const [locale, heading, introduction, aboutLine] of [
+      ["fr", "FAIRE DU SON.", "Je suis Carlos Abeijón Martínez.", "Je vis à Lausanne. Mes racines sont en Galice. Je signe mes disques sous le nom owae.ga."],
+      ["gl", "FACER MÚSICA.", "Son Carlos Abeijón Martínez.", "Vivo en Lausana e teño raíces en Galicia."],
+      ["es", "HACER MÚSICA.", "Soy Carlos Abeijón Martínez.", "Vivo en Lausana y tengo raíces en Galicia."],
+    ]) {
       const response = await fetch(`${baseUrl}/${locale}`, { headers: { "Accept-Language": "en-US" } });
       assert.equal(response.status, 200);
       const html = await response.text();
@@ -276,7 +283,11 @@ test("serves the homepage and every preserved legacy route", async () => {
       assert.ok(html.includes(`href="/Beatmaker_Cues.html?lang=${locale}"`));
       assert.ok(sitemap.includes(`https://owae.ga/${locale}`));
       const localizedAbout = html.match(/<section\b[^>]* id="about"[\s\S]*?<\/section>/)?.[0];
+      const hero = html.match(/<section\b[^>]* id="top"[\s\S]*?<\/section>/)?.[0];
+      assert.ok(hero?.includes(introduction));
+      assert.ok(localizedAbout?.includes(aboutLine));
       assert.ok(localizedAbout?.includes("SOFIÁNIMA"));
+      assert.doesNotMatch(localizedAbout, /Carlos Abeijón Martínez/);
       assert.doesNotMatch(localizedAbout, /Swiss VJ/);
       const toolDescriptions = [...html.matchAll(/<p class="live-tool-description">([^<]+)<\/p>/g)].map(([, text]) => text);
       assert.equal(toolDescriptions.length, 2);

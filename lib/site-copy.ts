@@ -83,10 +83,10 @@ const copy: Record<string, readonly [string, string, string]> = {
   "04 / ABOUT": ["04 / À PROPOS", "04 / SOBRE MIN", "04 / SOBRE MÍ"],
   "LAUSANNE.": ["LAUSANNE.", "LAUSANA.", "LAUSANA."],
   "GALICIA.": ["GALICE.", "GALICIA.", "GALICIA."],
-  "I’m Carlos Abeijón Martínez. I live in Lausanne, with roots in Galicia. I release records as owae.ga.": [
-    "Je suis Carlos Abeijón Martínez. Je vis à Lausanne, mes racines sont en Galice. Je signe mes disques owae.ga.",
-    "Son Carlos Abeijón Martínez. Vivo en Lausana e teño raíces en Galicia. Asino os discos como owae.ga.",
-    "Soy Carlos Abeijón Martínez. Vivo en Lausana y tengo raíces en Galicia. Firmo mis discos como owae.ga.",
+  "I live in Lausanne, with roots in Galicia. I release records as owae.ga.": [
+    "Je vis à Lausanne. Mes racines sont en Galice. Je signe mes disques sous le nom owae.ga.",
+    "Vivo en Lausana e teño raíces en Galicia. Asino os meus discos co nome de owae.ga.",
+    "Vivo en Lausana y tengo raíces en Galicia. Firmo mis discos como owae.ga.",
   ],
   "I work with sound, moving images and books. SOFIÁNIMA is both an album and a book. I also build instruments for live sets and software for mastering, writing and publishing.": [
     "Je travaille le son et l’image en mouvement. Avec SOFIÁNIMA, j’ai publié un album et un livre. Je fabrique aussi des instruments pour la scène et des outils de mastering, d’écriture et de publication.",

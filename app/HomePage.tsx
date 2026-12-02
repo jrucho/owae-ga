@@ -332,7 +332,7 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
         <h2 id="about-title">{t("LAUSANNE.")}<br />{t("GALICIA.")}</h2>
         <div className="about-copy">
           <p>
-            {t("I’m Carlos Abeijón Martínez. I live in Lausanne, with roots in Galicia. I release records as owae.ga.")}
+            {t("I live in Lausanne, with roots in Galicia. I release records as owae.ga.")}
           </p>
           <p>
             {t("I work with sound, moving images and books. SOFIÁNIMA is both an album and a book. I also build instruments for live sets and software for mastering, writing and publishing.")}
