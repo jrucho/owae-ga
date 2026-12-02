@@ -15,13 +15,13 @@ const nextConfig: NextConfig = {
     ];
 
     return [
-      {
-        source: "/",
+      ...["/", "/fr", "/gl", "/es"].map((source) => ({
+        source,
         headers: [
           ...safeHeaders,
           { key: "Permissions-Policy", value: "camera=(), geolocation=(), microphone=()" },
         ],
-      },
+      })),
       {
         source: "/service-worker.js",
         headers: [

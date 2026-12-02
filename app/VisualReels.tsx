@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import { flushSync } from "react-dom";
 import { playableReels } from "@/lib/visual-reels";
+import { translator } from "@/lib/site-copy";
+import type { SiteLocale } from "@/lib/site-language";
 import styles from "./VisualReels.module.css";
 
 const instagram = "https://www.instagram.com/owae.ga";
@@ -45,14 +47,14 @@ const FullscreenIcon = () => (
   </svg>
 );
 
-function ReelMedia({ index }: { index: number }) {
+function ReelMedia({ index, locale }: { index: number; locale: SiteLocale }) {
   const code = playableReels[index];
   return (
     <video
       key={code}
       src={videoUrl(code)}
       poster={coverUrl(code)}
-      aria-label={`Reel ${index + 1} video`}
+      aria-label={translator(locale)("Reel {number} video", { number: index + 1 })}
       controls
       controlsList="nofullscreen"
       playsInline
@@ -65,31 +67,35 @@ function ViewerBar({
   index,
   step,
   close,
+  locale,
 }: {
   index: number | null;
   step: (direction: number) => void;
   close: () => void;
+  locale: SiteLocale;
 }) {
+  const t = translator(locale);
   return (
     <div className={styles.viewerBar} data-reel-controls>
-      <div className={styles.viewerSteps} role="group" aria-label="Reel navigation">
-        <button type="button" aria-label="Previous reel" onClick={() => step(-1)}>←</button>
+      <div className={styles.viewerSteps} role="group" aria-label={t("Reel navigation")}>
+        <button type="button" aria-label={t("Previous reel")} onClick={() => step(-1)}>←</button>
         <span className={styles.position} aria-live="polite">{index === null ? "" : `${index + 1} / ${total}`}</span>
-        <button type="button" aria-label="Next reel" onClick={() => step(1)}>→</button>
+        <button type="button" aria-label={t("Next reel")} onClick={() => step(1)}>→</button>
       </div>
       <div className={styles.viewerActions}>
         {index !== null && (
-          <a className={styles.watch} href={reelUrl(playableReels[index])} target="_blank" rel="noreferrer" aria-label={`Watch Reel ${index + 1} on Instagram (opens in a new tab)`}>
-            Watch reel <ExternalArrow />
+          <a className={styles.watch} href={reelUrl(playableReels[index])} target="_blank" rel="noreferrer" aria-label={t("Watch Reel {number} on Instagram (opens in a new tab)", { number: index + 1 })}>
+            {t("Watch reel")} <ExternalArrow />
           </a>
         )}
-        <button type="button" data-exit-viewer aria-label="Exit full screen" title="Exit full screen" onClick={close}>×</button>
+        <button type="button" data-exit-viewer aria-label={t("Exit full screen")} title={t("Exit full screen")} onClick={close}>×</button>
       </div>
     </div>
   );
 }
 
-export default function VisualReels() {
+export default function VisualReels({ locale }: { locale: SiteLocale }) {
+  const t = translator(locale);
   const rail = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const player = useRef<HTMLDivElement>(null);
@@ -225,16 +231,16 @@ export default function VisualReels() {
     <section className={styles.section} id="visual-reels" aria-labelledby="visual-reels-title" tabIndex={-1}>
       <header className={styles.heading}>
         <div>
-          <p className="section-label">VIDEO / VERTICAL</p>
-          <h2 id="visual-reels-title">AUDIOVISUAL <span>REELS.</span></h2>
+          <p className="section-label">{t("VIDEO / VERTICAL")}</p>
+          <h2 id="visual-reels-title">{t("AUDIOVISUAL")} <span>{t("REELS.")}</span></h2>
         </div>
-        <p className={styles.browse}>Swipe or scroll <span aria-hidden="true">↔</span></p>
+        <p className={styles.browse}>{t("Swipe or scroll")} <span aria-hidden="true">↔</span></p>
       </header>
 
-      <div className={styles.rail} ref={rail} role="region" aria-label="Scroll audiovisual reels horizontally" tabIndex={0}>
+      <div className={styles.rail} ref={rail} role="region" aria-label={t("Scroll audiovisual reels horizontally")} tabIndex={0}>
         <ol className={styles.cards} role="list">
           {playableReels.map((reel, index) => {
-            const label = `Reel ${index + 1}`;
+            const number = index + 1;
             const poster = <Image src={coverUrl(reel)} width={540} height={960} alt="" unoptimized />;
             const active = playing?.card === index;
             return (
@@ -247,11 +253,11 @@ export default function VisualReels() {
                       data-controls-hidden={(view === "fullscreen" && controlsHidden) || undefined}
                       {...(view === "fullscreen" ? viewerInteractions : {})}
                     >
-                      <div className={styles.media}><ReelMedia index={playing.reel} /></div>
-                      {view === "fullscreen" && <ViewerBar index={playing.reel} step={step} close={closeViewer} />}
+                      <div className={styles.media}><ReelMedia index={playing.reel} locale={locale} /></div>
+                      {view === "fullscreen" && <ViewerBar index={playing.reel} step={step} close={closeViewer} locale={locale} />}
                     </div>
                   ) : active ? poster : (
-                    <button type="button" className={styles.play} aria-label={`Play ${label} here`} onClick={() => playReel(index)}>
+                    <button type="button" className={styles.play} aria-label={t("Play Reel {number} here", { number })} onClick={() => playReel(index)}>
                       {poster}
                       <span><PlayIcon /></span>
                     </button>
@@ -263,12 +269,12 @@ export default function VisualReels() {
                     href={reelUrl(reel)}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`Watch ${label} on Instagram (opens in a new tab)`}
+                    aria-label={t("Watch Reel {number} on Instagram (opens in a new tab)", { number })}
                   >
-                    <span>Watch reel</span><ExternalArrow />
+                    <span>{t("Watch reel")}</span><ExternalArrow />
                   </a>
                   {active && (
-                    <button type="button" className={styles.expand} data-open-viewer aria-label="Full screen" title="Full screen" onClick={() => void openViewer()}>
+                    <button type="button" className={styles.expand} data-open-viewer aria-label={t("Full screen")} title={t("Full screen")} onClick={() => void openViewer()}>
                       <FullscreenIcon />
                     </button>
                   )}
@@ -282,16 +288,16 @@ export default function VisualReels() {
       <dialog
         ref={dialog}
         className={styles.dialog}
-        aria-label="Full-screen reel viewer"
+        aria-label={t("Full-screen reel viewer")}
         onClose={returnToStrip}
       >
         <div className={styles.viewer} data-controls-hidden={controlsHidden || undefined} {...viewerInteractions}>
           {view === "dialog" && playing && (
             <div className={styles.media}>
-              <ReelMedia index={playing.reel} />
+              <ReelMedia index={playing.reel} locale={locale} />
             </div>
           )}
-          <ViewerBar index={playing?.reel ?? null} step={step} close={closeViewer} />
+          <ViewerBar index={playing?.reel ?? null} step={step} close={closeViewer} locale={locale} />
         </div>
       </dialog>
     </section>

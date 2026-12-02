@@ -292,6 +292,12 @@ footer { min-height: 72vh; padding: 7vh 2.2vw max(28px, env(safe-area-inset-bott
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 24px; margin-top: 10vh; }
 }
 
+html:is([lang="gl"], [lang="es"]) .closing-statement p:nth-child(3) { font-size: clamp(2rem, 10.8vw, 12rem); }
+
+@media (max-width: 680px) {
+  html:is([lang="gl"], [lang="es"]) .hero h1 span { font-size: min(1em, 11.2vw); }
+}
+
 @media (hover: none) {
   .release-image > span { transform: translateY(0); }
   .button:hover { transform: none; }

@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
+import { languageAlternates, languagePath, siteLanguages, siteUrl } from "@/lib/site-language";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: "https://owae.ga/",
-      changeFrequency: "weekly",
+    ...siteLanguages.map(({code}) => ({
+      url: `${siteUrl}${languagePath(code)}`,
+      alternates: { languages: Object.fromEntries(Object.entries(languageAlternates).map(([locale, path]) => [locale, `${siteUrl}${path}`])) },
+      changeFrequency: "weekly" as const,
       priority: 1,
-    },
+    })),
     {
       url: "https://owae.ga/Beatmaker_Cues.html",
       changeFrequency: "monthly",

@@ -1,6 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type MouseEvent } from "react";
+import { translator } from "@/lib/site-copy";
+import { languageCookie, languagePath, siteLanguages, type SiteLocale } from "@/lib/site-language";
 import styles from "./SiteIndex.module.css";
 
 type IndexGroup = {
@@ -47,6 +49,11 @@ const groups: IndexGroup[] = [
 
 const destinations = groups.flatMap(({ links }) => links.map(({ id }) => id));
 
+function rememberLanguage(language: SiteLocale) {
+  const secure = location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${languageCookie}=${language}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+}
+
 function currentDestination() {
   const root = document.documentElement;
   if (window.scrollY <= 2) return "top";
@@ -65,7 +72,8 @@ function currentDestination() {
   return current;
 }
 
-export default function SiteIndex() {
+export default function SiteIndex({ locale }: { locale: SiteLocale }) {
+  const t = translator(locale);
   const sheet = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("top");
@@ -81,13 +89,28 @@ export default function SiteIndex() {
     sheet.current?.close();
   }
 
+  function chooseLanguage(event: MouseEvent<HTMLAnchorElement>, language: SiteLocale) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    rememberLanguage(language);
+    if (language === locale) {
+      closeIndex();
+      return;
+    }
+    const hashTarget = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    const visible = hashTarget?.getBoundingClientRect();
+    const fragment = visible && visible.top <= 24 && visible.bottom > 24
+      ? location.hash : current === "top" ? "" : `#${current}`;
+    location.assign(languagePath(language) + fragment);
+  }
+
   return (
     <div className={styles.frame}>
       <button
         type="button"
         className={styles.trigger}
-        aria-label="Open site index"
-        title="Site index"
+        aria-label={t("Open site index")}
+        title={t("Site index")}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="site-index"
@@ -107,33 +130,51 @@ export default function SiteIndex() {
       >
         <div className={styles.titlebar}>
           <p>OWAE.GA / LSN / GAL</p>
-          <h2 id="site-index-title">Index</h2>
-          <button type="button" className={styles.close} aria-label="Close site index" onClick={closeIndex}>
+          <h2 id="site-index-title">{t("Index")}</h2>
+          <button type="button" className={styles.close} aria-label={t("Close site index")} onClick={closeIndex}>
             <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
               <path d="m4 4 12 12M16 4 4 16" />
             </svg>
           </button>
         </div>
-        <nav className={styles.destinations} aria-label="Site index">
+        <nav className={styles.destinations} aria-label={t("Site index")}>
           {groups.map(({ heading, links }) => (
             <div key={links[0].id}>
-              {heading && <h3 className={styles.groupLabel} id={`index-group-${links[0].id}`}>{heading}</h3>}
+              {heading && <h3 className={styles.groupLabel} id={`index-group-${links[0].id}`}>{t(heading)}</h3>}
               <ul className={styles.links} aria-labelledby={heading ? `index-group-${links[0].id}` : undefined}>
                 {links.map(({ id, label, number }) => (
                   <li key={id}>
                     <a className={styles.link} href={`#${id}`} aria-current={current === id ? "location" : undefined} onClick={closeIndex}>
                       {number && <span className={styles.number} aria-hidden="true">{number} /</span>}
-                      {label}
+                      {t(label)}
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
-          <a className={`${styles.link} ${styles.back}`} href="#top" onClick={closeIndex}>
-            <span aria-hidden="true">↑</span> Back to top
-          </a>
         </nav>
+        <div className={styles.indexFooter}>
+          <a className={`${styles.link} ${styles.back}`} href="#top" aria-label={t("Back to top")} onClick={closeIndex}>
+            <span aria-hidden="true">↑</span> {t("Top")}
+          </a>
+          <nav className={styles.languages} aria-label={t("Choose language")}>
+            {siteLanguages.map(({ code, name }) => (
+              <a
+                key={code}
+                className={`${styles.link} ${styles.language}`}
+                href={languagePath(code)}
+                hrefLang={code}
+                lang={code}
+                aria-label={name}
+                aria-current={code === locale ? "true" : undefined}
+                onClick={(event) => chooseLanguage(event, code)}
+              >
+                {code.toUpperCase()}
+              </a>
+            ))}
+          </nav>
+        </div>
       </dialog>
     </div>
   );

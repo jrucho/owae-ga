@@ -100,6 +100,7 @@
     .transport{display:flex; align-items:center; gap:7px 8px; padding:8px 10px; border-top:1px solid var(--line); background:var(--panel); flex-wrap:wrap}
     .transport .btn{min-height:38px; padding:7px 11px; font-size:12px}
     .time{margin-inline-start:auto; font-variant-numeric:tabular-nums; color:var(--sub); font-size:12px}
+    #sourceStatus{color:var(--accent)}
     .mode-chip{border-radius:999px; padding:6px 9px; border:1px solid var(--line); background:var(--chip); font-size:11px}
 
     .cues{padding:10px 12px 14px; border-top:1px solid var(--line); background:var(--panel)}
@@ -113,6 +114,14 @@
     .cue.unset{color:var(--muted)}
     .cue.active{border-color:var(--accent-line); background:var(--accent-tint); color:var(--accent)}
     .cue:hover{border-color:var(--accent-line)}
+    .cue.hit{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+    .cue-utility{display:none; align-items:center; justify-content:center; text-align:center}
+    .cue-utility[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+    .cue-help{width:min(420px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow:auto; padding:18px; border:1px solid var(--line); border-radius:16px; background:var(--panel); color:var(--ink); box-shadow:var(--shadow)}
+    .cue-help::backdrop{background:rgba(0,0,0,.65)}
+    .cue-help h2{margin:0 0 10px}
+    .cue-help ul{padding-inline-start:20px; color:var(--sub); line-height:1.5}
+    .cue-help li + li{margin-top:8px}
     .cue-actions{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px}
     .cue-actions .hint{display:inline-flex; align-items:center; gap:4px}
     .block-label{margin:14px 0 0; color:var(--sub); font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase}
@@ -212,6 +221,17 @@
       .side .row{grid-template-columns:52px minmax(0,1fr) auto auto; gap:4px}
     }
 
+    @media (max-width:760px), (pointer:coarse) and (orientation:landscape){
+      .cue-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .cue-utility{display:flex}
+    }
+    @media (pointer:coarse) and (orientation:landscape) and (min-width:540px) and (max-height:600px){
+      .app{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); grid-template-areas:"header header" "video cues" "settings settings" "footer footer"; align-items:start}
+      .cue-buttons{gap:5px}
+      .cue{min-height:44px; padding-block:5px}
+      .pad{height:46px; gap:4px}
+    }
+
     /* Compact selects on iOS */
     select.input{ min-height:38px; padding:6px 10px; font-size:14px }
   .row{ display:grid; grid-template-columns: 80px minmax(0,1fr) auto auto; gap:8px; align-items:center }
@@ -276,7 +296,8 @@
       <div class="transport" role="group" aria-label="Playback controls">
         <button id="playPause" class="btn primary" aria-label="Play or pause">Play / Pause</button>
         <button id="audioBtn" class="btn small affirm" title="Enable audio engine (iOS)" aria-label="Enable audio engine">Enable Audio</button>
-        <span class="time" id="time" aria-live="polite">00:00 / 00:00</span>
+        <span class="time" id="time" hidden>00:00 / 00:00</span>
+        <span class="time" id="sourceStatus" role="status">Connecting to YouTube…</span>
       </div>
     </section>
 
@@ -290,7 +311,16 @@
       </div>
       <div class="cues" aria-label="Cues section">
           <div class="cue-track" id="cueTrack" aria-label="Cue positions"></div>
-          <div class="cue-buttons" id="cueButtons" role="group" aria-label="Cue buttons"></div>
+          <div class="cue-buttons" id="cueButtons" role="group" aria-label="Cue buttons">
+            <button type="button" class="cue cue-utility" id="cueMarkButton" aria-label="Mark cue with star" aria-pressed="false"><span class="cue-number">*</span><span class="cue-time">Mark</span></button>
+            <button type="button" class="cue cue-utility" id="cueHelpButton" aria-label="Cue help" aria-haspopup="dialog"><span class="cue-number">#</span><span class="cue-time">Help</span></button>
+          </div>
+          <h3 class="block-label">Drum pads</h3>
+          <div class="pads" aria-label="Drum pads">
+            <button type="button" class="pad" data-pad="kick" aria-label="Kick pad"><div class="label">Kick</div><div class="key" id="key_kick">é (MIDI:36)</div></button>
+            <button type="button" class="pad" data-pad="snare" aria-label="Snare pad"><div class="label">Snare</div><div class="key" id="key_snare">à (MIDI:38)</div></button>
+            <button type="button" class="pad" data-pad="hihat" aria-label="Hi‑Hat pad"><div class="label">Hi‑Hat</div><div class="key" id="key_hihat">$ (MIDI:42)</div></button>
+          </div>
           <div class="cue-actions" role="group" aria-label="Cue actions">
             <button id="randomize" class="btn small" title="Random cues (pseudo‑transient)" aria-label="Randomize cues">Random cues</button>
             <label class="hint"><input type="checkbox" id="keepExisting"> Keep existing</label>
@@ -299,12 +329,6 @@
             <button id="clearCues" class="btn small ghost" title="Clear all cues for this video" aria-label="Clear all cues">Clear</button>
             <button id="exportLinkBtn" class="btn small ghost" title="Export as cues link" aria-label="Export as cues link">Cues link</button>
             <button id="importLinkBtn" class="btn small ghost" title="Import from cues link" aria-label="Import from cues link">Import link</button>
-          </div>
-          <h3 class="block-label">Drum pads</h3>
-          <div class="pads" aria-label="Drum pads">
-            <button type="button" class="pad" data-pad="kick" aria-label="Kick pad"><div class="label">Kick</div><div class="key" id="key_kick">é (MIDI:36)</div></button>
-            <button type="button" class="pad" data-pad="snare" aria-label="Snare pad"><div class="label">Snare</div><div class="key" id="key_snare">à (MIDI:38)</div></button>
-            <button type="button" class="pad" data-pad="hihat" aria-label="Hi‑Hat pad"><div class="label">Hi‑Hat</div><div class="key" id="key_hihat">$ (MIDI:42)</div></button>
           </div>
           <h3 class="block-label">Loopers</h3>
           <div class="loopers" id="loopers" aria-label="Loopers (clips)">
@@ -334,10 +358,10 @@
             </button>
           </div>
           <div class="hint" style="margin-top:8px">
-            Cues: <span class="kbd">1–9</span>,<span class="kbd">0</span> or MIDI notes (Cue1..Cue10 → 48–57). Hold <b>Cmd/Ctrl</b> or MIDI <b>Shift</b> to <i>set</i> cues; otherwise you <i>play</i> them. If a cue is empty, pressing its number will set it automatically.
+            Cues: <span class="kbd">1–9</span> <span class="kbd">0</span> · MIDI 48–57. Tap an empty pad to mark the current position.
           </div>
           <div class="hint" style="margin-top:4px">
-            Loops: <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span> <span class="kbd">F</span> — Tap: Record → Play → Overdub. Double‑tap: Stop. Double‑tap + hold: Erase. Hold <b>Shift</b>/<b>Cmd</b> to run multiple.
+            Loops: <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span> <span class="kbd">F</span> · Tap to record, play or overdub. Double-tap to stop; hold the second tap to erase. Hold Shift or Cmd to run more than one loop.
           </div>
       </div>
     </section>
@@ -395,13 +419,13 @@
             <button id="learnSnare" class="btn small">Learn Snare</button>
             <button id="learnHihat" class="btn small">Learn Hi‑Hat</button>
             <button id="learnLoops" class="btn small">Learn Loops (4)</button>
-            <button id="learnShift" class="btn small">Learn Shift</button>
+            <button id="learnShift" class="btn small">Learn * (Mark)</button>
             <button id="learnRand" class="btn small">Learn Randomize</button>
             <button id="learnUndo" class="btn small">Learn Undo</button>
             <button id="learnRedo" class="btn small">Learn Redo</button>
             <button id="resetMidi" class="btn small ghost">Reset MIDI Map</button>
           </div>
-          <div class="hint" style="margin-top:6px">Shift (hold‑to‑set): <b id="shiftLabel">—</b></div>
+          <div class="hint" style="margin-top:6px">* Mark · MIDI note: <b id="shiftLabel">—</b></div>
         </div>
       </details>
 
@@ -523,6 +547,18 @@
   </div>
 
   <!-- Cues link export modal -->
+  <dialog id="cueHelp" class="cue-help" aria-labelledby="cueHelpTitle">
+    <h2 id="cueHelpTitle">Playing the cue pads</h2>
+    <ul>
+      <li><b>1–9 and 0:</b> Tap an empty pad to mark where you are. Tap it again to jump back.</li>
+      <li><b>* Mark:</b> Tap <b>*</b>, then a number to replace its cue. You can also hold <b>*</b> while pressing numbers.</li>
+      <li><b>Clear:</b> Hold a numbered pad to erase its cue.</li>
+      <li><b>Drums:</b> Kick, Snare and Hi-Hat play separately from YouTube.</li>
+      <li><b>MIDI:</b> In MIDI settings, choose <b>Learn * (Mark)</b> and press a note on your controller.</li>
+    </ul>
+    <form method="dialog"><button class="btn primary" type="submit">Close help</button></form>
+  </dialog>
+
   <div id="linkModal" class="gate" aria-hidden="true">
     <div class="gate-card">
       <h2>Export Cues Link</h2>
@@ -553,8 +589,10 @@
     </div>
   </div>
 
+  <script src="/beatmaker-language.js"></script>
   <script>
     const $ = sel => document.querySelector(sel);
+    const ui = window.beatmakerText || ((message,values)=>values ? message.replace(/\{(\w+)\}/g,(token,key)=>values[key] ?? token) : message);
     const pad = (n)=> String(Math.floor(n)).padStart(2,'0');
   const fmt = (s)=> {
     const sec = Math.floor(s);
@@ -580,7 +618,7 @@
       const expanded = !controlsCollapsed;
       if(btn){
         btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-        btn.textContent = expanded ? 'Controls ▼' : 'Controls ▲';
+         btn.textContent = ui(expanded ? 'Controls ▼' : 'Controls ▲');
       }
       try{ adjustPlayerLayout(); }catch(_){ }
     }
@@ -613,147 +651,247 @@
   // =========================
   // YouTube: dual path (YT API or CSP-safe lite wrapper via postMessage)
   // =========================
-  let player=null, duration=0, lastVideoId=null, state=-1, currentTime=0, videoData={};
-  let useLite=false; // flips true if YT API cannot load
   const DEFAULT_VIDEO_ID = 'A8UrExagECo';
+  const YOUTUBE_HOST = 'https://www.youtube-nocookie.com';
+  let player=null, playerReady=false, playerFailed=false, videoAudioEnabled=false;
+  let duration=0, lastVideoId=DEFAULT_VIDEO_ID, requestedVideoId=DEFAULT_VIDEO_ID, state=-1;
   let navMode = 'single'; // 'single' | 'search' | 'playlist'
-  let wantPrimePlayer=false;
-  let playerPrimed=false;
+  let pendingSource=null, pendingCue=null, cueTimer=0, lastCueSeek=-Infinity, switchingFrom=null;
+  const BUFFERED_CUE_INTERVAL_MS=32;
 
-  function markPlayerDirty(){ playerPrimed=false; }
-  function primePlayer(force=false){
-    if(force) wantPrimePlayer=true;
-    if(playerPrimed || !player || (!wantPrimePlayer && !force)) return;
+  function showSourceStatus(){
+    const message = playerFailed ? ui('Video unavailable') : !playerReady ? ui('Connecting to YouTube…')
+      : state===3 ? ui('Buffering…') : !duration ? ui('Loading video…') : '';
+    const status = $('#sourceStatus');
+    if(status.textContent!==message) status.textContent=message;
+    status.hidden=!message;
+    $('#time').hidden=!!message;
+  }
+
+  function clearPendingCue(){
+    pendingCue=null;
+    clearTimeout(cueTimer);
+    cueTimer=0;
+    lastCueSeek=-Infinity;
+  }
+
+  function enableVideoAudio(){
+    videoAudioEnabled=true;
+    if(playerReady) try{ player.unMute?.(); }catch(_){ }
+  }
+
+  function flushCue(){
+    if(!pendingCue || !playerReady || !duration || pendingCue.videoId!==lastVideoId) return;
+    // A stalled embed only needs the latest of several hits arriving in the same frame.
+    const delay = state===3 ? BUFFERED_CUE_INTERVAL_MS - (performance.now() - lastCueSeek) : 0;
+    if(delay>0){
+      if(!cueTimer) cueTimer=setTimeout(()=>{ cueTimer=0; flushCue(); }, delay);
+      return;
+    }
+    const { time } = pendingCue;
+    pendingCue=null;
+    clearTimeout(cueTimer);
+    cueTimer=0;
     try{
-      if(typeof player.playVideo === 'function'){ player.playVideo(); }
-      else if(typeof player.post === 'function'){ player.post('playVideo'); }
-      if(typeof player.getCurrentTime === 'function' && typeof player.seekTo === 'function'){
-        const cur = Number(player.getCurrentTime()||0);
-        if(!Number.isNaN(cur)) player.seekTo(cur, true);
-      }
-      playerPrimed=true;
-    }catch(_){ }
+      const playing = player.getPlayerState?.() ?? state;
+      lastCueSeek=performance.now();
+      player.seekTo(clamp(time,0,duration), true);
+      if(playing!==1 && playing!==3) player.playVideo?.();
+    }catch(_){ toast('Could not play cue'); }
+  }
+
+  function dispatchSource(){
+    if(!playerReady || !pendingSource) return;
+    const load = pendingSource;
+    pendingSource=null;
+    try{ load(); }catch(_){ onPlayerError(); }
+  }
+
+  function changeSource(videoId, load){
+    clearPendingCue();
+    playerFailed=false;
+    duration=0;
+    state=-1;
+    requestedVideoId=videoId;
+    switchingFrom=videoId ? null : lastVideoId;
+    lastVideoId=videoId;
+    loadCues();
+    pendingSource=load;
+    dispatchSource();
+    showSourceStatus();
+  }
+
+  function onPlayerReady(instance){
+    if(player!==instance || playerReady) return;
+    playerReady=true;
+    player.getIframe?.()?.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
+    if(videoAudioEnabled) player.unMute?.();
+    else player.mute?.();
+    dispatchSource();
+    updateMeta();
+    showSourceStatus();
+  }
+
+  function onPlayerState(next){
+    state=next;
+    if(state===0 || state===2) stopAllLoopers();
+    updateMeta();
+    showSourceStatus();
+  }
+
+  function onPlayerError(){
+    playerFailed=true;
+    duration=0;
+    clearPendingCue();
+    requestRenderCues();
+    showSourceStatus();
   }
 
     // ---- Lite wrapper
     function createLitePlayer(){
-      useLite = true;
-      const host = 'https://www.youtube-nocookie.com';
       const iframe = document.createElement('iframe');
-  iframe.id = 'ytlite';
-  iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  // Preload default video immediately for faster startup
-  iframe.src = `${host}/embed/${DEFAULT_VIDEO_ID}?enablejsapi=1&playsinline=1&rel=0&modestbranding=1&controls=1&autoplay=1`;
-      iframe.style.width='100%';
-      iframe.style.height='100%';
+      iframe.id = 'ytlite';
+      iframe.title = ui('YouTube player');
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
-      $('#player').innerHTML='';
-      $('#player').appendChild(iframe);
-      markPlayerDirty();
-
-      const armListening = ()=>{ setTimeout(()=>{ try{ iframe.contentWindow.postMessage(JSON.stringify({event:'listening'}), '*'); }catch(e){} }, 400); };
+      const params = `enablejsapi=1&playsinline=1&rel=0&controls=1&autoplay=1&hl=${document.documentElement.lang}${location.protocol.startsWith('http') ? '&origin='+encodeURIComponent(location.origin) : ''}`;
+      let currentTime=0, videoDuration=0, videoData={}, playlistIndex=null;
+      const post = (message)=> iframe.contentWindow?.postMessage(JSON.stringify(message), YOUTUBE_HOST);
+      function loadFrame(path){
+        playerReady=false;
+        currentTime=0; videoDuration=0; videoData={}; playlistIndex=null;
+        iframe.src=`${YOUTUBE_HOST}/embed${path}`;
+      }
 
       const api = {
-        iframe,
-        post(func, args=[]) { try{ iframe.contentWindow.postMessage(JSON.stringify({event:'command', func, args}), '*'); }catch(e){} },
+        post(func, args=[]) { post({event:'command', func, args}); },
         playVideo(){ api.post('playVideo'); },
         pauseVideo(){ api.post('pauseVideo'); },
         seekTo(t, allow){ api.post('seekTo',[Number(t)||0, !!allow]); },
         mute(){ api.post('mute'); },
         unMute(){ api.post('unMute'); },
-        getCurrentTime(){ return currentTime||0; },
-        getDuration(){ return duration||0; },
+        getCurrentTime(){ return currentTime; },
+        getDuration(){ return videoDuration; },
         getPlayerState(){ return state; },
         getVideoData(){ return videoData; },
-  getIframe(){ return iframe; },
-  cueVideoById(id){ lastVideoId=id; iframe.src=`${host}/embed/${id}?enablejsapi=1&playsinline=1&rel=0&modestbranding=1&controls=1`; armListening(); },
-        loadPlaylist(opts){
-          const q = opts.list || opts.q || '';
-          const index = Number.isInteger(opts.index)? opts.index:0;
-          const lt = opts.listType || 'search';
-          iframe.src = `${host}/embed?enablejsapi=1&playsinline=1&rel=0&modestbranding=1&controls=1&listType=${encodeURIComponent(lt)}&list=${encodeURIComponent(q)}&index=${index}`;
-          // Track navigation mode and playlist state
-          try{
-            if(lt==='playlist'){
-              navMode='playlist';
-              lastPlaylist={ id:q, index:index };
-              savePlaylist?.();
-            } else {
-              navMode='search';
-            }
-          }catch(_){}
-          armListening();
+        getPlaylistIndex(){ return playlistIndex; },
+        getIframe(){ return iframe; },
+        loadVideoById(id){ loadFrame(`/${encodeURIComponent(id)}?${params}`); },
+        loadPlaylist({listType,list,index}){
+          loadFrame(`?${params}&listType=${encodeURIComponent(listType)}&list=${encodeURIComponent(list)}&index=${index}`);
         },
         nextVideo(){ api.post('nextVideo'); },
         previousVideo(){ api.post('previousVideo'); }
       };
 
-      // event wiring
+      iframe.addEventListener('load', ()=>post({event:'listening'}));
+      loadFrame(`/${DEFAULT_VIDEO_ID}?${params}&mute=1`);
+      $('#player').replaceChildren(iframe);
       window.addEventListener('message', (ev)=>{
-        if(ev.source !== iframe.contentWindow) return;
+        if(ev.origin!==YOUTUBE_HOST || ev.source!==iframe.contentWindow) return;
         let data = ev.data;
         if(typeof data === 'string'){
           try{ data = JSON.parse(data); }catch(e){ return; }
         }
         if(!data) return;
         if(data.event === 'onReady'){
-          // subscribe to info updates
           api.post('addEventListener',['onStateChange']);
-          api.post('addEventListener',['onPlaybackRateChange']);
-          api.post('addEventListener',['onPlaybackQualityChange']);
           api.post('addEventListener',['onError']);
-          api.post('addEventListener',['onApiChange']);
-          primePlayer();
-        }
-        if(data.event === 'onStateChange'){
-          state = data.info;
-          if(state===0 || state===2){ try{ stopAllLoopers(); }catch(_){} }
-        }
-        if(data.event === 'infoDelivery' && data.info){
-          if(typeof data.info.currentTime === 'number') currentTime = data.info.currentTime;
-          if(typeof data.info.duration === 'number') duration = Math.max(duration, data.info.duration);
-          if(typeof data.info.playlistIndex === 'number'){
-            try{ lastPlaylist.index = data.info.playlistIndex; savePlaylist?.(); }catch(_){ }
+          onPlayerReady(api);
+        } else if(data.event === 'onStateChange'){
+          onPlayerState(data.info);
+        } else if(data.event === 'onError'){
+          onPlayerError();
+        } else if((data.event === 'infoDelivery' || data.event === 'initialDelivery') && data.info){
+          const info=data.info;
+          if(info.videoData?.video_id && info.videoData.video_id!==videoData.video_id){
+            videoData=info.videoData;
+            videoDuration=0;
+            currentTime=0;
           }
-          if(data.info.videoData){
-            videoData = data.info.videoData;
-            if(videoData.video_id && lastVideoId!==videoData.video_id){ markPlayerDirty(); lastVideoId = videoData.video_id; loadCues(); toast('Loaded: ' + (videoData.title||videoData.video_id)); }
-          }
+          if(typeof info.currentTime==='number') currentTime=info.currentTime;
+          if(typeof info.duration==='number') videoDuration=info.duration;
+          if(Number.isInteger(info.playlistIndex)) playlistIndex=info.playlistIndex;
+          if(typeof info.playerState==='number' && state!==info.playerState) onPlayerState(info.playerState);
+          else updateMeta();
         }
       });
-
-  // kick off message listening
-  armListening();
-
       return api;
     }
 
     // ---- Try to load official API; fallback to lite on failure
     function loadYT(){
       return new Promise((resolve)=>{
+        let settled=false;
+        const finish = (ok)=>{ if(!settled){ settled=true; clearTimeout(timeout); resolve(ok); } };
+        const timeout=setTimeout(()=>finish(false),3500);
+        window.onYouTubeIframeAPIReady = ()=>{
+          if(settled || typeof window.YT?.Player!=='function') return;
+          const playerVars = { playsinline:1, rel:0, controls:1, autoplay:1, mute:1, hl:document.documentElement.lang };
+          if(location.protocol.startsWith('http')) playerVars.origin=location.origin;
+          try{
+            player = new window.YT.Player('player', {
+              height:'390', width:'640', videoId:DEFAULT_VIDEO_ID, host:YOUTUBE_HOST, playerVars,
+              events:{
+                onReady:(event)=>onPlayerReady(event.target),
+                onStateChange:(event)=>{ if(event.target===player) onPlayerState(event.data); },
+                onError:(event)=>{ if(event.target===player) onPlayerError(); },
+              }
+            });
+            finish(true);
+          }catch(_){ finish(false); }
+        };
+        if(typeof window.YT?.Player==='function'){ window.onYouTubeIframeAPIReady(); return; }
         const tag = document.createElement('script');
         tag.src = 'https://www.youtube.com/iframe_api';
-        let settled=false;
-        tag.onload = ()=>{ settled=true; resolve('ok'); };
-        tag.onerror = ()=>{ settled=true; resolve('blocked'); };
+        tag.onerror = ()=>finish(false);
         document.body.appendChild(tag);
-        setTimeout(()=>{ if(!settled) resolve('timeout'); }, 1500);
       });
     }
-    window.onYouTubeIframeAPIReady = ()=>{
-      // Build standard player (preload default video fast)
-      const cfg = { height:'390', width:'640', videoId:DEFAULT_VIDEO_ID, host:'https://www.youtube-nocookie.com', playerVars:{ playsinline:1, rel:0, modestbranding:1, controls:1, autoplay:1 } };
-      if(location.protocol.startsWith('http')) cfg.origin = location.origin;
-      player = new YT.Player('player', { ...cfg, events:{ onReady, onStateChange: (e)=>{ try{ state=e.data; if(state===0 || state===2){ stopAllLoopers(); } }catch(_){} }, onError: ()=>{} } });
-      markPlayerDirty();
-    };
 
-  function onReady(){ try{ player.mute(); }catch(e){} try{ const iframe = player.getIframe(); iframe?.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen'); }catch(e){} tick(); primePlayer(); }
+  function updateMeta(){
+    if(!playerReady || playerFailed || pendingSource) return;
+    try{
+      const data = player.getVideoData?.();
+      const length = Number(player.getDuration?.());
+      if(!data?.video_id || (requestedVideoId && data.video_id!==requestedVideoId) || !Number.isFinite(length) || length<=0) return;
+      if(data.video_id===switchingFrom && state!==1 && state!==5) return;
+      const first=!duration;
+      duration=length;
+      requestedVideoId=null;
+      switchingFrom=null;
+      if(lastVideoId!==data.video_id){
+        clearPendingCue();
+        lastVideoId=data.video_id;
+        loadCues();
+      } else if(first) requestRenderCues();
+      const index=player.getPlaylistIndex?.();
+      const list=navMode==='playlist' ? lastPlaylist : navMode==='search' ? lastSearch : null;
+      if(list && Number.isInteger(index) && index>=0 && list.index!==index){
+        list.index=index;
+        if(navMode==='playlist') savePlaylist(); else saveSearch();
+      }
+      flushCue();
+      showSourceStatus();
+    }catch(_){ }
+  }
 
-  function initLiteIfNeeded(){ if(!player){ player = createLitePlayer(); tick(); } }
-
-  function updateMeta(){ try{ duration = Math.floor((player.getDuration&&player.getDuration())||duration||0); const data = player.getVideoData? player.getVideoData():{}; if(data && data.video_id && lastVideoId!==data.video_id){ markPlayerDirty(); lastVideoId=data.video_id; loadCues(); toast('Loaded: ' + (data.title||data.video_id));} }catch(e){} }
-  function tick(){ try{ const cur=((player.getCurrentTime&&player.getCurrentTime())||0); const dur=((player.getDuration&&player.getDuration())||0); if(dur) duration=dur; const pct=duration? ((cur/duration)*100).toFixed(2):0; $('#fill').style.width = pct+'%'; $('#scrub').style.left = pct+'%'; $('#bar').setAttribute('aria-valuenow', pct); $('#time').textContent = `${fmt(cur)} / ${fmt(duration||0)}`; }catch(e){} requestAnimationFrame(tick); }
+  let nextMeta=0, nextProgress=0;
+  function tick(now){
+    if(now>=nextMeta){ nextMeta=now+200; updateMeta(); }
+    if(now>=nextProgress){
+      nextProgress=now+50;
+      try{
+        const cur=duration ? clamp(player.getCurrentTime?.()||0,0,duration) : 0;
+        const pct=duration ? ((cur/duration)*100).toFixed(2) : 0;
+        $('#fill').style.width = pct+'%';
+        $('#scrub').style.left = pct+'%';
+        $('#bar').setAttribute('aria-valuenow',pct);
+        $('#time').textContent = `${fmt(cur)} / ${fmt(duration)}`;
+      }catch(_){ }
+    }
+    requestAnimationFrame(tick);
+  }
 
     function extractId(input){ if(!input) return ''; input=input.trim(); if(/^[a-zA-Z0-9_-]{11}$/.test(input)) return input; try{ const u=new URL(input); if(u.hostname.includes('youtube.com')){ if(u.searchParams.get('v')) return u.searchParams.get('v'); const m=u.pathname.match(/\/embed\/([a-zA-Z0-9_-]{11})/); if(m) return m[1]; } if(u.hostname==='youtu.be'){ const p=u.pathname.split('/').filter(Boolean)[0]; if(p && p.length===11) return p; } }catch(e){} return ''; }
     function extractPlaylistId(input){ if(!input) return ''; input=String(input).trim(); try{ const u=new URL(input); const list=u.searchParams.get('list'); if(list) return list; }catch(e){} if(/^(PL|LL|UU|FL)[A-Za-z0-9_-]{10,}$/.test(input)) return input; return ''; }
@@ -768,13 +906,37 @@
     function loadPlaylistState(){ try{ const s=JSON.parse(localStorage.getItem(PLAYLIST_KEY)||'null'); if(s && s.id) lastPlaylist=s; }catch(e){} }
     function savePlaylist(){ localStorage.setItem(PLAYLIST_KEY, JSON.stringify(lastPlaylist)); }
 
-  function ensurePlayer(){ if(!player){ initLiteIfNeeded(); } }
-  function loadDefaultVideo(){ ensurePlayer(); loadVideoById(DEFAULT_VIDEO_ID); }
-  function loadVideoById(id){ ensurePlayer(); navMode='single'; try{ if(useLite && player.cueVideoById){ player.cueVideoById(id); markPlayerDirty(); } else if(player.cueVideoById){ player.cueVideoById(id); markPlayerDirty(); player.playVideo?.(); } setTimeout(updateMeta, 500);}catch(e){ toast('Could not load video.'); } }
-  function searchQuery(q,opts={}){ ensurePlayer(); const index = Number.isInteger(opts.index)? opts.index:0; try{ if(useLite && player.loadPlaylist){ player.loadPlaylist({listType:'search', list:q, index}); markPlayerDirty(); setTimeout(()=>{ try{ player.playVideo?.(); }catch(_){} }, 600); } else if(player.loadPlaylist){ player.loadPlaylist({ listType:'search', list:q, index }); markPlayerDirty(); player.playVideo?.(); } lastSearch={q, index}; navMode='search'; saveSearch(); setTimeout(updateMeta,800); }catch(e){ toast('Search failed'); } }
-  function loadPlaylistById(id, index=0){ ensurePlayer(); try{ if(player.loadPlaylist){ player.loadPlaylist({ listType:'playlist', list:id, index }); markPlayerDirty(); player.playVideo?.(); lastPlaylist={ id, index }; navMode='playlist'; savePlaylist(); setTimeout(updateMeta,800); } else { toast('Playlist not supported'); } }catch(e){ toast('Playlist load failed'); } }
-  function navigateNext(){ ensurePlayer(); if(navMode==='single'){ toast('Load a search or playlist first'); return; } try{ if(player && typeof player.nextVideo==='function'){ player.nextVideo(); markPlayerDirty(); setTimeout(()=>{ try{ if(navMode==='playlist' && player.getPlaylistIndex){ lastPlaylist.index = player.getPlaylistIndex(); savePlaylist(); } else if(navMode==='search'){ lastSearch.index = (lastSearch.index||0)+1; saveSearch(); } }catch(_){} }, 500); ensureAudio(); return; } }catch(_){} if(navMode==='playlist' && lastPlaylist.id){ lastPlaylist.index = (lastPlaylist.index||0)+1; savePlaylist(); loadPlaylistById(lastPlaylist.id, lastPlaylist.index); ensureAudio(); return; } if(navMode==='search' && lastSearch.q){ lastSearch.index = (lastSearch.index||0)+1; saveSearch(); searchQuery(lastSearch.q,{index:lastSearch.index}); ensureAudio(); return; } }
-  function navigatePrev(){ ensurePlayer(); if(navMode==='single'){ toast('Load a search or playlist first'); return; } try{ if(player && typeof player.previousVideo==='function'){ player.previousVideo(); markPlayerDirty(); setTimeout(()=>{ try{ if(navMode==='playlist' && player.getPlaylistIndex){ lastPlaylist.index = player.getPlaylistIndex(); savePlaylist(); } else if(navMode==='search'){ lastSearch.index = Math.max(0,(lastSearch.index||0)-1); saveSearch(); } }catch(_){} }, 500); ensureAudio(); return; } }catch(_){} if(navMode==='playlist' && lastPlaylist.id){ lastPlaylist.index = Math.max(0,(lastPlaylist.index||0)-1); savePlaylist(); loadPlaylistById(lastPlaylist.id, lastPlaylist.index); ensureAudio(); return; } if(navMode==='search' && lastSearch.q){ lastSearch.index = Math.max(0,(lastSearch.index||0)-1); saveSearch(); searchQuery(lastSearch.q,{index:lastSearch.index}); ensureAudio(); return; } }
+  function loadVideoById(id){
+    navMode='single';
+    changeSource(id, ()=>player.loadVideoById(id));
+  }
+  function searchQuery(q,index=0){
+    lastSearch={q,index}; navMode='search'; saveSearch();
+    changeSource(null, ()=>player.loadPlaylist({listType:'search',list:q,index}));
+  }
+  function loadPlaylistById(id,index=0){
+    lastPlaylist={id,index}; navMode='playlist'; savePlaylist();
+    changeSource(null, ()=>player.loadPlaylist({listType:'playlist',list:id,index}));
+  }
+  function navigateBy(direction){
+    if(navMode==='single'){ toast('Load a search or playlist first'); return; }
+    if(!playerReady){ toast('Wait for YouTube to connect'); return; }
+    changeSource(null, ()=>direction>0 ? player.nextVideo() : player.previousVideo());
+  }
+
+  function togglePlayback(){
+    ensureAudio();
+    if(!playerReady){ toast('Wait for YouTube to connect'); return; }
+    const playing = player.getPlayerState?.() ?? state;
+    if(playing===1 || playing===3){
+      clearPendingCue();
+      player.pauseVideo();
+      stopAllLoopers();
+    } else {
+      if(!videoAudioEnabled) enableVideoAudio();
+      player.playVideo();
+    }
+  }
   // Removed SAMPLE_QUERIES and autoRandomSample; Random now uses CURATED_PLAYLISTS IDs only.
   const CURATED_PLAYLISTS = [
     'PLW4NDfp3IicGgq6eRsBI1oJrC0lrPcyHU',
@@ -807,13 +969,21 @@
   }
 
     document.addEventListener('DOMContentLoaded', ()=>{
-    loadSearch(); loadPlaylistState();
-    $('#searchForm').addEventListener('submit', (e)=>{ e.preventDefault(); const q=$('#query').value.trim(); const pl=extractPlaylistId(q); const id=extractId(q); if(pl){ ensurePlayer(); loadPlaylistById(pl,0); ensureAudio(); } else if(id){ ensurePlayer(); loadVideoById(id); ensureAudio(); } else { ensurePlayer(); searchQuery(q,{index:0}); ensureAudio(); } });
-    $('#loadBtn').addEventListener('click', ()=>{ const q=$('#query').value.trim(); const pl=extractPlaylistId(q); const id=extractId(q); if(pl){ ensurePlayer(); loadPlaylistById(pl,0); ensureAudio(); } else if(id){ ensurePlayer(); loadVideoById(id); ensureAudio(); } else { ensurePlayer(); searchQuery(q,{index:0}); ensureAudio(); } });
-    $('#randomBtn').addEventListener('pointerdown', ()=>{ setRandomBarPlaylist(); });
-    $('#prevBtn').addEventListener('pointerdown', ()=>{ navigatePrev(); });
-    $('#nextBtn').addEventListener('pointerdown', ()=>{ navigateNext(); });
-      });
+      loadSearch(); loadPlaylistState();
+      const loadSource=()=>{
+        const q=$('#query').value.trim();
+        if(!q) return;
+        const pl=extractPlaylistId(q), id=extractId(q);
+        if(pl) loadPlaylistById(pl);
+        else if(id) loadVideoById(id);
+        else searchQuery(q);
+      };
+      $('#searchForm').addEventListener('submit', (e)=>{ e.preventDefault(); loadSource(); });
+      $('#loadBtn').addEventListener('click', loadSource);
+      $('#randomBtn').addEventListener('pointerdown', setRandomBarPlaylist);
+      $('#prevBtn').addEventListener('pointerdown', ()=>navigateBy(-1));
+      $('#nextBtn').addEventListener('pointerdown', ()=>navigateBy(1));
+    });
 
     // ===== Undo/Redo =====
     const hist=[], future=[]; const MAX_HIST=100; const cloneList=()=> cueState.list.map(v=> v==null? null: Number(v));
@@ -830,14 +1000,20 @@
 
     // ===== Cues =====
     const cueState = { list: new Array(10).fill(null) };
-    const cueEraseGuard = new Array(10).fill(false);
     const storageKey = ()=> lastVideoId? `bm:cues:${lastVideoId}`: null;
     function loadCues(){ cueState.list = new Array(10).fill(null); const k=storageKey(); if(k){ try{ const saved=JSON.parse(localStorage.getItem(k)||'null'); if(Array.isArray(saved)) cueState.list = saved.slice(0,10).concat(new Array(10).fill(null)).slice(0,10); }catch(e){} } requestRenderCues(true); updateUndoRedoUI(); }
     function saveCues(){ const k=storageKey(); if(k) localStorage.setItem(k, JSON.stringify(cueState.list)); }
   function setCue(i,t,opts={record:true}){ if(opts.record) pushHistory(); cueState.list[i]=clamp(Number(t),0,Number(duration)||0); saveCues(); requestRenderCues(); }
-    function clearCue(i){ pushHistory(); cueState.list[i]=null; saveCues(); requestRenderCues(); toast('Cue ' + (i===9?0:i+1) + ' cleared'); }
+    function clearCue(i){ pushHistory(); cueState.list[i]=null; saveCues(); requestRenderCues(); toast('Cue {number} cleared', {number:i===9?0:i+1}); }
     function clearCues(){ pushHistory(); cueState.list = new Array(10).fill(null); saveCues(); requestRenderCues(); toast('All cues cleared'); }
-  function jumpToCue(i){ const t=cueState.list[i]; if(typeof t==='number') try{ if(!looperInternalAction) try{ looperNotifyCue(i); }catch(_){} primePlayer(true); player.seekTo(t,true); if(!useLite){ player.playVideo(); } else { player.playVideo?.(); } }catch(e){} }
+    function jumpToCue(i){
+      const time=cueState.list[i];
+      if(!Number.isFinite(time) || !lastVideoId || playerFailed) return;
+      if(!looperInternalAction) looperNotifyCue(i);
+      if(!videoAudioEnabled) enableVideoAudio();
+      pendingCue={time,videoId:lastVideoId};
+      flushCue();
+    }
 
     // Export / Import cues
     async function copyText(text){
@@ -909,29 +1085,12 @@
     function importCuesFromLink(link, opts={loadVideo:true}){
       const { videoId, cues, count } = parseCuesLink(link||'');
       if(!count){ toast('No cue_points found'); return; }
-      const vid = videoId || lastVideoId || '';
-      if(opts.loadVideo && videoId){ ensurePlayer(); loadVideoById(videoId); }
-      // Wait for duration if we are loading a different video
-      const start = Date.now();
-      const apply = ()=>{
-        pushHistory();
-        if(vid) lastVideoId = vid;
-        if((duration||0) > 0){
-          cueState.list = cues.map(v=> v==null? null: clamp(Number(v),0,Number(duration)||0));
-        } else {
-          // Avoid clamping to 0s if duration unknown yet
-          cueState.list = cues.slice();
-        }
-        saveCues(); requestRenderCues(); updateUndoRedoUI();
-        toast('Cues imported from link' + (videoId?' • '+videoId:''));
-      };
-      const wait = ()=>{
-        const ready = (!opts.loadVideo) || ((lastVideoId===vid) && (duration||0)>0);
-        if(ready){ apply(); return; }
-        if(Date.now()-start > 5000){ apply(); return; }
-        setTimeout(wait, 200);
-      };
-      wait();
+      if(opts.loadVideo && videoId) loadVideoById(videoId);
+      if(!lastVideoId){ toast('Load a video first'); return; }
+      pushHistory();
+      cueState.list=cues.map(time=>time==null || !duration ? time : clamp(time,0,duration));
+      saveCues(); requestRenderCues(); updateUndoRedoUI();
+      toast('Cues imported from link');
     }
     async function importCuesFromClipboard(){
       let text='';
@@ -966,8 +1125,8 @@
 
     function updateCueButton(button, index, time){
       const empty = time == null;
-      const stamp = empty ? 'Empty' : fmt(time);
-      const name = 'Cue ' + (index===9?0:index+1) + ' — ' + stamp;
+      const stamp = empty ? ui('Empty') : fmt(time);
+      const name = ui('Cue')+' '+(index===9?0:index+1)+' — '+stamp;
       button.classList.toggle('unset', empty);
       button.classList.toggle('active', !empty);
       button.title = name;
@@ -975,22 +1134,40 @@
       button.querySelector('.cue-time').textContent = empty ? stamp : stamp.split('.')[0];
     }
 
-    function triggerCuePad(i){
-      if(!duration){ toast('Load a video first'); return; }
-      const cur=(player&&player.getCurrentTime? player.getCurrentTime():0)||0;
-      if(cueMode==='set' || cueState.list[i]==null){
+    const cueButtons=[], cueHitTimers=[];
+    let cueMarkArmed=false, starPointer=null, starUsed=false, midiStarUsed=false;
+    function markingCue(){ return cueMarkArmed || starPointer!==null || midiShiftActive; }
+    function syncCueMode(){
+      $('#cueMarkButton').setAttribute('aria-pressed',String(markingCue()));
+      $('#modeLabel').textContent=ui(markingCue() ? 'Mark' : cueMode==='set' ? 'Set' : 'Play');
+      $('#modeToggle').setAttribute('aria-pressed',String(cueMode==='set'));
+    }
+    function toggleCueMark(){ cueMarkArmed=!cueMarkArmed; syncCueMode(); }
+    function toggleCueMode(){ cueMode=cueMode==='play' ? 'set' : 'play'; syncCueMode(); }
+    function showCueHelp(){ const help=$('#cueHelp'); if(!help.open) help.showModal(); }
+    function triggerCuePad(i, forceSet=false){
+      const button=cueButtons[i];
+      if(button){
+        button.classList.add('hit');
+        clearTimeout(cueHitTimers[i]);
+        cueHitTimers[i]=setTimeout(()=>button.classList.remove('hit'),110);
+      }
+      if(forceSet || markingCue() || cueMode==='set' || cueState.list[i]==null){
+        if(!duration || !lastVideoId){ toast('Wait for the video before setting a cue'); return; }
+        if(starPointer!==null) starUsed=true;
+        if(midiShiftActive) midiStarUsed=true;
+        cueMarkArmed=false;
+        syncCueMode();
+        const cur=player.getCurrentTime?.()||0;
         setCue(i,cur,{record:true});
-        toast('Set cue ' + (i===9?0:i+1) + ' @ ' + fmt(cur));
+        toast('Set cue {number} @ {time}', {number:i===9?0:i+1,time:fmt(cur)});
       } else {
         jumpToCue(i);
       }
     }
 
-    function renderCues(){
-      const wrap=$('#cueButtons');
-      const focused = wrap.contains(document.activeElement) ? document.activeElement.dataset.idx : null;
-      wrap.innerHTML='';
-      cueState.list.forEach((v,i)=>{
+    function createCueButtons(wrap){
+      cueState.list.forEach((_,i)=>{
         const b=document.createElement('button');
         b.type='button';
         b.className='cue';
@@ -1001,61 +1178,40 @@
         const time=document.createElement('span');
         time.className='cue-time';
         b.append(number,time);
-        updateCueButton(b,i,v);
-        b.addEventListener('keydown', (e)=>{
-          if(e.key!=='Enter' && e.key!==' ') return;
-          e.preventDefault(); e.stopPropagation();
-          if(!e.repeat) triggerCuePad(i);
-        });
-        // Long-press to clear this cue
-        let pressTimer=null, cleared=false;
-        const cancelTimer=()=>{ if(pressTimer){ clearTimeout(pressTimer); pressTimer=null; } };
-        // Block any text selection/dragging on long-press
-        b.addEventListener('selectstart', (e)=>{ try{ e.preventDefault(); }catch(_){ } });
-        b.addEventListener('dragstart', (e)=>{ try{ e.preventDefault(); }catch(_){ } });
-        let lastDownAt = 0;
-        let isDown=false;
-        const onPressStart = (e)=>{
-          try{ e.preventDefault(); e.stopPropagation(); }catch(_){ }
-          if(isDown) return;
-          if(!duration){ toast('Load a video first'); return; }
-          const now = Date.now();
-          if(lastDownAt && (now - lastDownAt) < 60){ return; }
-          lastDownAt = now;
-          isDown = true;
-          // start hold-to-clear only if this cue is already set
-          cleared=false;
-          cancelTimer();
-          const isUnset = cueState.list[i]==null;
-          const inSetMode = (cueMode==='set');
-          if(!isUnset && !inSetMode){
-            try{ b.classList.add('hold'); b.style.setProperty('--hold-ms','600ms'); }catch(_){ }
+        let pressTimer=0, pointer=null;
+        const endPress=(event)=>{
+          if(event.pointerId!==pointer) return;
+          pointer=null;
+          clearTimeout(pressTimer);
+          b.classList.remove('hold');
+        };
+        b.addEventListener('pointerdown',(event)=>{
+          if(event.button!==0 || pointer!==null) return;
+          event.preventDefault();
+          pointer=event.pointerId;
+          if(cueState.list[i]!=null && cueMode!=='set' && !markingCue()){
+            const videoId=lastVideoId;
+            b.classList.add('hold');
             pressTimer=setTimeout(()=>{
-              cueEraseGuard[i]=true; clearCue(i); cleared=true; try{ b.classList.remove('hold'); }catch(_){ }
-              setTimeout(()=>{ cueEraseGuard[i]=false; }, 800);
+              if(videoId===lastVideoId){ clearPendingCue(); clearCue(i); }
+              b.classList.remove('hold');
             }, 600);
           }
-          // Trigger immediately on press
           triggerCuePad(i);
-        };
-        // Primary pointer path
-        b.addEventListener('pointerdown', onPressStart);
-        // Fallbacks for older/mobile browsers
-        b.addEventListener('touchstart', onPressStart, {passive:false});
-        b.addEventListener('mousedown', onPressStart);
-        const onPressEnd = (ev)=>{
-          try{ ev.preventDefault(); ev.stopPropagation(); }catch(_){ }
-          const wasDown = isDown; isDown=false;
-          // End hold indicator and timer
-          cancelTimer(); try{ b.classList.remove('hold'); }catch(_){ }
-          if(!wasDown) return;
-          if(cleared){ return; }
-          if(cueEraseGuard[i]){ cueEraseGuard[i]=false; return; }
-          // Nothing else on release (press already handled)
-        };
-        ['pointerup','pointerleave','pointercancel','touchend','mouseup'].forEach(ev=> b.addEventListener(ev, onPressEnd));
-        wrap.appendChild(b);
+        });
+        ['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(event=>b.addEventListener(event,endPress));
+        b.addEventListener('click',(event)=>{ if(event.detail===0 || !window.PointerEvent) triggerCuePad(i); });
+        b.addEventListener('keydown',(event)=>{ if(event.key===' ') event.stopPropagation(); });
+        b.addEventListener('contextmenu',(event)=>event.preventDefault());
+        cueButtons.push(b);
+        wrap.insertBefore(b,i===9 ? $('#cueHelpButton') : $('#cueMarkButton'));
       });
+    }
+
+    function renderCues(){
+      const wrap=$('#cueButtons');
+      if(!cueButtons.length) createCueButtons(wrap);
+      cueState.list.forEach((time,i)=>updateCueButton(cueButtons[i],i,time));
       const track=$('#cueTrack'); track.innerHTML='';
       cueState.list.forEach((v,i)=>{
         if(v==null||!duration) return;
@@ -1077,7 +1233,6 @@
         m.addEventListener('pointerdown',(e)=>{ dragging=true; e.preventDefault(); e.stopPropagation(); if(!pushed){ pushHistory(); pushed=true; } window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp); });
         track.appendChild(m);
       });
-      if(focused!=null) wrap.children[Number(focused)]?.focus({preventScroll:true});
     }
 
   function randomizeCues(){ if(!duration){ toast('Load a video first'); return; } const keep=$('#keepExisting').checked; const existing=cueState.list.map((v,i)=>({i,t:v})).filter(o=> typeof o.t==='number').sort((a,b)=>a.t-b.t); const emptyIdx=cueState.list.map((v,i)=> i).filter(i=> cueState.list[i]==null); const targetSlots=keep? emptyIdx: cueState.list.map((_,i)=> i); const times=[]; const minGap=Math.max(0.6,(duration/10)*0.02); const ok=(t)=> times.every(x=> Math.abs(x-t)>=minGap) && (!keep || existing.every(o=> Math.abs(o.t-t)>=0.35)); const snap=(t)=> Math.max(0, Math.min(duration, Math.round(t*20)/20)); if(existing.length && keep){ for(let k=0;k<targetSlots.length;k++){ let tries=0,t=null; while(tries++<200){ const base=existing[Math.floor(Math.random()*existing.length)].t; const off=(Math.random()*1.05+0.15)*(Math.random()<0.5?-1:1); t=snap(base+off); if(t>=0 && t<=duration && ok(t)) break; } if(t==null||isNaN(t)) t=snap(Math.random()*duration); times.push(t);} } else { const n=targetSlots.length||10; const step=duration/(n+1); for(let k=1;k<=n;k++){ let t=snap(k*step+(Math.random()-0.5)*step*0.35); let tries=0; while(!ok(t) && tries++<200){ t=snap(k*step+(Math.random()-0.5)*step*0.5);} times.push(t);} } times.sort((a,b)=>a-b); pushHistory(); targetSlots.sort((a,b)=> a-b); for(let idx=0; idx<targetSlots.length; idx++){ const slot=targetSlots[idx]; cueState.list[slot]=(times[idx]||0);} saveCues(); requestRenderCues(); toast('Random cues generated'); }
@@ -1086,10 +1241,16 @@
     let cueMode = 'play';
     window.addEventListener('keydown',(e)=>{
       const active=document.activeElement; if(active && (active.tagName==='INPUT'||active.tagName==='TEXTAREA')) return;
+      if($('#cueHelp').open) return;
+      if(e.key==='*' || e.key==='#'){
+        e.preventDefault();
+        if(!e.repeat){ if(e.key==='*') toggleCueMark(); else showCueHelp(); }
+        return;
+      }
       // Transport shortcuts
       if(e.code==='Space'){
-        e.preventDefault(); ensureAudio();
-        try{ const s=(player.getPlayerState&&player.getPlayerState())||state; if(s===1){ player.pauseVideo(); stopAllLoopers(); } else { player.playVideo(); } }catch(err){}
+        e.preventDefault();
+        if(!e.repeat) togglePlayback();
         return;
       }
       if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
@@ -1097,14 +1258,11 @@
         const step = e.shiftKey? 10 : 5;
         const cur = (player&&player.getCurrentTime? player.getCurrentTime():0)||0;
         const t = clamp(Math.floor(cur + (e.key==='ArrowRight'? step : -step)), 0, duration||0);
-        try{ player.seekTo(t,true); }catch(err){}
+        if(duration) try{ clearPendingCue(); player.seekTo(t,true); }catch(err){}
         return;
       }
       if(e.key && e.key.toLowerCase && e.key.toLowerCase()==='c'){
-        cueMode = cueMode==='play'? 'set':'play';
-        $('#modeLabel').textContent = cueMode==='play'? 'Play':'Set';
-        $('#modeToggle').setAttribute('aria-pressed', cueMode==='set');
-        toast('Mode: '+(cueMode==='play'?'Play':'Set'));
+        toggleCueMode();
         return;
       }
       if(keyMap.rand && e.key===keyMap.rand){ e.preventDefault(); randomizeCues(); return; }
@@ -1114,10 +1272,7 @@
       if((e.ctrlKey&&e.key.toLowerCase()==='y') || (e.metaKey&&e.shiftKey&&e.key.toLowerCase()==='z')){ e.preventDefault(); redoGlobal(); return; }
       const numMap={'1':0,'2':1,'3':2,'4':3,'5':4,'6':5,'7':6,'8':7,'9':8,'0':9};
       if(Object.prototype.hasOwnProperty.call(numMap, e.key)){
-        const idx=numMap[e.key]; const cur=(player&&player.getCurrentTime? player.getCurrentTime():0)||0;
-        const forceSet=(e.metaKey||e.ctrlKey||midiShiftActive);
-        const isUnset = cueState.list[idx]==null;
-  if(forceSet || cueMode==='set' || isUnset){ setCue(idx,cur,{record:true}); toast('Set cue ' + (idx===9?0:idx+1) + ' @ ' + fmt(cur));} else { jumpToCue(idx); }
+        if(!e.repeat) triggerCuePad(numMap[e.key],e.metaKey||e.ctrlKey);
         e.preventDefault(); return;
       }
       handlePadKey(e.key);
@@ -1132,7 +1287,7 @@
   function loadAudioCfg(){ try{ const s=JSON.parse(localStorage.getItem(AUDIO_KEY)||'null'); if(s) audioCfg={...audioCfg, ...s}; }catch(e){} }
   function saveAudioCfg(){ localStorage.setItem(AUDIO_KEY, JSON.stringify(audioCfg)); updateAudioSummary(); }
   function applyAudioCfg(){ if(masterGain){ masterGain.gain.value = audioCfg.gain; } if(comp){ try{ comp.threshold.value=audioCfg.threshold; comp.knee.value=audioCfg.knee; comp.ratio.value=audioCfg.ratio; comp.attack.value=audioCfg.attack; comp.release.value=audioCfg.release; }catch(e){} } }
-  function updateAudioSummary(){ const el=document.querySelector('#audioSummary'); if(el) el.textContent = `Gain ${audioCfg.gain.toFixed(2)} • Cmp ${audioCfg.ratio}x`; }
+   function updateAudioSummary(){ const el=document.querySelector('#audioSummary'); if(el) el.textContent = `${ui('Gain')} ${audioCfg.gain.toFixed(2)} • ${ui('Ratio')} ${audioCfg.ratio}x`; }
     function buildNoiseBuffer(lenSec, rolloffPow){
       const sr = actx.sampleRate;
       const len = Math.max(1, Math.floor(sr * lenSec));
@@ -1260,7 +1415,7 @@
       }catch(_){ /* ignore */ }
     }
     function saveSamplesCfg(){ try{ localStorage.setItem(SAMPLES_KEY, JSON.stringify(samples)); updateSamplesSummary(); }catch(e){ toast('Could not save samples'); } }
-  function updateSamplesSummary(){ const el=$('#samplesSummary'); if(!el) return; const n=['kick','snare','hihat'].reduce((a,p)=> a + Object.keys(samples[p].items).length - 1, 0); el.textContent = (n>0? (n+' custom') : 'Built-ins'); }
+   function updateSamplesSummary(){ const el=$('#samplesSummary'); if(!el) return; const n=['kick','snare','hihat'].reduce((a,p)=> a + Object.keys(samples[p].items).length - 1, 0); el.textContent = n>0 ? ui('{count} custom',{count:n}) : ui('Built-ins'); }
     function dataUrlToArrayBuffer(dataUrl){ const idx=dataUrl.indexOf(','); const base=dataUrl.slice(idx+1); const isB64=/;base64/i.test(dataUrl.slice(0,idx)); if(isB64){ const bin=atob(base); const len=bin.length; const buf=new ArrayBuffer(len); const view=new Uint8Array(buf); for(let i=0;i<len;i++) view[i]=bin.charCodeAt(i); return buf; } else { const enc=new TextEncoder(); return enc.encode(base).buffer; } }
   async function decodeItem(pad, item){ try{ ensureAudio(); const buf = await actx.decodeAudioData(dataUrlToArrayBuffer(item.dataUrl).slice(0)); decodedCache[pad][item.id]=buf; return buf; }catch(e){ toast('Decode failed'); return null; } }
     function populatePadSelect(pad){ const sel=$(`#${pad}SampleSel`); if(!sel) return; sel.innerHTML=''; const items=samples[pad].items; Object.values(items).forEach(it=>{ const o=document.createElement('option'); o.value=it.id; o.textContent=it.name + (it.builtin?' (built‑in)':''); sel.appendChild(o); }); sel.value=samples[pad].current; const eraseBtn=$(`#${pad}EraseBtn`); if(eraseBtn) eraseBtn.disabled = (samples[pad].current==='builtin'); const vol=$(`#${pad}Vol`), out=$(`#${pad}VolOut`); if(vol) vol.value = samples[pad].volDb; if(out) out.textContent = `${samples[pad].volDb.toFixed(1)} dB`; }
@@ -1382,7 +1537,7 @@
       const has = (l.loopLen>0 && l.events.length>0);
       if(has) l.el.classList.add('has-content'); else l.el.classList.remove('has-content');
       if(l.stateEl){
-        if(st==='idle') l.stateEl.textContent='Idle';
+         if(st==='idle') l.stateEl.textContent=ui('Idle');
         else if(st==='recording') l.stateEl.textContent='REC';
         else if(st==='playing') l.stateEl.textContent='PLAY';
         else if(st==='overdub') l.stateEl.textContent='OD';
@@ -1526,7 +1681,7 @@
       });
     }
     function looperNotifyCue(idx){
-      ensureAudio();
+      if(!actx) return;
       const now = actx.currentTime;
       loopers.forEach(l=>{
         if(!l) return;
@@ -1663,7 +1818,7 @@
     function loadMIDI(){ try{ const s=JSON.parse(localStorage.getItem(MIDI_KEY)||'null'); if(s) midiConfig={...midiConfig, ...s}; }catch(e){} }
     function saveMIDI(){ localStorage.setItem(MIDI_KEY, JSON.stringify(midiConfig)); renderMIDILabels(); }
   function renderMIDILabels(){ $('#key_kick').textContent = (keyMap.kick + ' (MIDI:' + midiConfig.kick + ')'); $('#key_snare').textContent = (keyMap.snare + ' (MIDI:' + midiConfig.snare + ')'); $('#key_hihat').textContent = (keyMap.hihat + ' (MIDI:' + midiConfig.hihat + ')'); const sh=$('#shiftLabel'); if(sh) sh.textContent = (midiConfig.shiftNote!=null? midiConfig.shiftNote:'—'); renderChannelSelect(); }
-    function renderChannelSelect(){ const sel=$('#midiChannel'); if(!sel) return; sel.innerHTML=''; const make=(val, label)=>{ const o=document.createElement('option'); o.value=val; o.textContent=label; return o; };
+    function renderChannelSelect(){ const sel=$('#midiChannel'); if(!sel) return; sel.innerHTML=''; const make=(val, label)=>{ const o=document.createElement('option'); o.value=val; o.textContent=ui(label); return o; };
       sel.appendChild(make('-1','Any'));
       for(let i=1;i<=16;i++) sel.appendChild(make(String(i), String(i)));
       sel.value=String(midiConfig.channel);
@@ -1671,12 +1826,12 @@
     }
 
     let midiShiftActive=false;
-    async function initMIDI(){ if(!navigator.requestMIDIAccess){ $('#midiStatus').textContent='Web MIDI not supported in this browser'; return; } try{ midiAccess = await navigator.requestMIDIAccess(); midiAccess.onstatechange = refreshMIDIInputs; refreshMIDIInputs(); if(midiConfig.inputId) setMIDIInput(midiConfig.inputId); $('#midiStatus').textContent = 'Ready'; }catch(e){ $('#midiStatus').textContent='MIDI init failed'; } }
-  function refreshMIDIInputs(){ const sel=$('#midiInput'); sel.innerHTML=''; midiAccess.inputs.forEach((port)=>{ const o=document.createElement('option'); o.value=port.id; o.textContent=(port.name + ' (' + (port.manufacturer||'?') + ' )'); sel.appendChild(o); }); if(midiConfig.inputId){ sel.value=midiConfig.inputId; } }
-  function setMIDIInput(id){ try{ if(midiInput) midiInput.onmidimessage=null; midiInput = midiAccess.inputs.get(id); if(!midiInput){ $('#midiStatus').textContent='No device'; updateMidiSummary(); return; } midiInput.onmidimessage = onMIDIMessage; midiConfig.inputId=id; saveMIDI(); updateMidiSummary(); $('#midiStatus').textContent = 'Connected: ' + midiInput.name; }catch(e){ $('#midiStatus').textContent='Failed to connect'; }}
+    async function initMIDI(){ if(!navigator.requestMIDIAccess){ $('#midiStatus').textContent=ui('Web MIDI not supported in this browser'); return; } try{ midiAccess = await navigator.requestMIDIAccess(); midiAccess.onstatechange = refreshMIDIInputs; refreshMIDIInputs(); if(midiConfig.inputId) setMIDIInput(midiConfig.inputId); else $('#midiStatus').textContent=ui('Ready'); }catch(e){ $('#midiStatus').textContent=ui('MIDI init failed'); } }
+  function refreshMIDIInputs(){ if(!midiAccess) return; const sel=$('#midiInput'); sel.innerHTML=''; midiAccess.inputs.forEach((port)=>{ const o=document.createElement('option'); o.value=port.id; o.textContent=(port.name + ' (' + (port.manufacturer||'?') + ' )'); sel.appendChild(o); }); if(midiConfig.inputId){ sel.value=midiConfig.inputId; } }
+  function setMIDIInput(id){ try{ if(midiInput) midiInput.onmidimessage=null; midiShiftActive=false; syncCueMode(); midiInput = midiAccess.inputs.get(id); if(!midiInput){ $('#midiStatus').textContent=ui('No device'); updateMidiSummary(); return; } midiInput.onmidimessage = onMIDIMessage; midiConfig.inputId=id; saveMIDI(); updateMidiSummary(); $('#midiStatus').textContent = ui('Connected: {name}',{name:midiInput.name}); }catch(e){ $('#midiStatus').textContent=ui('Failed to connect'); }}
 
     let learnState=null;
-    function startLearn(type){ if(type==='cues'){ learnState={type:'cues', index:0}; toast('Learning cues: hit 10 pads/keys on your controller'); } else if(type==='loops'){ learnState={type:'loops', index:0}; toast('Learning loops A/S/D/F: hit 4 notes/keys'); } else if(type==='shift'){ learnState={type:'shift', index:0}; toast('Learning MIDI Shift: hit a key to use as modifier'); } else if(type==='rand'){ learnState={type:'rand', index:0}; toast('Learning Randomize: hit a pad/key'); } else if(type==='undo'){ learnState={type:'undo', index:0}; toast('Learning Undo: hit a pad/key'); } else if(type==='redo'){ learnState={type:'redo', index:0}; toast('Learning Redo: hit a pad/key'); } else { learnState={type, index:0}; toast('Learning '+type+': hit one key'); } }
+    function startLearn(type){ if(type==='cues'){ learnState={type:'cues', index:0}; toast('Learning cues: hit 10 pads/keys on your controller'); } else if(type==='loops'){ learnState={type:'loops', index:0}; toast('Learning loops A/S/D/F: hit 4 notes/keys'); } else if(type==='shift'){ learnState={type:'shift', index:0}; toast('Press a MIDI note to map * Mark'); } else if(type==='rand'){ learnState={type:'rand', index:0}; toast('Learning Randomize: hit a pad/key'); } else if(type==='undo'){ learnState={type:'undo', index:0}; toast('Learning Undo: hit a pad/key'); } else if(type==='redo'){ learnState={type:'redo', index:0}; toast('Learning Redo: hit a pad/key'); } else { learnState={type, index:0}; toast('Learning '+type+': hit one key'); } }
     function onMIDIMessage(ev){ const [status, data1, data2]=ev.data; const cmd=status & 0xf0; const ch=status & 0x0f; const isNoteOn=(cmd===0x90 && data2>0); const isNoteOff=(cmd===0x80 || (cmd===0x90 && data2===0));
       if(isNoteOn){
         if(midiConfig.channel>=0 && ch!==midiConfig.channel) return;
@@ -1686,12 +1841,15 @@
           if(learnState.type==='kick'){ midiConfig.kick=data1; learnState=null; saveMIDI(); toast('Kick mapped'); return; }
           if(learnState.type==='snare'){ midiConfig.snare=data1; learnState=null; saveMIDI(); toast('Snare mapped'); return; }
           if(learnState.type==='hihat'){ midiConfig.hihat=data1; learnState=null; saveMIDI(); toast('Hi‑Hat mapped'); return; }
-          if(learnState.type==='shift'){ midiConfig.shiftNote=data1; learnState=null; saveMIDI(); midiShiftActive=true; toast('Shift mapped (hold to set)'); return; }
+          if(learnState.type==='shift'){ midiConfig.shiftNote=data1; learnState=null; saveMIDI(); toast('* Mark mapped'); return; }
           if(learnState.type==='rand'){ midiConfig.randomizeNote=data1; learnState=null; saveMIDI(); toast('Randomize mapped'); return; }
           if(learnState.type==='undo'){ midiConfig.undoNote=data1; learnState=null; saveMIDI(); toast('Undo mapped'); return; }
           if(learnState.type==='redo'){ midiConfig.redoNote=data1; learnState=null; saveMIDI(); toast('Redo mapped'); return; }
         }
-        if(data1===midiConfig.shiftNote){ midiShiftActive=true; return; }
+        if(data1===midiConfig.shiftNote){
+          if(!midiShiftActive) midiStarUsed=false;
+          midiShiftActive=true; syncCueMode(); return;
+        }
         if(midiConfig.randomizeNote!=null && data1===midiConfig.randomizeNote){ randomizeCues(); return; }
         if(midiConfig.undoNote!=null && data1===midiConfig.undoNote){ undoGlobal(); return; }
         if(midiConfig.redoNote!=null && data1===midiConfig.redoNote){ redoGlobal(); return; }
@@ -1699,6 +1857,7 @@
         if(Array.isArray(midiConfig.looperNotes)){
           const ix = midiConfig.looperNotes.indexOf(data1);
           if(ix>=0 && loopers[ix]){
+            if(midiShiftActive) midiStarUsed=true;
             const l=loopers[ix];
             const now=Date.now();
             const within=(now - (l.lastTap||0)) <= DOUBLE_MS;
@@ -1719,10 +1878,14 @@
         if(data1===midiConfig.snare){ playPad('snare'); return; }
         if(data1===midiConfig.hihat){ playPad('hihat'); return; }
         const idx = midiConfig.cueNotes.indexOf(data1);
-  if(idx>=0){ const cur=(player&&player.getCurrentTime? player.getCurrentTime():0)||0; const isUnset = cueState.list[idx]==null; if(midiShiftActive || cueMode==='set' || isUnset){ setCue(idx,cur,{record:true}); toast('Set cue ' + (idx===9?0:idx+1) + ' @ ' + fmt(cur));} else { jumpToCue(idx); } }
+        if(idx>=0) triggerCuePad(idx);
       }
       if(isNoteOff){
-        if(data1===midiConfig.shiftNote){ midiShiftActive=false; }
+        if(midiConfig.channel>=0 && ch!==midiConfig.channel) return;
+        if(data1===midiConfig.shiftNote && midiShiftActive){
+          midiShiftActive=false;
+          if(!midiStarUsed) toggleCueMark(); else syncCueMode();
+        }
         // Double‑tap stop on release for loopers
         if(Array.isArray(midiConfig.looperNotes)){
           const ix = midiConfig.looperNotes.indexOf(data1);
@@ -1742,8 +1905,8 @@
 
     function wireUI(){
       $('#themeToggle').addEventListener('click', toggleTheme, {passive:true});
-  $('#playPause').addEventListener('pointerdown', ()=>{ ensureAudio(); try{ const s=(player.getPlayerState&&player.getPlayerState())||state; if(s===1){ player.pauseVideo(); stopAllLoopers(); } else { player.playVideo(); } }catch(e){} });
-  $('#audioBtn').addEventListener('pointerdown', ()=>{ ensureAudio(); try{ player.unMute?.(); }catch(e){} toast('Audio enabled'); $('#audioBtn').classList.add('affirm'); });
+  $('#playPause').addEventListener('click', togglePlayback);
+  $('#audioBtn').addEventListener('click', ()=>{ ensureAudio(); enableVideoAudio(); toast('Audio enabled'); });
   $('#clearCues').addEventListener('pointerdown', ()=>{ ensureAudio(); clearCues(); });
   $('#randomize').addEventListener('pointerdown', ()=>{ ensureAudio(); randomizeCues(); });
   $('#undo').addEventListener('pointerdown', ()=>{ ensureAudio(); undoGlobal(); });
@@ -1760,11 +1923,29 @@
       $('#importLinkModal').addEventListener('pointerdown', (e)=>{ if(e.target && e.target.id==='importLinkModal') hideImportLinkModal(); }, {passive:true});
       $('#importLinkPasteBtn').addEventListener('click', async ()=>{ try{ const t=await navigator.clipboard.readText(); const i=$('#importLinkInput'); if(i){ i.value=t; i.focus(); i.select(); } }catch(_){ toast('Clipboard not available'); } });
       $('#importLinkApplyBtn').addEventListener('click', ()=>{ const i=$('#importLinkInput'); const chk=$('#importLinkLoadVideo'); const val=i?.value||''; const load=!!chk?.checked; if(!val){ toast('Paste a cues link'); return; } hideImportLinkModal(); importCuesFromLink(val,{loadVideo:load}); });
-      $('#modeToggle').addEventListener('click', ()=>{ cueMode = cueMode==='play'? 'set':'play'; $('#modeLabel').textContent = cueMode==='play'? 'Play':'Set'; $('#modeToggle').setAttribute('aria-pressed', cueMode==='set'); toast('Mode: '+(cueMode==='play'?'Play':'Set')); });
+      $('#modeToggle').addEventListener('click', toggleCueMode);
+      const star=$('#cueMarkButton');
+      star.addEventListener('pointerdown',(event)=>{
+        if(event.button!==0 || starPointer!==null) return;
+        event.preventDefault();
+        starPointer=event.pointerId; starUsed=false;
+        if(event.isTrusted) star.setPointerCapture?.(event.pointerId);
+        syncCueMode();
+      });
+      function releaseStar(event){
+        if(event.pointerId!==starPointer) return;
+        starPointer=null;
+        if(event.type==='pointerup' && !starUsed) toggleCueMark(); else syncCueMode();
+      }
+      ['pointerup','pointercancel','lostpointercapture'].forEach(event=>star.addEventListener(event,releaseStar));
+      star.addEventListener('click',(event)=>{ if(event.detail===0 || !window.PointerEvent) toggleCueMark(); });
+      star.addEventListener('contextmenu',(event)=>event.preventDefault());
+      $('#cueHelpButton').addEventListener('click',showCueHelp);
+      $('#cueHelp').addEventListener('click',(event)=>{ if(event.target===event.currentTarget) event.currentTarget.close(); });
   document.querySelectorAll('.pad').forEach(p=>{
-    p.addEventListener('pointerdown', (e)=>{ try{ e.preventDefault(); }catch(_){ } ensureAudio(); const n=p.dataset.pad; if(n) playPad(n); }, {passive:false});
-    // Guard against click default behaviors on some mobile browsers
-    p.addEventListener('click', (e)=>{ try{ e.preventDefault(); }catch(_){ } }, {passive:false});
+    p.addEventListener('pointerdown', (e)=>{ if(e.button===0){ e.preventDefault(); playPad(p.dataset.pad); } });
+    p.addEventListener('click', (e)=>{ if(e.detail===0 || !window.PointerEvent) playPad(p.dataset.pad); });
+    p.addEventListener('keydown', (e)=>{ if(e.key===' ') e.stopPropagation(); });
   });
 
       $('#midiRefresh').addEventListener('click', refreshMIDIInputs);
@@ -1778,7 +1959,7 @@
       $('#learnRand').addEventListener('click', ()=> startLearn('rand'));
       $('#learnUndo').addEventListener('click', ()=> startLearn('undo'));
       $('#learnRedo').addEventListener('click', ()=> startLearn('redo'));
-      $('#resetMidi').addEventListener('click', ()=>{ midiConfig={ inputId:midiConfig.inputId, channel:-1, cueNotes:[48,49,50,51,52,53,54,55,56,57], looperNotes:[60,61,62,63], kick:36, snare:38, hihat:42, shiftNote:64, randomizeNote:null, undoNote:null, redoNote:null }; midiShiftActive=false; saveMIDI(); renderChannelSelect(); updateMidiSummary(); toast('MIDI map reset'); });
+      $('#resetMidi').addEventListener('click', ()=>{ midiConfig={ inputId:midiConfig.inputId, channel:-1, cueNotes:[48,49,50,51,52,53,54,55,56,57], looperNotes:[60,61,62,63], kick:36, snare:38, hihat:42, shiftNote:64, randomizeNote:null, undoNote:null, redoNote:null }; midiShiftActive=false; cueMarkArmed=false; syncCueMode(); saveMIDI(); renderChannelSelect(); updateMidiSummary(); toast('MIDI map reset'); });
 
       bindRemap('#map_kick','kick');
       bindRemap('#map_snare','snare');
@@ -1803,7 +1984,7 @@
   $('#audioReset').addEventListener('click', ()=>{ audioCfg={ gain:0.9, threshold:-24, knee:18, ratio:4, attack:0.003, release:0.25 }; saveAudioCfg(); applyAudioCfg(); if(g) g.value=audioCfg.gain; if(th) th.value=audioCfg.threshold; if(kn) kn.value=audioCfg.knee; if(ra) ra.value=audioCfg.ratio; if(at) at.value=audioCfg.attack; if(re) re.value=audioCfg.release; toast('Audio reset'); });
 
       // Audio gate overlay
-  $('#gateBtn').addEventListener('pointerdown', ()=>{ ensureAudio(); try{ player.unMute?.(); }catch(e){} hideGate(); toast('Audio enabled'); });
+  $('#gateBtn').addEventListener('click', ()=>{ ensureAudio(); enableVideoAudio(); hideGate(); toast('Audio enabled'); });
 
   // View (UI scale)
   const uiIn=$('#uiScale'), uiReset=$('#uiReset'); if(uiIn){ uiIn.value = uiCfg.scale; uiIn.addEventListener('input', ()=>{ uiCfg.scale = parseFloat(uiIn.value)||0.95; applyUiScale(); saveUiCfg(); }); }
@@ -1822,7 +2003,7 @@
         const pct=clamp((x-rect.left)/rect.width,0,1);
   const t=(pct*(duration||0));
         if(bubble){ bubble.style.left=(pct*100)+'%'; bubble.textContent=fmt(t||0); }
-        if(!isNaN(t)) try{ player.seekTo(t,true);}catch(e){}
+        if(duration) try{ clearPendingCue(); player.seekTo(t,true); }catch(e){}
       };
       let dragging=false;
       window.addEventListener('pointerdown',(e)=>{ if(e.target.closest && e.target.closest('#bar')){ dragging=true; bubble?.classList.add('show'); move(e.clientX); }});
@@ -1843,20 +2024,23 @@
       }catch(_){ /* ignore */ }
     }
 
-    let toastTimer=null; function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=> t.classList.remove('show'),2200); }
+    let toastTimer=null; function toast(msg,values){ const t=$('#toast'); t.textContent=ui(msg,values); t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=> t.classList.remove('show'),2200); }
 
     // Audio gate helpers
     function isiOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream; }
     function showGate(){ const g=$('#audioGate'); g.classList.add('show'); g.setAttribute('aria-hidden','false'); }
     function hideGate(){ const g=$('#audioGate'); g.classList.remove('show'); g.setAttribute('aria-hidden','true'); }
-    function resumeAudioOnce(){ ensureAudio(); primePlayer(true); window.removeEventListener('pointerdown', resumeAudioOnce); window.removeEventListener('touchstart', resumeAudioOnce); }
-    window.addEventListener('pointerdown', resumeAudioOnce, {passive:true});
-    window.addEventListener('touchstart', resumeAudioOnce, {passive:true});
-    window.addEventListener('touchend', resumeAudioOnce, {passive:true});
+    const audioGestures=['pointerdown','pointerup','keydown'];
+    function resumeAudioOnce(){
+      if(ensureAudio()?.state==='running'){
+        audioGestures.forEach(event=>window.removeEventListener(event,resumeAudioOnce,true));
+      }
+    }
+    audioGestures.forEach(event=>window.addEventListener(event,resumeAudioOnce,{capture:true,passive:true}));
 
     function updateMidiSummary(){
       try{
-        let t='Closed';
+         let t=ui('Closed');
         if(midiConfig && midiAccess && midiConfig.inputId){
           const port=midiAccess.inputs.get(midiConfig.inputId);
           if(port){ t=port.name + (midiConfig.channel>=0? (' • Ch ' + midiConfig.channel) : ''); }
@@ -1874,13 +2058,12 @@
   // UI scale persistence
   const UI_KEY='bm:ui'; let uiCfg={ scale:0.95 };
   function loadUiCfg(){ try{ const s=JSON.parse(localStorage.getItem(UI_KEY)||'null'); if(s) uiCfg={...uiCfg, ...s}; }catch(e){} }
-  function saveUiCfg(){ localStorage.setItem(UI_KEY, JSON.stringify(uiCfg)); const el=$('#viewSummary'); if(el) el.textContent = `Scale ${Math.round(uiCfg.scale*100)}%`; }
+   function saveUiCfg(){ localStorage.setItem(UI_KEY, JSON.stringify(uiCfg)); const el=$('#viewSummary'); if(el) el.textContent = ui('Scale {percent}%',{percent:Math.round(uiCfg.scale*100)}); }
   function applyUiScale(){ document.documentElement.style.setProperty('--ui-scale', String(uiCfg.scale)); saveUiCfg(); }
 
     (async function(){
    // Draw all ten pads before waiting for media or a MIDI permission prompt.
-   requestRenderCues(true);
-   updateUndoRedoUI();
+   loadCues();
    loadAudioCfg();
   // Pre-initialize AudioContext/graph so first tap is instant
   try{ initAudioContext(); }catch(_){ }
@@ -1904,23 +2087,13 @@
       document.querySelector('#midiPanel')?.addEventListener('toggle', savePanels);
       document.querySelector('#keysPanel')?.addEventListener('toggle', savePanels);
       wireUI();
-      await initMIDI();
-      const res = await loadYT();
-      if(res!=='ok' || !window.YT){
-        toast('Using CSP‑safe YouTube mode');
-        initLiteIfNeeded();
-      }
-      if(isiOS()) showGate();
-
-      // Prevent iOS double-tap zoom while preserving single tap latency
-      let lastTouchTime = 0;
-      window.addEventListener('touchend', (e)=>{
-        const now = Date.now();
-        if(now - lastTouchTime < 300){ e.preventDefault(); }
-        lastTouchTime = now;
-      }, {passive:false});
-      // Ensure CSS aspect ratio controls height; no JS resizing
-      adjustPlayerLayout();
+       if(isiOS()) showGate();
+       // Ensure CSS aspect ratio controls height; no JS resizing
+       adjustPlayerLayout();
+       requestAnimationFrame(tick);
+       const youtube = loadYT();
+       void initMIDI();
+       if(!await youtube) player=createLitePlayer();
     })();
   </script>
 </body>

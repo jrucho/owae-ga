@@ -3,10 +3,10 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 test("metadata defines one canonical origin and complete social cards", async () => {
-  const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  const layout = await readFile(new URL("../app/SiteLayout.tsx", import.meta.url), "utf8");
 
   assert.match(layout, /metadataBase: new URL\(siteUrl\)/);
-  assert.match(layout, /alternates: \{ canonical: "\/" \}/);
+  assert.match(layout, /alternates: \{ canonical, languages: languageAlternates \}/);
   assert.match(layout, /openGraph:/);
   assert.match(layout, /twitter:/);
   assert.match(layout, /owae-ga-social\.jpg/);
@@ -14,12 +14,13 @@ test("metadata defines one canonical origin and complete social cards", async ()
   assert.doesNotMatch(layout, /codex-preview/);
 });
 
-test("sitemap contains only the canonical homepage and maintained tools", async () => {
+test("sitemap includes the localized homepages and only the maintained legacy tools", async () => {
   const sitemap = await readFile(new URL("../app/sitemap.ts", import.meta.url), "utf8");
   const urls = [...sitemap.matchAll(/url: "([^"]+)"/g)].map((match) => match[1]);
 
+  assert.match(sitemap, /siteLanguages\.map/);
+  assert.match(sitemap, /alternates: \{ languages:/);
   assert.deepEqual(urls, [
-    "https://owae.ga/",
     "https://owae.ga/Beatmaker_Cues.html",
     "https://owae.ga/Swiss-VJ.html",
   ]);

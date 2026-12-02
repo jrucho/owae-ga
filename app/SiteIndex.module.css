@@ -22,7 +22,7 @@
   padding: 0; border: 0; overflow: hidden; color: var(--ink); background: var(--paper);
   box-shadow: 0 0 0 1px var(--index-line), 0 12px 32px rgba(0,0,0,.24);
 }
-.sheet[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); animation: reveal .24s cubic-bezier(.2,.7,.2,1); }
+.sheet[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: reveal .24s cubic-bezier(.2,.7,.2,1); }
 .sheet::backdrop { background: rgba(8,8,8,.4); animation: dim .2s ease-out both; }
 @keyframes reveal {
   from { clip-path: inset(0 0 calc(100% - var(--index-size)) calc(100% - var(--index-size))); }
@@ -43,10 +43,13 @@
 .links li:nth-child(even) { border-left: 1px solid var(--index-line); }
 .links li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .link { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 7px 14px; font-size: 13px; font-weight: 700; line-height: 1.2; }
-.link[aria-current="location"] { background: var(--acid); }
+.link[aria-current] { background: var(--acid); }
 .link:focus-visible { background: var(--ink); color: var(--paper); outline-offset: -4px; }
 .number { font-weight: 800; }
-.back { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
+.indexFooter { display: flex; align-items: stretch; border-top: 1px solid var(--ink); }
+.back, .language { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+.languages { display: flex; flex: none; }
+.language { width: 44px; justify-content: center; padding-inline: 0; border-left: 1px solid var(--index-line); }
 
 @media (hover: hover) {
   .trigger:hover, .close:hover { background: var(--acid); color: var(--ink); border-color: var(--ink); }

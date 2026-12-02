@@ -11,8 +11,8 @@ import salthickStyles from "./SalthickFeature.module.css";
 import { beatmakerChromeRepository } from "@/lib/beatmaker-cues";
 import { getLatestBooks, getLatestReleases } from "@/lib/feeds";
 import { salthick } from "@/lib/salthick";
-
-export const revalidate = 21600;
+import { translator } from "@/lib/site-copy";
+import { beatmakerWebPath, localDate, type SiteLocale } from "@/lib/site-language";
 
 const links = {
   bandcamp: "https://owaega.bandcamp.com/album/sofi-nima",
@@ -126,7 +126,9 @@ const ExternalArrow = () => (
   </svg>
 );
 
-export default async function Home() {
+export default async function HomePage({ locale }: { locale: SiteLocale }) {
+  const t = translator(locale);
+  const [beforeDome, afterDome] = t("From the forthcoming album {title}.").split("{title}");
   const [latestBooks, bandcampReleases] = await Promise.all([
     getLatestBooks(),
     getLatestReleases(),
@@ -138,128 +140,126 @@ export default async function Home() {
 
   return (
     <>
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <SiteIndex />
+      <a className="skip-link" href="#main-content">{t("Skip to content")}</a>
+      <SiteIndex locale={locale} />
 
       <main id="main-content" tabIndex={-1}>
       <section className="hero" id="top" aria-labelledby="hero-title" tabIndex={-1}>
         <div className="hero-image" aria-hidden="true" />
         <div className="hero-grid" aria-hidden="true" />
-        <a className="hero-brand" href="#top" aria-label="owae.ga home">
+        <a className="hero-brand" href="#top" aria-label={t("owae.ga home")}>
           <img src="/logo-owae.png" width="1000" height="1000" alt="owae.ga" />
         </a>
-        <p className="eyebrow">2026 / Sound &amp; image</p>
+        <p className="eyebrow">{t("2026 / Sound & image")}</p>
         <div className="hero-copy">
           <h1 id="hero-title">
-            MAKING MUSIC.
-            <span>BUILDING TOOLS.</span>
+            {t("MAKING MUSIC.")}
+            <span>{t("BUILDING TOOLS.")}</span>
           </h1>
           <p>
-            I’m Carlos Abeijón Martínez. I make electronic records and live visuals,
-            and build instruments you can play in a browser.
+            {t("I’m Carlos Abeijón Martínez. I make electronic records and live visuals, and build instruments you can play in a browser.")}
           </p>
           <div className="hero-actions">
             <a className="button button-acid" href="#salthick">
-              SALTHICK / Listen &amp; watch ↓
+              {t("SALTHICK / Listen & watch ↓")}
             </a>
             <a className="button button-line" href="#projects">
-              Projects ↓
+              {t("Projects ↓")}
             </a>
           </div>
         </div>
         <div className="hero-footer">
-          <span>Records / films</span>
-          <span>Books / tools</span>
-          <span>Lausanne / Galicia</span>
+          <span>{t("Records / films")}</span>
+          <span>{t("Books / tools")}</span>
+          <span>{t("Lausanne / Galicia")}</span>
         </div>
       </section>
 
       <section className={salthickStyles.section} id="salthick" aria-labelledby="salthick-title" tabIndex={-1}>
         <header className={salthickStyles.heading}>
-          <p className="section-label">01 / FEATURED RELEASE</p>
-          <p className={`section-label ${salthickStyles.status}`}>Out now</p>
+          <p className="section-label">{t("01 / FEATURED RELEASE")}</p>
+          <p className={`section-label ${salthickStyles.status}`}>{t("Out now")}</p>
         </header>
         <div className={salthickStyles.layout}>
           <div className={salthickStyles.copy}>
-            <p className="section-label">OWAE.GA / Single + film</p>
+            <p className="section-label">{t("OWAE.GA / Single + film")}</p>
             <h2 id="salthick-title">{salthick.title}</h2>
-            <p className={salthickStyles.intro}>{salthick.description}</p>
+            <p className={salthickStyles.intro}>{t(salthick.description)}</p>
             <a className={`button button-acid ${salthickStyles.listen}`} href={salthick.spotify} target="_blank" rel="noreferrer">
-              Listen on Spotify <ExternalArrow />
+              {t("Listen on Spotify")} <ExternalArrow />
             </a>
           </div>
           <figure className={salthickStyles.film} id="salthick-film">
-            <SalthickFilm />
+            <SalthickFilm locale={locale} />
             <figcaption className={salthickStyles.filmCaption}>
-              <SalthickDirectorCredit />
-              <a href={salthick.film.href} target="_blank" rel="noreferrer">Watch on YouTube <ExternalArrow /></a>
+              <SalthickDirectorCredit locale={locale} />
+              <a href={salthick.film.href} target="_blank" rel="noreferrer">{t("Watch on YouTube")} <ExternalArrow /></a>
             </figcaption>
           </figure>
         </div>
         <div className={salthickStyles.liner}>
           <figure className={salthickStyles.single}>
-            <Image src={salthick.cover} width={640} height={640} alt="SALTHICK cover: a window in the weathered siding of a house" unoptimized />
+            <Image src={salthick.cover} width={640} height={640} alt={t("SALTHICK cover: a window in the weathered siding of a house")} unoptimized />
             <figcaption>
-              <p className="section-label">{salthick.kind} / <time dateTime={salthick.releaseDate}>{salthick.date}</time></p>
-              <p>From the forthcoming album <cite>DOME</cite>.</p>
+              <p className="section-label">{t(salthick.kind)} / <time dateTime={salthick.releaseDate}>{localDate(locale, salthick.date)}</time></p>
+              <p>{beforeDome}<cite>DOME</cite>{afterDome}</p>
             </figcaption>
           </figure>
           <figure className={salthickStyles.note}>
-            <figcaption className="section-label">Artist note / OWAE.GA</figcaption>
+            <figcaption className="section-label">{t("Artist note / OWAE.GA")}</figcaption>
             <blockquote>
-              <p>“Some places never leave us.<br />This one became music.”</p>
+              <p>{t("“Some places never leave us.")}<br />{t("This one became music.”")}</p>
             </blockquote>
           </figure>
         </div>
       </section>
 
-      <VisualReels />
+      <VisualReels locale={locale} />
 
       <section className="current-release" id="music" aria-labelledby="current-title" tabIndex={-1}>
-        <div className="section-label">ALBUM / SOFIÁNIMA</div>
+        <div className="section-label">{t("ALBUM / SOFIÁNIMA")}</div>
         <div className="album-cover-wrap">
           <picture>
             <source srcSet="/sofianima-cover.avif" type="image/avif" />
             <source srcSet="/sofianima-cover.webp" type="image/webp" />
-            <img src="/sofianima-cover.png" width="1200" height="1200" loading="lazy" alt="SOFIÁNIMA album cover" />
+            <img src="/sofianima-cover.png" width="1200" height="1200" loading="lazy" alt={t("SOFIÁNIMA album cover")} />
           </picture>
-          <span>Album / 15.05.2026</span>
+          <span>{t("Album")} / 15.05.2026</span>
         </div>
         <div className="album-copy">
-          <p className="kicker">Record / booklet</p>
+          <p className="kicker">{t("Record / booklet")}</p>
           <h2 id="current-title">SOFIÁNIMA</h2>
           <p className="album-intro">
-            Heavy drums and Atlantic ambience, with bits of melody coming through the distortion.
+            {t("Heavy drums and Atlantic ambience, with bits of melody coming through the distortion.")}
           </p>
           <p>
-            Sofía and Ánima are in dialogue across the nine tracks. It’s a record about
-            memory, distance and the signals we only think we receive.
+            {t("Sofía and Ánima are in dialogue across the nine tracks. It’s a record about memory, distance and the signals we only think we receive.")}
           </p>
           <div className="album-links">
             <a href={links.bandcamp} target="_blank" rel="noreferrer">Bandcamp <ExternalArrow /></a>
             <a href={links.spotify} target="_blank" rel="noreferrer">Spotify <ExternalArrow /></a>
-            <a href={links.vinyl} target="_blank" rel="noreferrer">Vinyl / CD <ExternalArrow /></a>
-            <a href={links.book} target="_blank" rel="noreferrer">Book <ExternalArrow /></a>
+            <a href={links.vinyl} target="_blank" rel="noreferrer">{t("Vinyl / CD")} <ExternalArrow /></a>
+            <a href={links.book} target="_blank" rel="noreferrer">{t("Book")} <ExternalArrow /></a>
           </div>
         </div>
       </section>
 
       <section className="sofianima-sequence" aria-labelledby="sequence-title">
         <div className="sequence-heading">
-          <p className="section-label">02 / TRACKLIST</p>
-          <h2 id="sequence-title">OUTWARD<br />TO INWARD.</h2>
-          <p>Nine tracks. The 12-inch vinyl edition includes a booklet.</p>
+          <p className="section-label">{t("02 / TRACKLIST")}</p>
+          <h2 id="sequence-title">{t("OUTWARD")}<br />{t("TO INWARD.")}</h2>
+          <p>{t("Nine tracks. The 12-inch vinyl edition includes a booklet.")}</p>
         </div>
         <ol className="tracklist">
           {sofianimaTracks.map((track, index) => (
             <li key={track.title}>
-              <a className="track-link" href={track.href} target="_blank" rel="noreferrer" aria-label={`Listen to ${track.title}, ${track.duration}, on Bandcamp`}>
+              <a className="track-link" href={track.href} target="_blank" rel="noreferrer" aria-label={t("Listen to {track}, {duration}, on Bandcamp", { track: track.title, duration: track.duration })}>
                 <span className="track-number">{String(index + 1).padStart(2, "0")}</span>
                 <span className="track-name">
                   <strong>{track.title}</strong>
                   <span className="track-duration">{track.duration}</span>
                 </span>
-                <span className="track-listen">Listen <ExternalArrow /></span>
+                <span className="track-listen">{t("Listen")} <ExternalArrow /></span>
               </a>
             </li>
           ))}
@@ -268,10 +268,10 @@ export default async function Home() {
 
       <section className="book-strip" id="books" aria-labelledby="books-title" tabIndex={-1}>
         <div className="book-strip-heading">
-          <p className="section-label">BOOKS / UN-BOUND ARCHIVE</p>
-          <h2 id="books-title">LATEST BOOKS.</h2>
+          <p className="section-label">{t("BOOKS / UN-BOUND ARCHIVE")}</p>
+          <h2 id="books-title">{t("LATEST BOOKS.")}</h2>
           <a href={links.book} target="_blank" rel="noreferrer">
-            Full archive on un-bound <ExternalArrow />
+            {t("Full archive on un-bound")} <ExternalArrow />
           </a>
         </div>
         <div className="book-rail">
@@ -283,8 +283,8 @@ export default async function Home() {
               </div>
               <div className="book-card-copy">
                 <h3 className="visually-hidden">{book.title}</h3>
-                <p>{book.date}</p>
-                <span>Read book <ExternalArrow /></span>
+                <p>{localDate(locale, book.date, false)}</p>
+                <span>{t("Read book")} <ExternalArrow /></span>
               </div>
             </a>
           ))}
@@ -293,18 +293,18 @@ export default async function Home() {
 
       <section className="live-tools" id="play" aria-labelledby="live-tools-title" tabIndex={-1}>
         <div className="tools-heading">
-          <p className="section-label">03 / LIVE TOOLS</p>
-          <h2 id="live-tools-title">PLAY THE<br />BROWSER.</h2>
+          <p className="section-label">{t("03 / LIVE TOOLS")}</p>
+          <h2 id="live-tools-title">{t("PLAY THE")}<br />{t("BROWSER.")}</h2>
         </div>
-        <a className="live-tool beatmaker" href="/Beatmaker_Cues.html" target="_blank" rel="noreferrer">
+        <a className="live-tool beatmaker" href={beatmakerWebPath(locale)} target="_blank" rel="noreferrer">
           <div className="tool-visual cue-visual" aria-hidden="true">
             <span>01</span><span>02</span><span>03</span><span>04</span>
             <span>K</span><span>S</span><span>H</span><span>LOOP</span>
           </div>
           <div>
-            <p>YouTube cue pads / No install</p>
+            <p>{t("YouTube cue pads / No install")}</p>
             <h3>Beatmaker Cues Web</h3>
-            <span>Play in the browser <ExternalArrow /></span>
+            <span>{t("Play in the browser")} <ExternalArrow /></span>
           </div>
         </a>
         <a className="live-tool swiss-vj" id="swiss-vj" href="/Swiss-VJ.html" target="_blank" rel="noreferrer">
@@ -312,67 +312,66 @@ export default async function Home() {
             <i /><i /><i />
           </div>
           <div>
-            <p>30 audio-reactive presets</p>
+            <p>{t("30 audio-reactive presets")}</p>
             <h3>Swiss VJ</h3>
-            <span>Open Swiss VJ <ExternalArrow /></span>
+            <span>{t("Open Swiss VJ")} <ExternalArrow /></span>
           </div>
         </a>
       </section>
 
-      <BeatmakerCues />
+      <BeatmakerCues locale={locale} />
 
-      <MasteringBlock />
+      <MasteringBlock locale={locale} />
 
-      <OwaeMaster />
+      <OwaeMaster locale={locale} />
 
       <section className="about" id="about" aria-labelledby="about-title" tabIndex={-1}>
-        <p className="section-label">04 / ABOUT</p>
-        <h2 id="about-title">LAUSANNE.<br />GALICIA.</h2>
+        <p className="section-label">{t("04 / ABOUT")}</p>
+        <h2 id="about-title">{t("LAUSANNE.")}<br />{t("GALICIA.")}</h2>
         <div className="about-copy">
           <p>
-            I’m based in Lausanne, with roots in Galicia. I put out records as owae.ga.
+            {t("I’m based in Lausanne, with roots in Galicia. I put out records as owae.ga.")}
           </p>
           <p>
-            I made Swiss VJ for live visuals. I wanted Swiss graphic design off the page
-            and in motion, with its hard edges intact.
+            {t("I made Swiss VJ for live visuals. I wanted Swiss graphic design off the page and in motion, with its hard edges intact.")}
           </p>
-          <nav className="practice-tags" aria-label="Areas of practice">
-            <a href="#releases">Music releases <span aria-hidden="true">→</span></a>
-            <a href="#visual-reels">Visuals <span aria-hidden="true">→</span></a>
-            <a href="#epoch-writer">Writing tools <span aria-hidden="true">→</span></a>
-            <a href="#play">Browser instruments <span aria-hidden="true">→</span></a>
+          <nav className="practice-tags" aria-label={t("Areas of practice")}>
+            <a href="#releases">{t("Music releases")} <span aria-hidden="true">→</span></a>
+            <a href="#visual-reels">{t("Visuals")} <span aria-hidden="true">→</span></a>
+            <a href="#epoch-writer">{t("Writing tools")} <span aria-hidden="true">→</span></a>
+            <a href="#play">{t("Browser instruments")} <span aria-hidden="true">→</span></a>
           </nav>
         </div>
       </section>
 
       <section className="projects" id="projects" aria-labelledby="projects-title" tabIndex={-1}>
         <div className="projects-heading">
-          <p className="section-label">05 / PROJECTS</p>
-          <h2 id="projects-title">TOOLS FOR<br />MAKING.</h2>
-          <p>Instruments, publishing sites and writing tools I’ve built.</p>
+          <p className="section-label">{t("05 / PROJECTS")}</p>
+          <h2 id="projects-title">{t("TOOLS FOR")}<br />{t("MAKING.")}</h2>
+          <p>{t("Instruments, publishing sites and writing tools I’ve built.")}</p>
         </div>
         <div className="project-grid">
           {projects.map((project) => (
             <a className="project-card" id={project.anchor} href={project.href} target="_blank" rel="noreferrer" key={project.name}>
               <div className="project-meta">
                 <span>{project.index}</span>
-                <span>{project.kind}</span>
+                <span>{t(project.kind)}</span>
               </div>
               <h3>{project.name}</h3>
-              <p>{project.description}</p>
-              <span className="project-cta">{project.cta} <ExternalArrow /></span>
+              <p>{t(project.description)}</p>
+              <span className="project-cta">{t(project.cta)} <ExternalArrow /></span>
             </a>
           ))}
         </div>
       </section>
 
-      <DecayEngine />
+      <DecayEngine locale={locale} />
 
       <section className="releases" id="releases" aria-labelledby="releases-title" tabIndex={-1}>
         <div className="releases-heading">
-          <p className="section-label">06 / LATEST RELEASES</p>
-          <h2 id="releases-title">THE<br />CATALOGUE.</h2>
-          <p>Records, singles and beat tapes. Pick a cover to listen on Bandcamp.</p>
+          <p className="section-label">{t("06 / LATEST RELEASES")}</p>
+          <h2 id="releases-title">{t("THE")}<br />{t("CATALOGUE.")}</h2>
+          <p>{t("Records, singles and beat tapes. Pick a cover to listen on Bandcamp.")}</p>
         </div>
         <div className="release-grid">
           {releases.map((release, index) => (
@@ -383,35 +382,35 @@ export default async function Home() {
               </div>
               <div className="release-info">
                 <h3>{release.title}</h3>
-                <p>{release.date} / {release.kind}</p>
+                <p>{localDate(locale, release.date)} / {t(release.kind)}</p>
               </div>
             </a>
           ))}
         </div>
       </section>
 
-      <section className="closing-statement" aria-label="Creative statement">
-        <p>MUSIC.</p>
-        <p>IMAGE.</p>
-        <p>TOOLS.</p>
+      <section className="closing-statement" aria-label={t("Creative statement")}>
+        <p>{t("MUSIC.")}</p>
+        <p>{t("IMAGE.")}</p>
+        <p>{t("TOOLS.")}</p>
       </section>
       </main>
 
       <footer id="contact" tabIndex={-1}>
         <div className="footer-top">
           <img src="/logo-owae.png" width="1000" height="1000" loading="lazy" alt="owae.ga" />
-          <p>Carlos Abeijón Martínez<br />Lausanne / Galicia</p>
+          <p>Carlos Abeijón Martínez<br />{t("Lausanne / Galicia")}</p>
         </div>
         <div className="footer-links">
           <a href={links.bandcamp} target="_blank" rel="noreferrer">Bandcamp <ExternalArrow /></a>
           <a href={links.spotifyArtist} target="_blank" rel="noreferrer">Spotify <ExternalArrow /></a>
-          <a href={links.vinyl} target="_blank" rel="noreferrer">Vinyl / CD <ExternalArrow /></a>
+          <a href={links.vinyl} target="_blank" rel="noreferrer">{t("Vinyl / CD")} <ExternalArrow /></a>
           <a href={links.instagram} target="_blank" rel="noreferrer">Instagram <ExternalArrow /></a>
-          <a href="mailto:tympaproject@gmail.com">Work inquiries <ExternalArrow /></a>
+          <a href="mailto:tympaproject@gmail.com">{t("Work inquiries")} <ExternalArrow /></a>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 owae.ga — All rights reserved</span>
-          <a href="#top">Back to top ↑</a>
+          <span>{t("© 2026 owae.ga — All rights reserved")}</span>
+          <a href="#top">{t("Back to top")} ↑</a>
         </div>
       </footer>
     </>

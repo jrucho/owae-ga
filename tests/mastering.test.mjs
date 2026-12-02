@@ -82,10 +82,10 @@ test("mastering block exposes every export option", async () => {
   assert.match(component, /WAV \/ 16-bit/);
   assert.match(component, /MP3 \/ 320 kbps/);
   assert.match(component, /FLAC \/ 24-bit/);
-  assert.match(component, />Save file<\/a>/);
-  assert.match(component, /<h3>Original<\/h3>/);
-  assert.match(component, /<h3>Mastered<\/h3>/);
+  assert.match(component, /download=\{preparedExport\.name\}>\{t\("Save file"\)\}<\/a>/);
+  assert.match(component, /<h3>\{t\("Original"\)\}<\/h3>/);
+  assert.match(component, /<h3>\{t\("Mastered"\)\}<\/h3>/);
   assert.match(component, /<span>RMS<\/span>/);
-  assert.match(component, /<span>Crest<\/span>/);
-  assert.match(component, /<span>True peak\*<\/span>/);
+  assert.match(component, /<span>\{t\("Crest"\)\}<\/span>/);
+  assert.match(component, /<span>\{t\("True peak\*"\)\}<\/span>/);
 });

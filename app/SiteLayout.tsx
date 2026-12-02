@@ -1,23 +1,30 @@
 import type { Metadata } from "next";
 import { salthick } from "@/lib/salthick";
+import { translator } from "@/lib/site-copy";
+import { languageAlternates, languagePath, siteUrl, type SiteLocale } from "@/lib/site-language";
 import "./globals.css";
 
-const siteUrl = "https://owae.ga";
-const title = "owae.ga — Music, Visuals & Creative Tools";
-const description =
+const siteDescription =
   "Electronic records, live visuals, books and browser instruments by Carlos Abeijón Martínez, based in Lausanne with roots in Galicia.";
+const openGraphLocales = { en: "en_US", fr: "fr_FR", gl: "gl_ES", es: "es_ES" } as const;
 
-export const metadata: Metadata = {
+export function siteMetadata(locale: SiteLocale): Metadata {
+  const t = translator(locale);
+  const title = t("owae.ga — Music, Visuals & Creative Tools");
+  const description = t(siteDescription);
+  const canonical = languagePath(locale);
+  return {
   metadataBase: new URL(siteUrl),
   title,
   description,
-  alternates: { canonical: "/" },
+  alternates: { canonical, languages: languageAlternates },
   authors: [{ name: "Carlos Abeijón Martínez", url: siteUrl }],
   creator: "Carlos Abeijón Martínez",
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "/",
+    locale: openGraphLocales[locale],
+    alternateLocale: Object.values(openGraphLocales).filter((value) => value !== openGraphLocales[locale]),
+    url: canonical,
     siteName: "owae.ga",
     title,
     description,
@@ -25,7 +32,7 @@ export const metadata: Metadata = {
       url: "/owae-ga-social.jpg",
       width: 1200,
       height: 630,
-      alt: "owae.ga — music, visuals and creative tools",
+      alt: title,
     }],
   },
   twitter: {
@@ -39,9 +46,12 @@ export const metadata: Metadata = {
     shortcut: "/favicon.svg?v=2026",
     apple: "/apple-touch-icon.png",
   },
-};
+  };
+}
 
-const structuredData = {
+function siteStructuredData(locale: SiteLocale) {
+  const t = translator(locale);
+  return {
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -49,8 +59,8 @@ const structuredData = {
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
       name: "owae.ga",
-      description,
-      inLanguage: "en",
+      description: t(siteDescription),
+      inLanguage: locale,
     },
     {
       "@type": "Person",
@@ -67,7 +77,7 @@ const structuredData = {
       "@type": "MusicAlbum",
       "@id": `${siteUrl}/#salthick`,
       name: salthick.title,
-      description: salthick.description,
+      description: t(salthick.description),
       url: `${siteUrl}/#salthick`,
       sameAs: [salthick.spotify, salthick.bandcamp],
       albumReleaseType: "https://schema.org/SingleRelease",
@@ -81,7 +91,7 @@ const structuredData = {
       "@type": "VideoObject",
       "@id": `${siteUrl}/#salthick-film`,
       name: salthick.film.title,
-      description: `The official film for ${salthick.title} by owae.ga, directed by ${salthick.film.director.name}.`,
+      description: t("The official film for {title} by owae.ga, directed by {director}.", { title: salthick.title, director: salthick.film.director.name }),
       director: {
         "@type": "Person",
         name: salthick.film.director.name,
@@ -112,7 +122,7 @@ const structuredData = {
       softwareVersion: "1.0",
       applicationCategory: "MultimediaApplication",
       operatingSystem: "macOS 11 or later",
-      description: "A creative stereo audio effect with compression, saturation, tonal aging, modulation, echoes, and diffused feedback. Available as AU, VST2, and VST3 for Apple Silicon and Intel.",
+      description: t("A stereo effect that wears down a clean signal."),
       author: { "@id": `${siteUrl}/#carlos-abeijon-martinez` },
     },
     {
@@ -126,20 +136,23 @@ const structuredData = {
       author: { "@id": `${siteUrl}/#carlos-abeijon-martinez` },
     },
   ],
-};
+  };
+}
 
-export default function RootLayout({
+export default function SiteLayout({
   children,
+  locale,
 }: Readonly<{
   children: React.ReactNode;
+  locale: SiteLocale;
 }>) {
   return (
-    <html lang="en">
+    <html lang={locale}>
       <body>
         {children}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteStructuredData(locale)) }}
         />
       </body>
     </html>

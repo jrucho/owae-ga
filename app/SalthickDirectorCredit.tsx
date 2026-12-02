@@ -2,9 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { salthick } from "@/lib/salthick";
+import { translator } from "@/lib/site-copy";
+import type { SiteLocale } from "@/lib/site-language";
 import styles from "./SalthickFeature.module.css";
 
-export default function SalthickDirectorCredit() {
+export default function SalthickDirectorCredit({ locale }: { locale: SiteLocale }) {
   const creditRef = useRef<HTMLDetailsElement>(null);
   const { director } = salthick.film;
 
@@ -22,7 +24,7 @@ export default function SalthickDirectorCredit() {
 
   return (
     <div className={styles.directorCredit}>
-      <span>Directed by</span>
+      <span>{translator(locale)("Directed by")}</span>
       <details
         ref={creditRef}
         className={styles.director}

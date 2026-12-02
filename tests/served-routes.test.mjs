@@ -41,7 +41,7 @@ test("serves the homepage and every preserved legacy route", async () => {
 
   try {
     await waitForServer();
-    const homepage = await (await fetch(baseUrl)).text();
+    const homepage = (await (await fetch(baseUrl)).text()).replaceAll("<!-- -->", "");
     assert.match(homepage, /<link rel="canonical" href="https:\/\/owae\.ga\/?"/);
     assert.match(homepage, /property="og:image" content="https:\/\/owae\.ga\/owae-ga-social\.jpg"/);
     assert.match(homepage, /name="twitter:card" content="summary_large_image"/);
@@ -254,6 +254,34 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.match(sitemap, /https:\/\/owae\.ga\/Beatmaker_Cues\.html/);
     assert.match(sitemap, /https:\/\/owae\.ga\/Swiss-VJ\.html/);
     assert.doesNotMatch(sitemap, /owae_ga_anime|Console%20Booth/);
+
+    for (const [locale, heading] of [["fr", "FAIRE DU SON."], ["gl", "FACER MÚSICA."], ["es", "HACER MÚSICA."]]) {
+      const response = await fetch(`${baseUrl}/${locale}`, { headers: { "Accept-Language": "en-US" } });
+      assert.equal(response.status, 200);
+      const html = await response.text();
+      assert.ok(html.includes(`<html lang="${locale}"`));
+      assert.ok(html.includes(heading));
+      assert.ok(html.includes(`<link rel="canonical" href="https://owae.ga/${locale}"`));
+      assert.match(html, /hrefLang="en"|hreflang="en"/);
+      assert.match(html, /id="visual-reels"/);
+      assert.ok(html.includes(`href="/Beatmaker_Cues.html?lang=${locale}"`));
+      assert.ok(sitemap.includes(`https://owae.ga/${locale}`));
+    }
+
+    const detected = await fetch(baseUrl, { redirect: "manual", headers: { "Accept-Language": "de-DE,gl-ES;q=0.9,fr-CH;q=0.8" } });
+    assert.equal(detected.status, 307);
+    assert.equal(new URL(detected.headers.get("location"), baseUrl).pathname, "/gl");
+    assert.match(detected.headers.get("cache-control") ?? "", /no-store/);
+    const savedLocale = await fetch(baseUrl, { redirect: "manual", headers: { "Accept-Language": "fr-CH", Cookie: "owae-language=es" } });
+    assert.equal(savedLocale.status, 307);
+    assert.equal(new URL(savedLocale.headers.get("location"), baseUrl).pathname, "/es");
+    const manual = await fetch(baseUrl, { redirect: "manual", headers: { "Accept-Language": "fr-CH", Cookie: "owae-language=en" } });
+    assert.equal(manual.status, 200);
+    assert.match(await manual.text(), /<html lang="en"/);
+    const unsupported = await fetch(baseUrl, { redirect: "manual", headers: { "Accept-Language": "ja-JP" } });
+    assert.equal(unsupported.status, 200);
+    assert.match(await unsupported.text(), /<html lang="en"/);
+    assert.equal((await fetch(`${baseUrl}/beatmaker-language.js`)).status, 200);
 
     const workerResponse = await fetch(`${baseUrl}/service-worker.js`);
     assert.match(workerResponse.headers.get("cache-control") ?? "", /no-store/);

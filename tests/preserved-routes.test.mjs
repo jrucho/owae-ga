@@ -65,11 +65,11 @@ test("preserves shared legacy assets", async () => {
 });
 
 test("homepage live-tool links use preserved local routes", async () => {
-  const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const page = await readFile(new URL("../app/HomePage.tsx", import.meta.url), "utf8");
   const feeds = await readFile(new URL("../lib/feeds.ts", import.meta.url), "utf8");
   const content = `${page}\n${feeds}`;
 
-  assert.match(page, /href="\/Beatmaker_Cues\.html"/);
+  assert.match(page, /href=\{beatmakerWebPath\(locale\)\}/);
   assert.match(page, /href="\/Swiss-VJ\.html"/);
   assert.match(content, /un-bound\.ai\.studio/);
   assert.match(page, /https:\/\/un-framed\.ai\.studio\//);
@@ -98,9 +98,15 @@ test("Beatmaker Cues shows the ten pads on startup without waiting for media", a
 
   assert.ok(script);
   assert.match(html, /id="cueButtons" role="group" aria-label="Cue buttons"/);
+  assert.match(html, /id="cueMarkButton"[^>]*aria-pressed="false"/);
+  assert.match(html, /id="cueHelpButton"[^>]*aria-haspopup="dialog"/);
+  assert.match(html, /<dialog id="cueHelp"/);
+  assert.match(html, /id="learnShift"[^>]*>Learn \* \(Mark\)/);
+  assert.match(html, /<script src="\/beatmaker-language\.js"><\/script>/);
   assert.match(script, /const cueState = \{ list: new Array\(10\)\.fill\(null\) \}/);
   const boot = script.slice(script.lastIndexOf("(async function(){"));
-  assert.match(boot, /requestRenderCues\(true\);[\s\S]*await initMIDI\(\);[\s\S]*await loadYT\(\)/);
+  assert.match(boot, /loadCues\(\);[\s\S]*const youtube = loadYT\(\);[\s\S]*void initMIDI\(\)/);
+  assert.doesNotMatch(boot, /await initMIDI/);
   assert.doesNotThrow(() => new Function(script));
 });
 
