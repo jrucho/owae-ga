@@ -32,32 +32,39 @@ async function waitForServer() {
   throw new Error("Production server did not start");
 }
 
-function assertIndexMatchesPage(html, aboutLabel) {
+const indexHeadings = {
+  en: ["Music", "Tools", "Info"],
+  fr: ["Musique", "Outils", "Infos"],
+  gl: ["Música", "Ferramentas", "Información"],
+  es: ["Música", "Herramientas", "Información"],
+};
+
+function assertThematicIndex(html, locale, aboutLabel) {
   const index = html.match(/<dialog\b[^>]* id="site-index"[^>]*>[\s\S]*?<\/dialog>/)?.[0];
   assert.ok(index, "The corner control should open a single site index");
   const nav = index.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(nav, "The index should have a section navigation list");
-  const entries = [...nav.matchAll(/<a\b[^>]* href="#([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-  const targets = entries.map(([, id]) => id);
-  assert.deepEqual(targets, [
-    "salthick", "visual-reels", "music", "tracklist", "books", "play", "swiss-vj", "beatmaker-cues",
-    "master", "owae-master", "about", "projects", "decay-engine", "releases", "contact",
+  const headings = [...nav.matchAll(/<h3\b[^>]*>([^<]+)<\/h3>/g)].map(([, title]) => title);
+  assert.deepEqual(headings, indexHeadings[locale]);
+  const groups = [...nav.matchAll(/<ul\b[^>]*>([\s\S]*?)<\/ul>/g)]
+    .map(([, list]) => [...list.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id));
+  assert.deepEqual(groups, [
+    ["salthick", "music", "releases"],
+    ["visual-reels", "books"],
+    ["play", "swiss-vj", "beatmaker-cues", "master", "owae-master", "decay-engine", "projects"],
+    ["about", "contact"],
   ]);
-  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id);
-  assert.deepEqual(ids.filter((id) => targets.includes(id)), targets, "Index targets should be unique and follow page order");
-  assert.match(index, /href="#top"/);
-  assert.equal(ids.filter((id) => id === "top").length, 1);
+  assert.doesNotMatch(index, />\s*\d{2}\s*\//, "The thematic index should not carry section numbers");
+  assert.equal(nav.match(/href="#about"[^>]*>([^<]+)<\/a>/)?.[1], aboutLabel);
 
-  const numbers = [];
-  for (const [, id, link] of entries) {
-    const indexNumber = link.match(/^<span\b[^>]*>(\d{2}) \/<\/span>/)?.[1];
-    const section = html.match(new RegExp(`<section\\b[^>]* id="${id}"[^>]*>[\\s\\S]*?<\\/section>`))?.[0];
-    const pageNumber = section?.match(/<p class="section-label">(\d{2}) \//)?.[1];
-    assert.equal(indexNumber, pageNumber, `#${id} should have the same number in the index and on the page`);
-    if (indexNumber) numbers.push(indexNumber);
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id);
+  assert.match(index, /href="#top"/);
+  for (const id of ["top", ...groups.flat(), "tracklist"]) {
+    assert.equal(ids.filter((found) => found === id).length, 1, `#${id} should remain a unique jump target`);
   }
+  const numbers = [...html.matchAll(/<p class="section-label">(\d{2}) \//g)].map(([, number]) => number);
   assert.deepEqual(numbers, ["01", "02", "03", "04", "05", "06"]);
-  assert.ok(index.includes(`>04 /</span>${aboutLabel}</a>`), "The index should show the localized About link with number 04");
+  assert.match(html, /<section\b[^>]* id="about"[^>]*><p class="section-label">04 \//);
   return index;
 }
 
@@ -111,10 +118,10 @@ test("serves the homepage and every preserved legacy route", async () => {
 
     assert.match(homepage, /<button\b[^>]* aria-label="Open site index"[^>]* aria-expanded="false"[^>]* aria-controls="site-index"/);
     assert.doesNotMatch(homepage, /class="site-header"/);
-    const index = assertIndexMatchesPage(homepage, "About");
+    const index = assertThematicIndex(homepage, "en", "About");
     assert.doesNotMatch(index, /<dialog\b[^>]*\sopen(?:[=\s>])/);
     assert.match(index, /aria-label="Close site index"/);
-    assert.match(index, /href="#releases"[^>]*><span[^>]*>06 \/<\/span>Latest releases/);
+    assert.match(index, /href="#releases">Recent releases/);
     assert.match(index, /href="#beatmaker-cues">Beatmaker Cues downloads/);
 
     const practiceNav = homepage.match(/<nav\b[^>]* aria-label="Areas of practice"[\s\S]*?<\/nav>/)?.[0];
@@ -302,7 +309,7 @@ test("serves the homepage and every preserved legacy route", async () => {
       assert.match(html, /<time dateTime="2026-11-27">27\b/i);
       assert.ok(html.includes(`href="/Beatmaker_Cues.html?lang=${locale}"`));
       assert.ok(sitemap.includes(`https://owae.ga/${locale}`));
-      assertIndexMatchesPage(html, aboutLabel);
+      assertThematicIndex(html, locale, aboutLabel);
       const localizedAbout = html.match(/<section\b[^>]* id="about"[\s\S]*?<\/section>/)?.[0];
       const hero = html.match(/<section\b[^>]* id="top"[\s\S]*?<\/section>/)?.[0];
       assert.ok(hero?.includes(introduction));

@@ -3,33 +3,52 @@
 import { useRef, useState, type MouseEvent } from "react";
 import { translator } from "@/lib/site-copy";
 import { languageCookie, languagePath, siteLanguages, type SiteLocale } from "@/lib/site-language";
-import { numberedSections, type NumberedSectionId } from "@/lib/site-sections";
 import styles from "./SiteIndex.module.css";
 
-type IndexLink = { id: string; label: string; number?: string };
+type IndexGroup = {
+  heading: string | null;
+  links: { id: string; label: string }[];
+};
 
-function sectionLink(id: NumberedSectionId, label: string = numberedSections[id].label): IndexLink {
-  return { id, label, number: numberedSections[id].number };
-}
-
-// Follow the reading order on the homepage, including the unnumbered stops.
-const links: IndexLink[] = [
-  sectionLink("salthick", "SALTHICK"),
-  { id: "visual-reels", label: "Visuals" },
-  { id: "music", label: "SOFIÁNIMA" },
-  sectionLink("tracklist"),
-  { id: "books", label: "Books" },
-  sectionLink("play", "Play the Browser"),
-  { id: "swiss-vj", label: "Swiss VJ" },
-  { id: "beatmaker-cues", label: "Beatmaker Cues downloads" },
-  { id: "master", label: "Browser Mastering" },
-  { id: "owae-master", label: "OWAE Master" },
-  sectionLink("about"),
-  sectionLink("projects"),
-  { id: "decay-engine", label: "DECAY ENGINE" },
-  sectionLink("releases"),
-  { id: "contact", label: "Contact" },
+// These groups describe subjects; the numbered sequence belongs to the page.
+const groups: IndexGroup[] = [
+  {
+    heading: "Music",
+    links: [
+      { id: "salthick", label: "SALTHICK" },
+      { id: "music", label: "SOFIÁNIMA" },
+      { id: "releases", label: "Recent releases" },
+    ],
+  },
+  {
+    heading: null,
+    links: [
+      { id: "visual-reels", label: "Visuals" },
+      { id: "books", label: "Books" },
+    ],
+  },
+  {
+    heading: "Tools",
+    links: [
+      { id: "play", label: "Play the Browser" },
+      { id: "swiss-vj", label: "Swiss VJ" },
+      { id: "beatmaker-cues", label: "Beatmaker Cues downloads" },
+      { id: "master", label: "Browser Mastering" },
+      { id: "owae-master", label: "OWAE Master" },
+      { id: "decay-engine", label: "DECAY ENGINE" },
+      { id: "projects", label: "All projects" },
+    ],
+  },
+  {
+    heading: "Info",
+    links: [
+      { id: "about", label: "About" },
+      { id: "contact", label: "Contact" },
+    ],
+  },
 ];
+
+const destinations = [...groups.flatMap(({ links }) => links.map(({ id }) => id)), "tracklist"];
 
 function rememberLanguage(language: SiteLocale) {
   const secure = location.protocol === "https:" ? "; Secure" : "";
@@ -44,7 +63,7 @@ function currentDestination() {
   const hash = window.location.hash.slice(1);
   let current = "top";
   let nearest = -Infinity;
-  for (const { id } of links) {
+  for (const id of destinations) {
     const top = document.getElementById(id)?.getBoundingClientRect().top;
     if (top !== undefined && top <= 24 && (top > nearest || (top === nearest && id === hash))) {
       nearest = top;
@@ -59,6 +78,7 @@ export default function SiteIndex({ locale }: { locale: SiteLocale }) {
   const sheet = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("top");
+  const activeLink = current === "tracklist" ? "music" : current;
 
   function showIndex() {
     if (!sheet.current || sheet.current.open) return;
@@ -120,16 +140,23 @@ export default function SiteIndex({ locale }: { locale: SiteLocale }) {
           </button>
         </div>
         <nav className={styles.destinations} aria-label={t("Site index")}>
-          <ul className={styles.links}>
-            {links.map(({ id, label, number }) => (
-              <li key={id}>
-                <a className={styles.link} href={`#${id}`} aria-current={current === id ? "location" : undefined} onClick={closeIndex}>
-                  {number && <span className={styles.number} aria-hidden="true">{`${number} /`}</span>}
-                  {t(label)}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {groups.map(({ heading, links }) => {
+            const groupId = `index-group-${links[0].id}`;
+            return (
+              <div key={groupId}>
+                {heading && <h3 className={styles.groupLabel} id={groupId}>{t(heading)}</h3>}
+                <ul className={styles.links} aria-labelledby={heading ? groupId : undefined}>
+                  {links.map(({ id, label }) => (
+                    <li key={id}>
+                      <a className={styles.link} href={`#${id}`} aria-current={activeLink === id ? "location" : undefined} onClick={closeIndex}>
+                        {t(label)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </nav>
         <div className={styles.indexFooter}>
           <a className={`${styles.link} ${styles.back}`} href="#top" aria-label={t("Back to top")} onClick={closeIndex}>
