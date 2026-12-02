@@ -12,7 +12,7 @@ const processors = [
 
 export default function DecayEngine() {
   return (
-    <section className={styles.section} id="decay-engine" aria-labelledby="decay-title">
+    <section className={styles.section} id="decay-engine" aria-labelledby="decay-title" tabIndex={-1}>
       <div className={styles.heading}>
         <p className="section-label">PLUGIN / OWAE.GA / V1</p>
         <div>

@@ -374,7 +374,7 @@ export default function MasteringBlock() {
   };
 
   return (
-    <section className={styles.section} id="master" aria-labelledby="master-title">
+    <section className={styles.section} id="master" aria-labelledby="master-title" tabIndex={-1}>
       <div className={styles.heading}>
         <p className="section-label">MASTER / LOCAL AUDIO</p>
         <h2 id="master-title">MASTER IN<br />THE BROWSER.</h2>

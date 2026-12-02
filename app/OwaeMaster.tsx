@@ -15,7 +15,7 @@ const ExternalArrow = () => (
 
 export default function OwaeMaster() {
   return (
-    <section className={styles.section} id="owae-master" aria-labelledby="owae-master-title">
+    <section className={styles.section} id="owae-master" aria-labelledby="owae-master-title" tabIndex={-1}>
       <header className={styles.header}>
         <p className="section-label">MASTERING / STANDALONE APP</p>
         <p className={styles.version}>v{version} / Public beta</p>

@@ -222,7 +222,7 @@ export default function VisualReels() {
   };
 
   return (
-    <section className={styles.section} id="visual-reels" aria-labelledby="visual-reels-title">
+    <section className={styles.section} id="visual-reels" aria-labelledby="visual-reels-title" tabIndex={-1}>
       <header className={styles.heading}>
         <div>
           <p className="section-label">VIDEO / VERTICAL</p>

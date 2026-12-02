@@ -80,6 +80,21 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.match(homepage, /<h3>SOFIÁNIMA<\/h3>/);
     assert.match(homepage, /<h3>SOFIÁNIMA<\/h3><p>15 May 2026(?:<!-- -->)? \/ (?:<!-- -->)?Album<\/p>/);
 
+    assert.match(homepage, /<button\b[^>]* aria-label="Open site index"[^>]* aria-expanded="false"[^>]* aria-controls="site-index"/);
+    assert.doesNotMatch(homepage, /class="site-header"/);
+    const index = homepage.match(/<dialog\b[^>]* id="site-index"[^>]*>[\s\S]*?<\/dialog>/)?.[0];
+    assert.ok(index, "The corner control should open a single site index");
+    assert.doesNotMatch(index, /<dialog\b[^>]*\sopen(?:[=\s>])/);
+    assert.match(index, /aria-label="Close site index"/);
+    const indexTargets = [...index.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id);
+    assert.deepEqual(indexTargets, [
+      "salthick", "music", "releases", "visual-reels", "books", "play", "swiss-vj", "beatmaker-cues",
+      "master", "owae-master", "decay-engine", "projects", "about", "contact", "top",
+    ]);
+    for (const id of indexTargets) {
+      assert.equal([...homepage.matchAll(new RegExp(`\\bid="${id}"`, "g"))].length, 1, `#${id} should be a unique jump target`);
+    }
+
     const practiceNav = homepage.match(/<nav\b[^>]* aria-label="Areas of practice"[\s\S]*?<\/nav>/)?.[0];
     assert.ok(practiceNav);
     const practiceTargets = [...practiceNav.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id);

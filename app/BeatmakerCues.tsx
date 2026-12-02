@@ -58,7 +58,7 @@ function PlatformDownloads({ platform }: { platform: BeatmakerPlatform }) {
 
 export default function BeatmakerCues() {
   return (
-    <section className={styles.section} id="beatmaker-cues" aria-labelledby="beatmaker-title">
+    <section className={styles.section} id="beatmaker-cues" aria-labelledby="beatmaker-title" tabIndex={-1}>
       <header className={styles.header}>
         <p className="section-label">TOOLS / STANDALONE &amp; PLUG-INS</p>
         <p className={styles.version}>{beatmakerBuild}</p>

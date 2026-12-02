@@ -1,0 +1,140 @@
+"use client";
+
+import { useRef, useState } from "react";
+import styles from "./SiteIndex.module.css";
+
+type IndexGroup = {
+  heading: string | null;
+  links: { id: string; label: string; number?: string }[];
+};
+
+const groups: IndexGroup[] = [
+  {
+    heading: "01 / Music",
+    links: [
+      { id: "salthick", label: "SALTHICK" },
+      { id: "music", label: "SOFIÁNIMA" },
+      { id: "releases", label: "All releases" },
+    ],
+  },
+  {
+    heading: null,
+    links: [
+      { id: "visual-reels", label: "Visuals", number: "02" },
+      { id: "books", label: "Books", number: "03" },
+    ],
+  },
+  {
+    heading: "04 / Tools",
+    links: [
+      { id: "play", label: "Play the Browser" },
+      { id: "swiss-vj", label: "Swiss VJ" },
+      { id: "beatmaker-cues", label: "Beatmaker Cues" },
+      { id: "master", label: "Browser Mastering" },
+      { id: "owae-master", label: "OWAE Master" },
+      { id: "decay-engine", label: "DECAY ENGINE" },
+      { id: "projects", label: "All projects" },
+    ],
+  },
+  {
+    heading: "05 / Info",
+    links: [
+      { id: "about", label: "About" },
+      { id: "contact", label: "Contact" },
+    ],
+  },
+];
+
+const destinations = groups.flatMap(({ links }) => links.map(({ id }) => id));
+
+function currentDestination() {
+  const root = document.documentElement;
+  if (window.scrollY <= 2) return "top";
+  if (window.scrollY + root.clientHeight >= root.scrollHeight - 2) return "contact";
+
+  const hash = window.location.hash.slice(1);
+  let current = "top";
+  let nearest = -Infinity;
+  for (const id of destinations) {
+    const top = document.getElementById(id)?.getBoundingClientRect().top;
+    if (top !== undefined && top <= 24 && (top > nearest || (top === nearest && id === hash))) {
+      nearest = top;
+      current = id;
+    }
+  }
+  return current;
+}
+
+export default function SiteIndex() {
+  const sheet = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState("top");
+
+  function showIndex() {
+    if (!sheet.current || sheet.current.open) return;
+    setCurrent(currentDestination());
+    sheet.current.showModal();
+    setOpen(true);
+  }
+
+  function closeIndex() {
+    sheet.current?.close();
+  }
+
+  return (
+    <div className={styles.frame}>
+      <button
+        type="button"
+        className={styles.trigger}
+        aria-label="Open site index"
+        title="Site index"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls="site-index"
+        onClick={showIndex}
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h8" />
+        </svg>
+      </button>
+      <dialog
+        ref={sheet}
+        id="site-index"
+        className={`site-index ${styles.sheet}`}
+        aria-labelledby="site-index-title"
+        onClose={() => setOpen(false)}
+        onClick={(event) => { if (event.target === event.currentTarget) closeIndex(); }}
+      >
+        <div className={styles.titlebar}>
+          <p>OWAE.GA / LSN / GAL</p>
+          <h2 id="site-index-title">Index</h2>
+          <button type="button" className={styles.close} aria-label="Close site index" onClick={closeIndex}>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="m4 4 12 12M16 4 4 16" />
+            </svg>
+          </button>
+        </div>
+        <nav className={styles.destinations} aria-label="Site index">
+          {groups.map(({ heading, links }) => (
+            <div key={links[0].id}>
+              {heading && <h3 className={styles.groupLabel} id={`index-group-${links[0].id}`}>{heading}</h3>}
+              <ul className={styles.links} aria-labelledby={heading ? `index-group-${links[0].id}` : undefined}>
+                {links.map(({ id, label, number }) => (
+                  <li key={id}>
+                    <a className={styles.link} href={`#${id}`} aria-current={current === id ? "location" : undefined} onClick={closeIndex}>
+                      {number && <span className={styles.number} aria-hidden="true">{number} /</span>}
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <a className={`${styles.link} ${styles.back}`} href="#top" onClick={closeIndex}>
+            <span aria-hidden="true">↑</span> Back to top
+          </a>
+        </nav>
+      </dialog>
+    </div>
+  );
+}

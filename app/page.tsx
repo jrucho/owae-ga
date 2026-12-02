@@ -1,5 +1,5 @@
 import Image from "next/image";
-import MobileMenu from "./MobileMenu";
+import SiteIndex from "./SiteIndex";
 import MasteringBlock from "./MasteringBlock";
 import OwaeMaster from "./OwaeMaster";
 import DecayEngine from "./DecayEngine";
@@ -138,26 +138,15 @@ export default async function Home() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <header className="site-header">
-        <a className="brand" href="#top" aria-label="owae.ga home">
-          <img src="/logo-owae.png" width="1000" height="1000" alt="owae.ga" />
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#salthick">Music</a>
-          <a href="#master">Master</a>
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#releases">Releases</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <MobileMenu />
-        <span className="location">LSN / GAL</span>
-      </header>
+      <SiteIndex />
 
-      <main id="main-content">
-      <section className="hero" id="top" aria-labelledby="hero-title">
+      <main id="main-content" tabIndex={-1}>
+      <section className="hero" id="top" aria-labelledby="hero-title" tabIndex={-1}>
         <div className="hero-image" aria-hidden="true" />
         <div className="hero-grid" aria-hidden="true" />
+        <a className="hero-brand" href="#top" aria-label="owae.ga home">
+          <img src="/logo-owae.png" width="1000" height="1000" alt="owae.ga" />
+        </a>
         <p className="eyebrow">2026 audio / image system</p>
         <div className="hero-copy">
           <h1 id="hero-title">
@@ -185,7 +174,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className={salthickStyles.section} id="salthick" aria-labelledby="salthick-title">
+      <section className={salthickStyles.section} id="salthick" aria-labelledby="salthick-title" tabIndex={-1}>
         <header className={salthickStyles.heading}>
           <p className="section-label">01 / CURRENT TRANSMISSION</p>
           <p className={`section-label ${salthickStyles.status}`}>Out now</p>
@@ -226,7 +215,7 @@ export default async function Home() {
 
       <VisualReels />
 
-      <section className="current-release" id="music" aria-labelledby="current-title">
+      <section className="current-release" id="music" aria-labelledby="current-title" tabIndex={-1}>
         <div className="section-label">ALBUM FEATURE</div>
         <div className="album-cover-wrap">
           <picture>
@@ -281,7 +270,7 @@ export default async function Home() {
         </ol>
       </section>
 
-      <section className="book-strip" id="books" aria-labelledby="books-title">
+      <section className="book-strip" id="books" aria-labelledby="books-title" tabIndex={-1}>
         <div className="book-strip-heading">
           <p className="section-label">BOOKS / UN-BOUND ARCHIVE</p>
           <h2 id="books-title">LATEST BOOKS.</h2>
@@ -306,7 +295,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="live-tools" id="play" aria-labelledby="live-tools-title">
+      <section className="live-tools" id="play" aria-labelledby="live-tools-title" tabIndex={-1}>
         <div className="tools-heading">
           <p className="section-label">03 / LIVE TOOLS</p>
           <h2 id="live-tools-title">PLAY THE<br />BROWSER.</h2>
@@ -340,7 +329,7 @@ export default async function Home() {
 
       <OwaeMaster />
 
-      <section className="about" id="about" aria-labelledby="about-title">
+      <section className="about" id="about" aria-labelledby="about-title" tabIndex={-1}>
         <p className="section-label">04 / ABOUT</p>
         <h2 id="about-title">ONE PRACTICE.<br />MANY FORMS.</h2>
         <div className="about-copy">
@@ -364,7 +353,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="projects" id="projects" aria-labelledby="projects-title">
+      <section className="projects" id="projects" aria-labelledby="projects-title" tabIndex={-1}>
         <div className="projects-heading">
           <p className="section-label">05 / PROJECTS</p>
           <h2 id="projects-title">TOOLS FOR<br />MAKING.</h2>
@@ -387,7 +376,7 @@ export default async function Home() {
 
       <DecayEngine />
 
-      <section className="releases" id="releases" aria-labelledby="releases-title">
+      <section className="releases" id="releases" aria-labelledby="releases-title" tabIndex={-1}>
         <div className="releases-heading">
           <p className="section-label">06 / LATEST RELEASES</p>
           <h2 id="releases-title">THE<br />CATALOGUE.</h2>
@@ -416,7 +405,7 @@ export default async function Home() {
       </section>
       </main>
 
-      <footer id="contact">
+      <footer id="contact" tabIndex={-1}>
         <div className="footer-top">
           <img src="/logo-owae.png" width="1000" height="1000" loading="lazy" alt="owae.ga" />
           <p>Multimedia practice<br />Lausanne / Galicia</p>
