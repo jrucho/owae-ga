@@ -1,11 +1,11 @@
 import {
   beatmakerAsset,
-  beatmakerBuild,
   beatmakerChromeRepository,
   beatmakerEditions,
   beatmakerRelease,
   beatmakerRepository,
   beatmakerStudioDownloads,
+  beatmakerVersion,
   type BeatmakerPlatform,
 } from "@/lib/beatmaker-cues";
 import { translator } from "@/lib/site-copy";
@@ -66,7 +66,7 @@ export default function BeatmakerCues({ locale }: { locale: SiteLocale }) {
     <section className={styles.section} id="beatmaker-cues" aria-labelledby="beatmaker-title" tabIndex={-1}>
       <header className={styles.header}>
         <p className="section-label">{t("DOWNLOADS / STANDALONE & PLUG-INS")}</p>
-        <p className={styles.version}>{beatmakerBuild}</p>
+        <p className={styles.version}>{beatmakerVersion}</p>
       </header>
 
       <div className={styles.lead}>
@@ -102,8 +102,8 @@ export default function BeatmakerCues({ locale }: { locale: SiteLocale }) {
             <small>{t("Experimental desktop port of the Chrome extension")}</small>
           </a>
           <div className={styles.supportLinks}>
-            <a className={styles.textLink} href={`${beatmakerRelease}#install`} target="_blank" rel="noreferrer">{t("Install notes")}</a>
-            <a className={styles.textLink} href={beatmakerAsset(`SHA256SUMS-${beatmakerBuild}.txt`)} target="_blank" rel="noreferrer">{t("Checksums")}</a>
+            <a className={styles.textLink} href={beatmakerRelease} target="_blank" rel="noreferrer">{t("Release notes")}</a>
+            <a className={styles.textLink} href={beatmakerAsset(`SHA256SUMS-${beatmakerVersion}.txt`)} target="_blank" rel="noreferrer">{t("Checksums")}</a>
             <a className={styles.textLink} href={beatmakerRepository} target="_blank" rel="noreferrer">{t("Source & credits")}</a>
           </div>
         </div>

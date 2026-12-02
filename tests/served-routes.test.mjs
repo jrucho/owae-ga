@@ -150,7 +150,7 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.match(beatmaker, /href="https:\/\/github\.com\/jrucho\/YTbeatmakercues-v2"[^>]*>Chrome extension/);
     const editionOrder = [...beatmaker.matchAll(/<article\b[^>]* id="beatmaker-(mobile|native|studio)-downloads"/g)].map(([, id]) => id);
     assert.deepEqual(editionOrder, ["native", "mobile"]);
-    const studioLinks = beatmaker.match(/<a\b[^>]* href="https:\/\/github\.com\/jrucho\/YT-Beatmaker-Cues-Desktop\/blob\/[a-f0-9]+\/docs\/downloads-1\.0\.8-r2\.md#full-desktop-studio"[^>]*>[\s\S]*?<\/a>/g);
+    const studioLinks = beatmaker.match(/<a\b[^>]* href="https:\/\/github\.com\/jrucho\/YT-Beatmaker-Cues-Desktop\/blob\/v1\.0\.9\/docs\/release-1\.0\.9-notes\.md#full-desktop-studio"[^>]*>[\s\S]*?<\/a>/g);
     assert.equal(studioLinks?.length, 1);
     assert.match(studioLinks[0], /<strong>Full Desktop Studio /);
     assert.match(studioLinks[0], /Experimental desktop port of the Chrome extension/);
@@ -168,15 +168,24 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.doesNotMatch(beatmaker, /Beatmaker Cues (?:screenshot view|mobile screens)/);
     assert.match(beatmaker, /Standalone &amp; plug-ins/);
     assert.match(beatmaker, /Sign with your own Apple team/);
-    const packageLinks = [...beatmaker.matchAll(/href="https:\/\/github\.com\/jrucho\/YT-Beatmaker-Cues-Desktop\/releases\/download\/v1\.0\.8\/([^"]+)"/g)]
-      .map(([, file]) => file)
-      .filter((file) => !file.startsWith("SHA256SUMS-"));
-    assert.equal(packageLinks.length, 10);
-    assert.equal(new Set(packageLinks).size, packageLinks.length);
-    assert.ok(packageLinks.every((file) => file.includes("1.0.8-r2")));
-    assert.ok(packageLinks.includes("Beatmaker-Cues-1.0.8-r2-iOS-unsigned.ipa"));
-    assert.ok(packageLinks.includes("Beatmaker-Cues-Plugin-Xcode-1.0.8-r2.zip"));
-    assert.ok(packageLinks.includes("Beatmaker-Cues-1.0.8-r2-Android-arm64.apk"));
+    assert.match(beatmaker, /<p class="[^"]*version[^"]*">1\.0\.9<\/p>/);
+    assert.match(beatmaker, /href="https:\/\/github\.com\/jrucho\/YT-Beatmaker-Cues-Desktop\/releases\/tag\/v1\.0\.9"[^>]*>Release notes<\/a>/);
+    assert.doesNotMatch(beatmaker, /1\.0\.8/);
+    const packageLinks = [...beatmaker.matchAll(/href="https:\/\/github\.com\/jrucho\/YT-Beatmaker-Cues-Desktop\/releases\/download\/v1\.0\.9\/([^"]+)"/g)]
+      .map(([, file]) => file);
+    assert.deepEqual(packageLinks, [
+      "Beatmaker-Cues-Plugin-Standalone-1.0.9-macOS-universal.zip",
+      "Beatmaker-Cues-Plug-ins-1.0.9-macOS-universal.zip",
+      "Beatmaker-Cues-Plugin-Standalone-1.0.9-Windows-x64.zip",
+      "Beatmaker-Cues-Plug-ins-1.0.9-Windows-x64.zip",
+      "Beatmaker-Cues-Plug-ins-1.0.9-Linux-x64.deb",
+      "Beatmaker-Cues-Plugin-Standalone-1.0.9-Linux-x64.zip",
+      "Beatmaker-Cues-Plug-ins-1.0.9-Linux-x64.zip",
+      "Beatmaker-Cues-1.0.9-Android-arm64.apk",
+      "Beatmaker-Cues-Plugin-Xcode-1.0.9.zip",
+      "Beatmaker-Cues-1.0.9-iOS-unsigned.ipa",
+      "SHA256SUMS-1.0.9.txt",
+    ]);
 
     const owaeMasterStart = homepage.indexOf('id="owae-master"');
     const aboutStart = homepage.indexOf('id="about"');
@@ -312,6 +321,7 @@ test("serves the homepage and every preserved legacy route", async () => {
       assert.match(html, /id="visual-reels"/);
       assert.match(html, /<time dateTime="2026-11-27">27\b/i);
       assert.ok(html.includes(`href="/Beatmaker_Cues.html?lang=${locale}"`));
+      assert.match(html, /href="https:\/\/github\.com\/jrucho\/YT-Beatmaker-Cues-Desktop\/releases\/tag\/v1\.0\.9"/);
       assert.ok(sitemap.includes(`https://owae.ga/${locale}`));
       assertThematicIndex(html, locale, aboutLabel);
       const localizedAbout = html.match(/<section\b[^>]* id="about"[\s\S]*?<\/section>/)?.[0];

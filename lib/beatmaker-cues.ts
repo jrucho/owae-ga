@@ -1,9 +1,8 @@
 export const beatmakerRepository = "https://github.com/jrucho/YT-Beatmaker-Cues-Desktop";
 export const beatmakerChromeRepository = "https://github.com/jrucho/YTbeatmakercues-v2";
-const beatmakerVersion = "1.0.8";
-export const beatmakerBuild = `${beatmakerVersion}-r2`;
+export const beatmakerVersion = "1.0.9";
 export const beatmakerRelease = `${beatmakerRepository}/releases/tag/v${beatmakerVersion}`;
-export const beatmakerStudioDownloads = `${beatmakerRepository}/blob/684db63ee1a7b76b96c14998011fe2601e6e8d50/docs/downloads-1.0.8-r2.md#full-desktop-studio`;
+export const beatmakerStudioDownloads = `${beatmakerRepository}/blob/v${beatmakerVersion}/docs/release-${beatmakerVersion}-notes.md#full-desktop-studio`;
 
 export function beatmakerAsset(file: string) {
   return `${beatmakerRepository}/releases/download/v${beatmakerVersion}/${file}`;
@@ -24,8 +23,8 @@ type Edition = {
   platforms: BeatmakerPlatform[];
 };
 
-const standalone = `Beatmaker-Cues-Plugin-Standalone-${beatmakerBuild}`;
-const plugins = `Beatmaker-Cues-Plug-ins-${beatmakerBuild}`;
+const standalone = `Beatmaker-Cues-Plugin-Standalone-${beatmakerVersion}`;
+const plugins = `Beatmaker-Cues-Plug-ins-${beatmakerVersion}`;
 
 export const beatmakerEditions: Edition[] = [
   {
@@ -35,7 +34,7 @@ export const beatmakerEditions: Edition[] = [
       {
         name: "macOS",
         detail: "Universal / AU + VST3",
-        note: "These builds are not notarized. See the install notes for first launch.",
+        note: "These builds are ad hoc signed, not notarized.",
         downloads: [
           { label: "Standalone · ZIP", file: `${standalone}-macOS-universal.zip` },
           { label: "AU + VST3 · ZIP", file: `${plugins}-macOS-universal.zip` },
@@ -68,7 +67,7 @@ export const beatmakerEditions: Edition[] = [
         name: "Android ARM64",
         detail: "Signed APK",
         downloads: [
-          { label: "Signed APK", file: `Beatmaker-Cues-${beatmakerBuild}-Android-arm64.apk` },
+          { label: "Signed APK", file: `Beatmaker-Cues-${beatmakerVersion}-Android-arm64.apk` },
         ],
       },
       {
@@ -76,8 +75,8 @@ export const beatmakerEditions: Edition[] = [
         detail: "Signing required",
         note: "Includes AUv3. Sign with your own Apple team before installing; this is not an App Store download.",
         downloads: [
-          { label: "Portable Xcode project · ZIP", file: `Beatmaker-Cues-Plugin-Xcode-${beatmakerBuild}.zip` },
-          { label: "Unsigned IPA", file: `Beatmaker-Cues-${beatmakerBuild}-iOS-unsigned.ipa` },
+          { label: "Portable Xcode project · ZIP", file: `Beatmaker-Cues-Plugin-Xcode-${beatmakerVersion}.zip` },
+          { label: "Unsigned IPA", file: `Beatmaker-Cues-${beatmakerVersion}-iOS-unsigned.ipa` },
         ],
       },
     ],
