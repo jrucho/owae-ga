@@ -32,11 +32,11 @@ async function waitForServer() {
   throw new Error("Production server did not start");
 }
 
-const indexHeadings = {
-  en: ["Music", "Tools", "Info"],
-  fr: ["Musique", "Outils", "Infos"],
-  gl: ["Música", "Ferramentas", "Información"],
-  es: ["Música", "Herramientas", "Información"],
+const indexCopy = {
+  en: { headings: ["Music", "Images and books", "Tools", "Info"], imageLinks: ["Audiovisual Reels", "Recent books"] },
+  fr: { headings: ["Musique", "Images et livres", "Outils", "Infos"], imageLinks: ["Vidéos courtes", "Livres récents"] },
+  gl: { headings: ["Música", "Imaxes e libros", "Ferramentas", "Información"], imageLinks: ["Vídeos curtos", "Libros recentes"] },
+  es: { headings: ["Música", "Imágenes y libros", "Herramientas", "Información"], imageLinks: ["Vídeos cortos", "Libros recientes"] },
 };
 
 function assertThematicIndex(html, locale, aboutLabel) {
@@ -45,15 +45,19 @@ function assertThematicIndex(html, locale, aboutLabel) {
   const nav = index.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(nav, "The index should have a section navigation list");
   const headings = [...nav.matchAll(/<h3\b[^>]*>([^<]+)<\/h3>/g)].map(([, title]) => title);
-  assert.deepEqual(headings, indexHeadings[locale]);
-  const groups = [...nav.matchAll(/<ul\b[^>]*>([\s\S]*?)<\/ul>/g)]
-    .map(([, list]) => [...list.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id));
+  assert.deepEqual(headings, indexCopy[locale].headings);
+  const lists = [...nav.matchAll(/<ul\b[^>]* aria-labelledby="([^"]+)"[^>]*>([\s\S]*?)<\/ul>/g)];
+  const groups = lists.map(([, , list]) => [...list.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id));
   assert.deepEqual(groups, [
     ["salthick", "music", "releases"],
     ["visual-reels", "books"],
     ["play", "swiss-vj", "beatmaker-cues", "master", "owae-master", "decay-engine", "projects"],
     ["about", "contact"],
   ]);
+  const [, imageGroupId, imageList] = lists[1];
+  assert.equal(imageGroupId, "index-group-visual-reels");
+  const imageLinks = [...imageList.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(([, label]) => label);
+  assert.deepEqual(imageLinks, indexCopy[locale].imageLinks);
   assert.doesNotMatch(index, />\s*\d{2}\s*\//, "The thematic index should not carry section numbers");
   assert.equal(nav.match(/href="#about"[^>]*>([^<]+)<\/a>/)?.[1], aboutLabel);
 

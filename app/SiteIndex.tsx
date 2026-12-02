@@ -6,7 +6,7 @@ import { languageCookie, languagePath, siteLanguages, type SiteLocale } from "@/
 import styles from "./SiteIndex.module.css";
 
 type IndexGroup = {
-  heading: string | null;
+  heading: string;
   links: { id: string; label: string }[];
 };
 
@@ -21,10 +21,10 @@ const groups: IndexGroup[] = [
     ],
   },
   {
-    heading: null,
+    heading: "Images and books",
     links: [
-      { id: "visual-reels", label: "Visuals" },
-      { id: "books", label: "Books" },
+      { id: "visual-reels", label: "Audiovisual Reels" },
+      { id: "books", label: "Recent books" },
     ],
   },
   {
@@ -144,8 +144,8 @@ export default function SiteIndex({ locale }: { locale: SiteLocale }) {
             const groupId = `index-group-${links[0].id}`;
             return (
               <div key={groupId}>
-                {heading && <h3 className={styles.groupLabel} id={groupId}>{t(heading)}</h3>}
-                <ul className={styles.links} aria-labelledby={heading ? groupId : undefined}>
+                <h3 className={styles.groupLabel} id={groupId}>{t(heading)}</h3>
+                <ul className={styles.links} aria-labelledby={groupId}>
                   {links.map(({ id, label }) => (
                     <li key={id}>
                       <a className={styles.link} href={`#${id}`} aria-current={activeLink === id ? "location" : undefined} onClick={closeIndex}>
