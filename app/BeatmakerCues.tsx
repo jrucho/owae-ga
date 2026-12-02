@@ -73,7 +73,7 @@ export default function BeatmakerCues({ locale }: { locale: SiteLocale }) {
         <div className={styles.copy}>
           <h2 id="beatmaker-title">BEATMAKER<br /><span>CUES.</span></h2>
           <p className={styles.description}>
-            {t("Run Beatmaker Cues as a standalone app or load it as a plug-in in your DAW. Phone and tablet builds are listed below.")}
+            {t("Use Beatmaker Cues on its own or load the plug-in in your DAW. There are also builds for phones and tablets.")}
           </p>
           <div className={styles.actions}>
             <a className="button button-acid" href="#beatmaker-downloads">{t("App & plug-in downloads")} <span aria-hidden="true">↓</span></a>

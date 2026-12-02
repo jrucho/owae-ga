@@ -142,8 +142,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .vj-visual i:nth-child(1) { left: 8%; top: 15%; background: rgba(217,255,0,.18); }
 .vj-visual i:nth-child(2) { left: 36%; top: 35%; transform: scale(1.2); }
 .vj-visual i:nth-child(3) { right: 6%; top: 10%; background: rgba(255,255,255,.1); }
-.live-tool > div:last-child p { margin: 0 0 12px; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
-.live-tool h3 { margin: 0 0 20px; font-size: clamp(2.7rem, 4.4vw, 5rem); line-height: .85; letter-spacing: -.07em; font-weight: 900; }
+.live-tool-kicker { margin: 0 0 12px; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+.live-tool h3 { margin: 0 0 12px; font-size: clamp(2.7rem, 4.4vw, 5rem); line-height: .85; letter-spacing: -.07em; font-weight: 900; }
+.live-tool-description { max-width: 34ch; margin: 0 0 20px; font-size: 14px; line-height: 1.4; }
 .live-tool > div:last-child > span { display: flex; justify-content: space-between; padding-top: 15px; border-top: 1px solid currentColor; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
 
 .about { display: grid; grid-template-columns: .35fr 1.35fr 1fr; gap: 2.2vw; min-height: 92vh; padding: 10vh 2.2vw; background: var(--soft-ink); }

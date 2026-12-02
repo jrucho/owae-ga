@@ -5,7 +5,7 @@ import { languageAlternates, languagePath, siteUrl, type SiteLocale } from "@/li
 import "./globals.css";
 
 const siteDescription =
-  "Electronic records, live visuals, books and browser instruments by Carlos Abeijón Martínez, based in Lausanne with roots in Galicia.";
+  "Electronic music, live visuals, books and browser instruments by Carlos Abeijón Martínez. Based in Lausanne, with roots in Galicia.";
 const openGraphLocales = { en: "en_US", fr: "fr_FR", gl: "gl_ES", es: "es_ES" } as const;
 
 export function siteMetadata(locale: SiteLocale): Metadata {

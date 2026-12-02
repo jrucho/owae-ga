@@ -39,7 +39,9 @@ export function preferredLocale(header: string | null): SiteLocale {
 
 export function localDate(locale: SiteLocale, date: string, day = true) {
   if (locale === "en") return date;
-  const value = Date.parse(date);
+  // The feeds provide calendar dates, not local midnight timestamps.
+  const fromFeed = /^(?:\d{1,2} )?[a-z]{3,4} \d{4}$/i.test(date);
+  const value = Date.parse(fromFeed ? `${date} UTC` : date);
   if (!Number.isFinite(value)) return date;
   return new Intl.DateTimeFormat(locale, {
     timeZone: "UTC", month: "short", year: "numeric", ...(day ? { day: "numeric" } : {}),

@@ -110,7 +110,9 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.ok(playStart > -1 && playStart < beatmakerStart);
     assert.ok(beatmakerStart < masteringStart);
     const browserTools = homepage.slice(playStart, beatmakerStart);
-    assert.match(browserTools, /href="\/Beatmaker_Cues\.html"[\s\S]*?YouTube cue pads \/ No install<\/p><h3>Beatmaker Cues Web<\/h3>/);
+    assert.match(browserTools, /href="\/Beatmaker_Cues\.html"[\s\S]*?No installation<\/p><h3>Beatmaker Cues Web<\/h3>/);
+    assert.match(browserTools, /Beatmaker Cues Web<\/h3><p class="live-tool-description">Jump between cue points/);
+    assert.match(browserTools, /Swiss VJ<\/h3><p class="live-tool-description">Swiss graphic design in motion/);
     const beatmaker = homepage.slice(beatmakerStart, masteringStart);
     assert.match(beatmaker, /href="#beatmaker-downloads"/);
     assert.match(beatmaker, /href="\/Beatmaker_Cues\.html"[^>]*>Open web version/);
@@ -147,6 +149,12 @@ test("serves the homepage and every preserved legacy route", async () => {
 
     const owaeMasterStart = homepage.indexOf('id="owae-master"');
     const aboutStart = homepage.indexOf('id="about"');
+    const about = homepage.match(/<section\b[^>]* id="about"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(about, "An About section should be rendered");
+    assert.match(about, /sound, moving images and books/);
+    assert.match(about, /SOFIÁNIMA is both an album and a book/);
+    assert.match(about, /software for mastering, writing and publishing/);
+    assert.doesNotMatch(about, /Swiss VJ/);
     assert.ok(masteringStart < owaeMasterStart && owaeMasterStart < aboutStart);
     const owaeMaster = homepage.slice(owaeMasterStart, aboutStart);
     assert.match(owaeMaster, /MASTERING \/ STANDALONE APP/);
@@ -264,8 +272,16 @@ test("serves the homepage and every preserved legacy route", async () => {
       assert.ok(html.includes(`<link rel="canonical" href="https://owae.ga/${locale}"`));
       assert.match(html, /hrefLang="en"|hreflang="en"/);
       assert.match(html, /id="visual-reels"/);
+      assert.match(html, /<time dateTime="2026-11-27">27\b/i);
       assert.ok(html.includes(`href="/Beatmaker_Cues.html?lang=${locale}"`));
       assert.ok(sitemap.includes(`https://owae.ga/${locale}`));
+      const localizedAbout = html.match(/<section\b[^>]* id="about"[\s\S]*?<\/section>/)?.[0];
+      assert.ok(localizedAbout?.includes("SOFIÁNIMA"));
+      assert.doesNotMatch(localizedAbout, /Swiss VJ/);
+      const toolDescriptions = [...html.matchAll(/<p class="live-tool-description">([^<]+)<\/p>/g)].map(([, text]) => text);
+      assert.equal(toolDescriptions.length, 2);
+      assert.match(toolDescriptions[0], /YouTube/);
+      assert.doesNotMatch(html, /puntos de corte/i);
     }
 
     const detected = await fetch(baseUrl, { redirect: "manual", headers: { "Accept-Language": "de-DE,gl-ES;q=0.9,fr-CH;q=0.8" } });

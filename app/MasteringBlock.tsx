@@ -18,6 +18,7 @@ import {
 
 type Version = "original" | "mastered";
 type ExportFormat = "wav24" | "wav16" | "mp3" | "flac";
+class MixInputError extends Error {}
 
 const MAX_FILE_SIZE = 250 * 1024 * 1024;
 const MAX_DURATION = 20 * 60;
@@ -240,18 +241,16 @@ export default function MasteringBlock({ locale }: { locale: SiteLocale }) {
     try {
       const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       context = new AudioContextClass();
-      const decoded = await context.decodeAudioData(await file.arrayBuffer()).catch(() => {
-        throw new Error(t("This audio format could not be decoded."));
-      });
+      const decoded = await context.decodeAudioData(await file.arrayBuffer());
       if (operation !== operationRef.current || !mountedRef.current) return;
-      if (!Number.isFinite(decoded.duration) || decoded.duration <= 0 || decoded.length === 0) throw new Error(t("The file contains no usable audio."));
-      if (decoded.numberOfChannels > 2) throw new Error(t("Please use a mono or stereo mix. Multichannel audio is not supported."));
-      if (decoded.sampleRate < 32000 || decoded.sampleRate > 192000) throw new Error(t("Unsupported sample rate. Use 32–192 kHz audio."));
-      if (decoded.duration > durationLimit) throw new Error(t("Tracks must be {minutes} minutes or shorter on this device.", { minutes: durationLimit / 60 }));
+      if (!Number.isFinite(decoded.duration) || decoded.duration <= 0 || decoded.length === 0) throw new MixInputError(t("The file contains no usable audio."));
+      if (decoded.numberOfChannels > 2) throw new MixInputError(t("Please use a mono or stereo mix. Multichannel audio is not supported."));
+      if (decoded.sampleRate < 32000 || decoded.sampleRate > 192000) throw new MixInputError(t("Unsupported sample rate. Use 32–192 kHz audio."));
+      if (decoded.duration > durationLimit) throw new MixInputError(t("Tracks must be {minutes} minutes or shorter on this device.", { minutes: durationLimit / 60 }));
       const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4;
       const estimatedPeakMemory = decoded.length * Math.min(decoded.numberOfChannels, 2) * 4 * 5 + file.size * 2;
       const memoryBudget = compactDevice || deviceMemory <= 4 ? 450 * 1024 * 1024 : 1400 * 1024 * 1024;
-      if (estimatedPeakMemory > memoryBudget) throw new Error(t("This file may exceed this device’s safe processing memory. Try a shorter mix or lower sample rate."));
+      if (estimatedPeakMemory > memoryBudget) throw new MixInputError(t("This file may exceed this device’s safe processing memory. Try a shorter mix or lower sample rate."));
       setSourceBuffer(decoded);
       setSourceMetrics(analyzeAudio(decoded));
       setMasteredBuffer(null);
@@ -264,7 +263,7 @@ export default function MasteringBlock({ locale }: { locale: SiteLocale }) {
     } catch (error) {
       if (operation !== operationRef.current || !mountedRef.current) return;
       console.error(error);
-      setStatus(error instanceof Error ? error.message : t("This audio format could not be decoded."));
+      setStatus(error instanceof MixInputError ? error.message : t("Couldn’t open this audio file. Try WAV or MP3."));
     } finally {
       if (context) await context.close().catch(() => {});
       if (operation === operationRef.current && mountedRef.current) {
@@ -356,7 +355,7 @@ export default function MasteringBlock({ locale }: { locale: SiteLocale }) {
     } catch (error) {
       if (operation !== operationRef.current || !mountedRef.current) return;
       console.error(error);
-      setStatus(t("Export failed. WAV 24-bit is the most widely supported option."));
+      setStatus(t("Export failed. Try 24-bit WAV."));
     } finally {
       if (operation === operationRef.current && mountedRef.current) setWorking(false);
     }
@@ -385,8 +384,8 @@ export default function MasteringBlock({ locale }: { locale: SiteLocale }) {
         <p className="section-label">{t("MASTER / LOCAL AUDIO")}</p>
         <h2 id="master-title">{t("MASTER IN")}<br />{t("THE BROWSER.")}</h2>
         <div className={styles.intro}>
-          <p>{t("EQ, compress and set a loudness target, then switch between the original and the master.")}</p>
-          <span>{t("Processing stays on this device")}</span>
+          <p>{t("EQ and compress your mix, set a loudness target, then compare the master with the original.")}</p>
+          <span>{t("No audio is uploaded")}</span>
         </div>
       </div>
 
@@ -511,7 +510,7 @@ export default function MasteringBlock({ locale }: { locale: SiteLocale }) {
 
         <div className={styles.status} role="status">
           <span>{status}</span>
-          <span>{t("* Gated, K-weighted browser measurement; true peak uses 4× interpolation. Check critical masters with calibrated metering.")}</span>
+          <span>{t("* The browser measures loudness with K-weighting and a gate, and estimates true peak with 4× interpolation. Use a calibrated meter for critical work.")}</span>
         </div>
       </div>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <title>Beatmaker Cues — Browser Edition</title>
+  <title>Beatmaker Cues Web</title>
   <link rel="preconnect" href="https://www.youtube.com">
   <link rel="preconnect" href="https://www.youtube-nocookie.com">
   <link rel="preconnect" href="https://i.ytimg.com">
@@ -261,19 +261,19 @@
             <rect x="15" y="15" width="9" height="9" rx="2.6"/>
             <path d="M5.5 4.8l2.7 1.8-2.7 1.8z" fill="currentColor" stroke="none"/>
           </svg>
-          <div><h1>Beatmaker Cues</h1><p>Browser edition</p></div>
+          <div><h1>Beatmaker Cues</h1><p>Web instrument</p></div>
         </div>
         <button id="themeToggle" class="btn small" title="Toggle light/dark" aria-pressed="false" aria-label="Toggle light or dark theme">☀︎ / 🌙</button>
       </div>
       <div class="toolbar" role="group" aria-label="Search and actions">
-        <form id="searchForm" class="source-form" aria-label="Load a YouTube source">
-          <input id="query" class="input" value="" inputmode="url" placeholder="Paste a YouTube link" aria-label="Paste a YouTube video or playlist link/ID" />
-          <button id="loadBtn" type="button" class="btn primary" title="Load by URL/ID" aria-label="Load by URL or ID">Load</button>
-          <button id="randomBtn" type="button" class="btn" title="Random sample playlist" aria-label="Random sample playlist">Random</button>
+        <form id="searchForm" class="source-form" aria-label="Load a YouTube video or playlist">
+          <input id="query" class="input" value="" inputmode="url" placeholder="Paste a YouTube link" aria-label="YouTube video or playlist link or ID" />
+          <button id="loadBtn" type="button" class="btn primary" title="Load a YouTube link or ID" aria-label="Load a YouTube link or ID">Load</button>
+          <button id="randomBtn" type="button" class="btn" title="Pick a playlist at random" aria-label="Pick a playlist at random">Random</button>
         </form>
         <div class="source-nav">
-          <button id="prevBtn" class="btn small ghost" title="Previous result" aria-label="Previous search result">⟨ Prev</button>
-          <button id="nextBtn" class="btn small ghost" title="Next result" aria-label="Next search result">Next ⟩</button>
+          <button id="prevBtn" class="btn small ghost" title="Previous video" aria-label="Previous video">⟨ Prev</button>
+          <button id="nextBtn" class="btn small ghost" title="Next video" aria-label="Next video">Next ⟩</button>
         </div>
       </div>
     </header>
@@ -322,13 +322,13 @@
             <button type="button" class="pad" data-pad="hihat" aria-label="Hi‑Hat pad"><div class="label">Hi‑Hat</div><div class="key" id="key_hihat">$ (MIDI:42)</div></button>
           </div>
           <div class="cue-actions" role="group" aria-label="Cue actions">
-            <button id="randomize" class="btn small" title="Random cues (pseudo‑transient)" aria-label="Randomize cues">Random cues</button>
+            <button id="randomize" class="btn small" title="Generate random cues" aria-label="Generate random cues">Random cues</button>
             <label class="hint"><input type="checkbox" id="keepExisting"> Keep existing</label>
             <button id="undo" class="btn small" title="Undo (Cmd/Ctrl+Z)" aria-label="Undo">Undo ↺</button>
             <button id="redo" class="btn small" title="Redo (Shift+Cmd+Z / Ctrl+Y)" aria-label="Redo">Redo ↻</button>
-            <button id="clearCues" class="btn small ghost" title="Clear all cues for this video" aria-label="Clear all cues">Clear</button>
-            <button id="exportLinkBtn" class="btn small ghost" title="Export as cues link" aria-label="Export as cues link">Cues link</button>
-            <button id="importLinkBtn" class="btn small ghost" title="Import from cues link" aria-label="Import from cues link">Import link</button>
+            <button id="clearCues" class="btn small ghost" title="Clear all cues for this video" aria-label="Clear all cues for this video">Clear</button>
+            <button id="exportLinkBtn" class="btn small ghost" title="Share cues as a link" aria-label="Share cues as a link">Share cues</button>
+            <button id="importLinkBtn" class="btn small ghost" title="Import cues from a link" aria-label="Import cues from a link">Import cues</button>
           </div>
           <h3 class="block-label">Loopers</h3>
           <div class="loopers" id="loopers" aria-label="Loopers (clips)">
@@ -501,16 +501,16 @@
         <div class="card-body">
           <div class="hint">Click a field and press the key you want. Saved locally.</div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px">
-            <input id="map_kick" class="input" placeholder="Kick key…" aria-label="Kick key"/>
-            <input id="map_snare" class="input" placeholder="Snare key…" aria-label="Snare key"/>
-            <input id="map_hihat" class="input" placeholder="Hi‑Hat key…" aria-label="Hi‑Hat key"/>
-            <input id="map_loopA" class="input" placeholder="Looper A key…" aria-label="Looper A key"/>
-            <input id="map_loopS" class="input" placeholder="Looper S key…" aria-label="Looper S key"/>
-            <input id="map_loopD" class="input" placeholder="Looper D key…" aria-label="Looper D key"/>
-            <input id="map_loopF" class="input" placeholder="Looper F key…" aria-label="Looper F key"/>
-            <input id="map_rand" class="input" placeholder="Randomize key…" aria-label="Randomize key"/>
-            <input id="map_undo" class="input" placeholder="Undo key…" aria-label="Undo key"/>
-            <input id="map_redo" class="input" placeholder="Redo key…" aria-label="Redo key"/>
+            <input id="map_kick" class="input" placeholder="Kick key" aria-label="Kick key"/>
+            <input id="map_snare" class="input" placeholder="Snare key" aria-label="Snare key"/>
+            <input id="map_hihat" class="input" placeholder="Hi‑Hat key" aria-label="Hi‑Hat key"/>
+            <input id="map_loopA" class="input" placeholder="Looper A key" aria-label="Looper A key"/>
+            <input id="map_loopS" class="input" placeholder="Looper S key" aria-label="Looper S key"/>
+            <input id="map_loopD" class="input" placeholder="Looper D key" aria-label="Looper D key"/>
+            <input id="map_loopF" class="input" placeholder="Looper F key" aria-label="Looper F key"/>
+            <input id="map_rand" class="input" placeholder="Randomize key" aria-label="Randomize key"/>
+            <input id="map_undo" class="input" placeholder="Undo key" aria-label="Undo key"/>
+            <input id="map_redo" class="input" placeholder="Redo key" aria-label="Redo key"/>
             <button id="resetKeys" class="btn small" type="button" aria-label="Reset keyboard mapping">Reset keys</button>
           </div>
         </div>
@@ -531,7 +531,7 @@
     </aside>
 
     <div class="footer">
-      <div>© 2025 owae.ga / Beatmaker Cues Browser Edition. Cue settings are saved in this browser. YouTube playback requires a connection.</div>
+      <div>© 2025 owae.ga / Beatmaker Cues Web. Cues are saved in this browser. You need an internet connection to play YouTube videos.</div>
     </div>
   </div>
 
@@ -540,8 +540,8 @@
   <!-- Audio gate overlay for iOS -->
   <div id="audioGate" class="gate" aria-hidden="true">
     <div class="gate-card">
-      <h2>Tap to enable audio</h2>
-      <p>On iOS, a touch is required before sound can play. This will arm the drum pads and unmute the video.</p>
+      <h2>Turn on sound</h2>
+      <p>On iOS, tap Start to turn on the video sound and play the drum pads.</p>
       <button id="gateBtn" class="btn affirm" aria-label="Enable audio">Start</button>
     </div>
   </div>
@@ -550,19 +550,19 @@
   <dialog id="cueHelp" class="cue-help" aria-labelledby="cueHelpTitle">
     <h2 id="cueHelpTitle">Playing the cue pads</h2>
     <ul>
-      <li><b>1–9 and 0:</b> Tap an empty pad to mark where you are. Tap it again to jump back.</li>
-      <li><b>* Mark:</b> Tap <b>*</b>, then a number to replace its cue. You can also hold <b>*</b> while pressing numbers.</li>
+      <li><b>1–9 and 0:</b> Tap an empty pad to save the current position. Tap a marked pad to jump to that position.</li>
+      <li><b>* Mark:</b> Tap * and then a number to save the current position to that pad, replacing its cue. You can also hold * while pressing numbers.</li>
       <li><b>Clear:</b> Hold a numbered pad to erase its cue.</li>
-      <li><b>Drums:</b> Kick, Snare and Hi-Hat play separately from YouTube.</li>
-      <li><b>MIDI:</b> In MIDI settings, choose <b>Learn * (Mark)</b> and press a note on your controller.</li>
+      <li><b>Drums:</b> You can play kick, snare and hi-hat even with YouTube paused.</li>
+      <li><b>MIDI:</b> Choose “Learn * (Mark)” in the MIDI panel, then play a note on your controller.</li>
     </ul>
     <form method="dialog"><button class="btn primary" type="submit">Close help</button></form>
   </dialog>
 
   <div id="linkModal" class="gate" aria-hidden="true">
     <div class="gate-card">
-      <h2>Export Cues Link</h2>
-      <p>This URL encodes your current cues for this video.</p>
+      <h2>Share cues</h2>
+      <p>This link contains your cues for the current video.</p>
       <input id="linkOutput" class="input" type="text" readonly value="" aria-label="Cues link" />
       <div style="display:flex; gap:8px; margin-top:10px">
         <button id="linkCopyBtn" class="btn small" aria-label="Copy cues link">Copy</button>
@@ -576,10 +576,10 @@
   <!-- Import from cues link modal -->
   <div id="importLinkModal" class="gate" aria-hidden="true">
     <div class="gate-card">
-      <h2>Import Cues Link</h2>
-      <p>Paste a YouTube URL with <b>cue_points</b> to load and apply cues.</p>
+      <h2>Import cues</h2>
+      <p>Paste a YouTube link that includes saved cues.</p>
       <input id="importLinkInput" class="input" type="text" placeholder="https://www.youtube.com/watch?v=...&cue_points=0:12.345,..." aria-label="Paste cues link" />
-      <label class="hint" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" id="importLinkLoadVideo" checked> Load video before applying</label>
+      <label class="hint" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" id="importLinkLoadVideo" checked> Load the linked video</label>
       <div style="display:flex; gap:8px; margin-top:10px">
         <button id="importLinkPasteBtn" class="btn small" aria-label="Paste from clipboard">Paste</button>
         <button id="importLinkApplyBtn" class="btn small affirm" aria-label="Apply cues from link">Apply</button>
@@ -965,7 +965,7 @@
     const pick = CURATED_PLAYLISTS[Math.floor(Math.random()*CURATED_PLAYLISTS.length)];
     const el=document.querySelector('#query');
     if(el){ el.value = pick; el.focus(); }
-    toast('Random: ready to Load — '+pick);
+    toast('Playlist selected. Press Load to open it.');
   }
 
     document.addEventListener('DOMContentLoaded', ()=>{
@@ -1084,7 +1084,7 @@
 
     function importCuesFromLink(link, opts={loadVideo:true}){
       const { videoId, cues, count } = parseCuesLink(link||'');
-      if(!count){ toast('No cue_points found'); return; }
+       if(!count){ toast('This link doesn’t contain any cues.'); return; }
       if(opts.loadVideo && videoId) loadVideoById(videoId);
       if(!lastVideoId){ toast('Load a video first'); return; }
       pushHistory();
@@ -1095,7 +1095,7 @@
     async function importCuesFromClipboard(){
       let text='';
       try{ text = await navigator.clipboard.readText(); }
-      catch(e){ text = window.prompt('Paste cues JSON here:')||''; }
+       catch(e){ text = window.prompt(ui('Paste the cue data (JSON):'))||''; }
       if(!text) return;
       try{
         const obj=JSON.parse(text);
@@ -1104,7 +1104,7 @@
   const arr=obj.cues.slice(0,10).concat(new Array(10).fill(null)).slice(0,10);
   cueState.list = arr.map(v=> v==null? null: clamp(Number(v),0,Number(duration)||0));
         saveCues(); requestRenderCues();
-        if(obj.id && lastVideoId && obj.id!==lastVideoId){ toast('Imported (video ID mismatch)'); }
+         if(obj.id && lastVideoId && obj.id!==lastVideoId){ toast('Cues imported. They were saved for a different video.'); }
         else { toast('Cues imported'); }
       }catch(err){ toast('Import failed'); }
     }
@@ -1126,7 +1126,7 @@
     function updateCueButton(button, index, time){
       const empty = time == null;
       const stamp = empty ? ui('Empty') : fmt(time);
-      const name = ui('Cue')+' '+(index===9?0:index+1)+' — '+stamp;
+      const name = ui('Cue {number} — {time}',{number:index===9?0:index+1,time:stamp});
       button.classList.toggle('unset', empty);
       button.classList.toggle('active', !empty);
       button.title = name;
@@ -1218,7 +1218,7 @@
         const m=document.createElement('div');
         m.className='cue-marker';
         m.style.left=(v/duration*100).toFixed(2)+'%';
-        m.title='Cue ' + (i===9?0:i+1) + ' — ' + fmt(v);
+         m.title=ui('Cue {number} — {time}',{number:i===9?0:i+1,time:fmt(v)});
         let dragging=false, pushed=false;
         const onMove=(e)=>{
           if(!dragging) return;
@@ -1386,6 +1386,7 @@
 
     // ===== Sample management (per-pad) =====
     const SAMPLES_KEY='bm:samples';
+    const drumNames={kick:'Kick',snare:'Snare',hihat:'Hi‑Hat'};
     let samples={
       kick:{ current:'builtin', volDb:0, items:{ builtin:{ id:'builtin', name:'Built‑in Kick', builtin:true } } },
       snare:{ current:'builtin', volDb:0, items:{ builtin:{ id:'builtin', name:'Built‑in Snare', builtin:true } } },
@@ -1417,13 +1418,14 @@
     function saveSamplesCfg(){ try{ localStorage.setItem(SAMPLES_KEY, JSON.stringify(samples)); updateSamplesSummary(); }catch(e){ toast('Could not save samples'); } }
    function updateSamplesSummary(){ const el=$('#samplesSummary'); if(!el) return; const n=['kick','snare','hihat'].reduce((a,p)=> a + Object.keys(samples[p].items).length - 1, 0); el.textContent = n>0 ? ui('{count} custom',{count:n}) : ui('Built-ins'); }
     function dataUrlToArrayBuffer(dataUrl){ const idx=dataUrl.indexOf(','); const base=dataUrl.slice(idx+1); const isB64=/;base64/i.test(dataUrl.slice(0,idx)); if(isB64){ const bin=atob(base); const len=bin.length; const buf=new ArrayBuffer(len); const view=new Uint8Array(buf); for(let i=0;i<len;i++) view[i]=bin.charCodeAt(i); return buf; } else { const enc=new TextEncoder(); return enc.encode(base).buffer; } }
-  async function decodeItem(pad, item){ try{ ensureAudio(); const buf = await actx.decodeAudioData(dataUrlToArrayBuffer(item.dataUrl).slice(0)); decodedCache[pad][item.id]=buf; return buf; }catch(e){ toast('Decode failed'); return null; } }
-    function populatePadSelect(pad){ const sel=$(`#${pad}SampleSel`); if(!sel) return; sel.innerHTML=''; const items=samples[pad].items; Object.values(items).forEach(it=>{ const o=document.createElement('option'); o.value=it.id; o.textContent=it.name + (it.builtin?' (built‑in)':''); sel.appendChild(o); }); sel.value=samples[pad].current; const eraseBtn=$(`#${pad}EraseBtn`); if(eraseBtn) eraseBtn.disabled = (samples[pad].current==='builtin'); const vol=$(`#${pad}Vol`), out=$(`#${pad}VolOut`); if(vol) vol.value = samples[pad].volDb; if(out) out.textContent = `${samples[pad].volDb.toFixed(1)} dB`; }
+  async function decodeItem(pad, item){ try{ ensureAudio(); const buf = await actx.decodeAudioData(dataUrlToArrayBuffer(item.dataUrl).slice(0)); decodedCache[pad][item.id]=buf; return buf; }catch(e){ toast('Couldn’t read this audio file.'); return null; } }
+    function sampleName(pad,item){ return item?.builtin ? ui('Built-in {drum}',{drum:ui(drumNames[pad])}) : item?.name; }
+    function populatePadSelect(pad){ const sel=$(`#${pad}SampleSel`); if(!sel) return; sel.innerHTML=''; const items=samples[pad].items; Object.values(items).forEach(it=>{ const o=document.createElement('option'); o.value=it.id; o.textContent=sampleName(pad,it); sel.appendChild(o); }); sel.value=samples[pad].current; const eraseBtn=$(`#${pad}EraseBtn`); if(eraseBtn) eraseBtn.disabled = (samples[pad].current==='builtin'); const vol=$(`#${pad}Vol`), out=$(`#${pad}VolOut`); if(vol) vol.value = samples[pad].volDb; if(out) out.textContent = `${samples[pad].volDb.toFixed(1)} dB`; }
     function wirePadRow(pad){
       const sel=$(`#${pad}SampleSel`); const loadBtn=$(`#${pad}LoadBtn`); const eraseBtn=$(`#${pad}EraseBtn`); const file=$(`#${pad}File`); const vol=$(`#${pad}Vol`); const out=$(`#${pad}VolOut`);
-      if(sel){ sel.onchange=()=>{ samples[pad].current=sel.value; saveSamplesCfg(); populatePadSelect(pad); toast(pad+': '+ (samples[pad].items[sel.value]?.name||sel.value)); }; }
-      if(loadBtn && file){ loadBtn.onclick=()=> file.click(); file.onchange=async ()=>{ const f=file.files?.[0]; if(!f) return; const reader=new FileReader(); reader.onload=async (ev)=>{ const dataUrl=String(ev.target?.result||''); const id='s'+Date.now()+Math.random().toString(36).slice(2,6); const name=f.name||('Sample '+id.slice(-4)); samples[pad].items[id]={ id, name, dataUrl }; samples[pad].current=id; saveSamplesCfg(); populatePadSelect(pad); await decodeItem(pad, samples[pad].items[id]); toast('Loaded '+name); file.value=''; }; reader.readAsDataURL(f); } }
-      if(eraseBtn){ eraseBtn.onclick=()=>{ const cur=samples[pad].current; const it=samples[pad].items[cur]; if(!it || it.builtin){ toast('Cannot erase built‑in'); return; } delete samples[pad].items[cur]; delete decodedCache[pad][cur]; samples[pad].current='builtin'; saveSamplesCfg(); populatePadSelect(pad); toast('Erased sample'); }; }
+      if(sel){ sel.onchange=()=>{ samples[pad].current=sel.value; saveSamplesCfg(); populatePadSelect(pad); toast('Selected: {sample}',{sample:sampleName(pad,samples[pad].items[sel.value])||sel.value}); }; }
+      if(loadBtn && file){ loadBtn.onclick=()=> file.click(); file.onchange=async ()=>{ const f=file.files?.[0]; if(!f) return; const reader=new FileReader(); reader.onload=async (ev)=>{ const dataUrl=String(ev.target?.result||''); const id='s'+Date.now()+Math.random().toString(36).slice(2,6); const name=f.name||ui('Sample {id}',{id:id.slice(-4)}); samples[pad].items[id]={ id, name, dataUrl }; samples[pad].current=id; saveSamplesCfg(); populatePadSelect(pad); if(await decodeItem(pad,samples[pad].items[id])) toast('Loaded: {sample}',{sample:name}); file.value=''; }; reader.readAsDataURL(f); } }
+      if(eraseBtn){ eraseBtn.onclick=()=>{ const cur=samples[pad].current; const it=samples[pad].items[cur]; if(!it || it.builtin){ toast('Built-in samples can’t be deleted.'); return; } delete samples[pad].items[cur]; delete decodedCache[pad][cur]; samples[pad].current='builtin'; saveSamplesCfg(); populatePadSelect(pad); toast('Sample deleted.'); }; }
       if(vol && out){ vol.oninput=()=>{ samples[pad].volDb=parseFloat(vol.value)||0; out.textContent=`${samples[pad].volDb.toFixed(1)} dB`; saveSamplesCfg(); }; }
       populatePadSelect(pad);
     }
@@ -1490,7 +1492,7 @@
           if(el){
             const nameEl = el.querySelector('.name');
             if(nameEl) nameEl.textContent = label;
-            el.setAttribute('aria-label', 'Looper ' + String(label).toUpperCase());
+            el.setAttribute('aria-label',ui('Looper {key}',{key:String(label).toUpperCase()}));
           }
           if(l) l.key = keyMap[name]||'';
         }
@@ -1538,10 +1540,10 @@
       if(has) l.el.classList.add('has-content'); else l.el.classList.remove('has-content');
       if(l.stateEl){
          if(st==='idle') l.stateEl.textContent=ui('Idle');
-        else if(st==='recording') l.stateEl.textContent='REC';
-        else if(st==='playing') l.stateEl.textContent='PLAY';
-        else if(st==='overdub') l.stateEl.textContent='OD';
-        else if(st==='stopped') l.stateEl.textContent='STOP';
+         else if(st==='recording') l.stateEl.textContent=ui('REC');
+         else if(st==='playing') l.stateEl.textContent=ui('PLAY');
+         else if(st==='overdub') l.stateEl.textContent=ui('OD');
+         else if(st==='stopped') l.stateEl.textContent=ui('STOP');
         else l.stateEl.textContent = st;
       }
       if(l.metaEl){ l.metaEl.textContent = has? ('⟲ ' + (l.loopLen||0).toFixed(1) + 's') : ''; }
@@ -1619,7 +1621,7 @@
       l.events=[]; l.loopLen=0; l.playAnchor=0; l.schedLast=0;
       l.state='idle';
       renderLooper(l);
-      toast('Loop '+String.fromCharCode(65+l.ix)+' erased');
+      toast('Loop {letter} cleared.',{letter:l.el.querySelector('.name')?.textContent || ['A','S','D','F'][l.ix]});
     }
 
     function looperStartScheduler(l){
@@ -1810,7 +1812,7 @@
     function saveKeyMap(){ localStorage.setItem(KEYMAP_KEY, JSON.stringify(keyMap)); renderMIDILabels(); updateKeyInputs(); updateKeysSummary(); updateLooperKeyLabels(); }
     function updateKeyInputs(){ const a=$('#map_kick'), b=$('#map_snare'), c=$('#map_hihat'), la=$('#map_loopA'), ls=$('#map_loopS'), ld=$('#map_loopD'), lf=$('#map_loopF'), r=$('#map_rand'), u=$('#map_undo'), d=$('#map_redo'); if(a) a.value=keyMap.kick; if(b) b.value=keyMap.snare; if(c) c.value=keyMap.hihat; if(la) la.value=keyMap.loopA||''; if(ls) ls.value=keyMap.loopS||''; if(ld) ld.value=keyMap.loopD||''; if(lf) lf.value=keyMap.loopF||''; if(r) r.value=keyMap.rand||''; if(u) u.value=keyMap.undo||''; if(d) d.value=keyMap.redo||''; }
   function handlePadKey(k){ if(k===keyMap.kick){ playPad('kick'); return;} if(k===keyMap.snare){ playPad('snare'); return;} if(k===keyMap.hihat){ playPad('hihat'); return;} }
-  function bindRemap(selector, name){ const el=$(selector); if(!el) return; el.addEventListener('focus', ()=>{ el.value='(press a key…)'; }); el.addEventListener('keydown', (e)=>{ e.preventDefault(); e.stopPropagation(); keyMap[name]=e.key; saveKeyMap(); toast(name + ' → "' + e.key + '"'); el.blur(); }); }
+  function bindRemap(selector, name){ const el=$(selector); if(!el) return; el.addEventListener('focus', ()=>{ el.value=ui('Press a key…'); }); el.addEventListener('keydown', (e)=>{ e.preventDefault(); e.stopPropagation(); keyMap[name]=e.key; saveKeyMap(); toast('{action}: {key}',{action:el.getAttribute('aria-label'),key:e.key===' ' ? ui('Space') : e.key}); el.blur(); }); }
 
     // ===== MIDI =====
     let midiAccess=null, midiInput=null; const MIDI_KEY='bm:midi';
@@ -1822,7 +1824,7 @@
       sel.appendChild(make('-1','Any'));
       for(let i=1;i<=16;i++) sel.appendChild(make(String(i), String(i)));
       sel.value=String(midiConfig.channel);
-  sel.onchange=()=>{ midiConfig.channel = parseInt(sel.value,10); saveMIDI(); updateMidiSummary(); toast('MIDI channel: ' + (midiConfig.channel<0?'Any':midiConfig.channel)); };
+  sel.onchange=()=>{ midiConfig.channel = parseInt(sel.value,10); saveMIDI(); updateMidiSummary(); toast('MIDI channel: {channel}',{channel:midiConfig.channel<0 ? ui('Any') : midiConfig.channel}); };
     }
 
     let midiShiftActive=false;
@@ -1831,13 +1833,19 @@
   function setMIDIInput(id){ try{ if(midiInput) midiInput.onmidimessage=null; midiShiftActive=false; syncCueMode(); midiInput = midiAccess.inputs.get(id); if(!midiInput){ $('#midiStatus').textContent=ui('No device'); updateMidiSummary(); return; } midiInput.onmidimessage = onMIDIMessage; midiConfig.inputId=id; saveMIDI(); updateMidiSummary(); $('#midiStatus').textContent = ui('Connected: {name}',{name:midiInput.name}); }catch(e){ $('#midiStatus').textContent=ui('Failed to connect'); }}
 
     let learnState=null;
-    function startLearn(type){ if(type==='cues'){ learnState={type:'cues', index:0}; toast('Learning cues: hit 10 pads/keys on your controller'); } else if(type==='loops'){ learnState={type:'loops', index:0}; toast('Learning loops A/S/D/F: hit 4 notes/keys'); } else if(type==='shift'){ learnState={type:'shift', index:0}; toast('Press a MIDI note to map * Mark'); } else if(type==='rand'){ learnState={type:'rand', index:0}; toast('Learning Randomize: hit a pad/key'); } else if(type==='undo'){ learnState={type:'undo', index:0}; toast('Learning Undo: hit a pad/key'); } else if(type==='redo'){ learnState={type:'redo', index:0}; toast('Learning Redo: hit a pad/key'); } else { learnState={type, index:0}; toast('Learning '+type+': hit one key'); } }
+    function startLearn(type){
+      learnState={type,index:0};
+      if(type==='cues') toast('Play ten MIDI notes in pad order: 1–9, then 0.');
+      else if(type==='loops') toast('Play four MIDI notes in looper order: A, S, D, F.');
+      else if(type==='shift') toast('Play a MIDI note to assign * (Mark).');
+      else toast('Play a note on your MIDI controller.');
+    }
     function onMIDIMessage(ev){ const [status, data1, data2]=ev.data; const cmd=status & 0xf0; const ch=status & 0x0f; const isNoteOn=(cmd===0x90 && data2>0); const isNoteOff=(cmd===0x80 || (cmd===0x90 && data2===0));
       if(isNoteOn){
         if(midiConfig.channel>=0 && ch!==midiConfig.channel) return;
         if(learnState){
-          if(learnState.type==='cues'){ midiConfig.cueNotes[learnState.index]=data1; learnState.index++; if(learnState.index>=10){ learnState=null; toast('Cues mapped'); saveMIDI(); } else { toast('Captured cue ' + learnState.index + ' / 10'); } return; }
-          if(learnState.type==='loops'){ midiConfig.looperNotes[learnState.index]=data1; learnState.index++; if(learnState.index>=4){ learnState=null; toast('Loops mapped'); saveMIDI(); } else { toast('Captured loop ' + (['A','S','D','F'][learnState.index-1]||learnState.index) + ' / 4'); } return; }
+          if(learnState.type==='cues'){ midiConfig.cueNotes[learnState.index]=data1; learnState.index++; if(learnState.index>=10){ learnState=null; toast('All ten cues mapped.'); saveMIDI(); } else { toast('Cue {number} mapped ({number}/10).',{number:learnState.index}); } return; }
+          if(learnState.type==='loops'){ midiConfig.looperNotes[learnState.index]=data1; learnState.index++; if(learnState.index>=4){ learnState=null; toast('All four loopers mapped.'); saveMIDI(); } else { toast('Looper {letter} mapped ({count}/4).',{letter:['A','S','D','F'][learnState.index-1],count:learnState.index}); } return; }
           if(learnState.type==='kick'){ midiConfig.kick=data1; learnState=null; saveMIDI(); toast('Kick mapped'); return; }
           if(learnState.type==='snare'){ midiConfig.snare=data1; learnState=null; saveMIDI(); toast('Snare mapped'); return; }
           if(learnState.type==='hihat'){ midiConfig.hihat=data1; learnState=null; saveMIDI(); toast('Hi‑Hat mapped'); return; }
@@ -2043,7 +2051,7 @@
          let t=ui('Closed');
         if(midiConfig && midiAccess && midiConfig.inputId){
           const port=midiAccess.inputs.get(midiConfig.inputId);
-          if(port){ t=port.name + (midiConfig.channel>=0? (' • Ch ' + midiConfig.channel) : ''); }
+          if(port){ t=port.name + (midiConfig.channel>=0 ? ` · ${ui('Channel {number}',{number:midiConfig.channel})}` : ''); }
         }
         const el=document.querySelector('#midiSummary'); if(el) el.textContent=t;
       }catch(e){}
@@ -2051,7 +2059,7 @@
     function updateKeysSummary(){
       try{
         const keys=[keyMap.kick,keyMap.snare,keyMap.hihat,keyMap.loopA,keyMap.loopS,keyMap.loopD,keyMap.loopF].filter(Boolean);
-        const el=document.querySelector('#keysSummary'); if(el) el.textContent = (keys.length + ' keys set');
+        const el=document.querySelector('#keysSummary'); if(el) el.textContent=ui('{count} shortcuts',{count:keys.length});
       }catch(e){}
     }
 

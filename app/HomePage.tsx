@@ -29,7 +29,7 @@ const projects = [
     name: "YT Beatmaker Cues",
     kind: "Chrome extension",
     description:
-      "Install in Chrome to add cue pads, loops and live effects to YouTube’s own player.",
+      "Add cue pads, loops and live effects to the YouTube player in Chrome.",
     href: beatmakerChromeRepository,
     cta: "Chrome extension on GitHub",
   },
@@ -157,7 +157,7 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
             <span>{t("BUILDING TOOLS.")}</span>
           </h1>
           <p>
-            {t("I’m Carlos Abeijón Martínez. I make electronic records and live visuals, and build instruments you can play in a browser.")}
+            {t("I’m Carlos Abeijón Martínez. I make electronic records and visuals for live sets, and build instruments you can play in your browser.")}
           </p>
           <div className="hero-actions">
             <a className="button button-acid" href="#salthick">
@@ -302,8 +302,9 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
             <span>K</span><span>S</span><span>H</span><span>LOOP</span>
           </div>
           <div>
-            <p>{t("YouTube cue pads / No install")}</p>
+            <p className="live-tool-kicker">{t("No installation")}</p>
             <h3>Beatmaker Cues Web</h3>
+            <p className="live-tool-description">{t("Jump between cue points in a YouTube video and play drums over it.")}</p>
             <span>{t("Play in the browser")} <ExternalArrow /></span>
           </div>
         </a>
@@ -312,8 +313,9 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
             <i /><i /><i />
           </div>
           <div>
-            <p>{t("30 audio-reactive presets")}</p>
+            <p className="live-tool-kicker">{t("30 audio-reactive presets")}</p>
             <h3>Swiss VJ</h3>
+            <p className="live-tool-description">{t("Swiss graphic design in motion, with the hard edges left in.")}</p>
             <span>{t("Open Swiss VJ")} <ExternalArrow /></span>
           </div>
         </a>
@@ -330,10 +332,10 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
         <h2 id="about-title">{t("LAUSANNE.")}<br />{t("GALICIA.")}</h2>
         <div className="about-copy">
           <p>
-            {t("I’m based in Lausanne, with roots in Galicia. I put out records as owae.ga.")}
+            {t("I’m Carlos Abeijón Martínez. I live in Lausanne, with roots in Galicia. I release records as owae.ga.")}
           </p>
           <p>
-            {t("I made Swiss VJ for live visuals. I wanted Swiss graphic design off the page and in motion, with its hard edges intact.")}
+            {t("I work with sound, moving images and books. SOFIÁNIMA is both an album and a book. I also build instruments for live sets and software for mastering, writing and publishing.")}
           </p>
           <nav className="practice-tags" aria-label={t("Areas of practice")}>
             <a href="#releases">{t("Music releases")} <span aria-hidden="true">→</span></a>
@@ -371,7 +373,7 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
         <div className="releases-heading">
           <p className="section-label">{t("06 / LATEST RELEASES")}</p>
           <h2 id="releases-title">{t("THE")}<br />{t("CATALOGUE.")}</h2>
-          <p>{t("Records, singles and beat tapes. Pick a cover to listen on Bandcamp.")}</p>
+          <p>{t("Albums, singles and beat tapes. Pick a cover to listen on Bandcamp.")}</p>
         </div>
         <div className="release-grid">
           {releases.map((release, index) => (
