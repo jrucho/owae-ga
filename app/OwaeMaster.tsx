@@ -25,18 +25,19 @@ export default function OwaeMaster() {
         <div className={styles.copy}>
           <h2 id="owae-master-title">OWAE<br /><span>MASTER.</span></h2>
           <p className={styles.description}>
-            Compare your original and master, set loudness targets, and save projects in the standalone app.
+            Set a loudness target and switch between the original and the master as you work.
+            Save the session as a project to pick up later.
           </p>
           <div className={styles.actions}>
             <div>
               <a className="button button-acid" href={`${downloads}/OWAE-Master.zip`} aria-describedby="owae-master-macos-requirements">
-                Download macOS <span aria-hidden="true">↓</span>
+                Download for macOS <span aria-hidden="true">↓</span>
               </a>
               <p className={styles.requirements} id="owae-master-macos-requirements">Apple Silicon · macOS 14 or later</p>
             </div>
             <div>
               <a className="button button-line" href={`${downloads}/OWAE-Master-Windows-x64.zip`} aria-describedby="owae-master-windows-requirements">
-                Download Windows <span aria-hidden="true">↓</span>
+                Download for Windows <span aria-hidden="true">↓</span>
               </a>
               <p className={styles.requirements} id="owae-master-windows-requirements">Windows 10 (22H2) or 11 · x64</p>
             </div>

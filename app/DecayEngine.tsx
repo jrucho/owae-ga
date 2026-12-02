@@ -2,12 +2,12 @@ import styles from "./DecayEngine.module.css";
 import DecayEnginePreview from "./DecayEnginePreview";
 
 const processors = [
-  ["PRESSURE", "Compression for density and impact."],
-  ["DIRT", "Saturation, bit reduction, and aliasing for grit."],
-  ["DECAY", "Tonal aging, noise, and erosion for worn-out texture."],
-  ["DRIFT", "Wow, flutter, and random modulation for movement."],
-  ["VOID", "Spacious echoes with controls for decay, tone, and width."],
-  ["GHOST", "Diffused, modulated feedback for lingering ambience."],
+  ["PRESSURE", "Control peaks and thicken the signal with compression."],
+  ["DIRT", "Saturate the signal, reduce bit depth or add aliasing."],
+  ["DECAY", "Wear down the tone with noise and erosion."],
+  ["DRIFT", "Add wow, flutter and random modulation."],
+  ["VOID", "Set the decay, tone and stereo width of the echoes."],
+  ["GHOST", "Let echoes linger in a diffused feedback loop."],
 ];
 
 export default function DecayEngine() {
@@ -17,7 +17,7 @@ export default function DecayEngine() {
         <p className="section-label">PLUGIN / OWAE.GA / V1</p>
         <div>
           <h2 id="decay-title">DECAY<br />ENGINE.</h2>
-          <p className={styles.tagline}>Give your sound weight, wear, and memory.</p>
+          <p className={styles.tagline}>A stereo effect that wears down a clean signal.</p>
         </div>
         <div className={styles.download}>
           <p>macOS 11 or later<br />Apple Silicon &amp; Intel / Stereo audio</p>
@@ -28,17 +28,15 @@ export default function DecayEngine() {
               <path d="M8 2v8m-3-3 3 3 3-3M3 11v3h10v-3" fill="none" stroke="currentColor" strokeWidth="1.5" />
             </svg>
           </a>
-          <small>macOS plugin package / ZIP / Google Drive</small>
+          <small>macOS plug-in package / ZIP / Google Drive</small>
         </div>
       </div>
 
       <DecayEnginePreview />
 
       <p className={styles.description}>
-        DECAY ENGINE by OWAE.GA is a creative audio effect that transforms clean
-        signals into textured, unstable, and atmospheric sound. From subtle
-        warmth to heavily degraded echoes, six processing sections shape the
-        character of your audio.
+        Start with compression and saturation. Push the sound further with pitch drift and noise,
+        or let it trail off in worn-down echoes.
       </p>
 
       <div className={styles.processors}>
@@ -53,19 +51,19 @@ export default function DecayEngine() {
 
       <div className={styles.details}>
         <div>
-          <h3>WEIGHT / DAMAGE / MEMORY / DISTANCE</h3>
-          <p>Explore the included presets, sculpt your sound with four macro controls, or dive into the individual processing sections. Blend the effect with your original signal using the global mix control.</p>
+          <h3>MACROS &amp; MIX</h3>
+          <p>Start with a preset, use the four macros for broad changes, or adjust each processor on its own. Use Mix to blend the effect with the dry signal.</p>
         </div>
         <div>
-          <h3>BUILT FOR YOUR SESSION.</h3>
-          <p>The scalable interface includes automatic window fitting and manual zoom from 75% to 200%, with automatable parameters and settings saved in your DAW session.</p>
+          <h3>ZOOM &amp; AUTOMATION</h3>
+          <p>Let the window fit automatically or zoom from 75% to 200%. You can automate the controls and save your settings in the DAW session.</p>
         </div>
         <div>
-          <h3>INSTALL / PLAY.</h3>
-          <p>Unzip the package, close your DAW, and run Install.command. Restart your DAW and rescan plugins. Installation details are included in the README.</p>
+          <h3>INSTALL</h3>
+          <p>Close your DAW, unzip the package and run Install.command. Reopen the DAW and rescan for plug-ins. See the README for details.</p>
         </div>
       </div>
-      <p className={styles.closing}>Add character. Introduce instability. Leave a trace.</p>
+      <p className={styles.closing}>Leave some of the dry signal in. Let the rest fray.</p>
     </section>
   );
 }

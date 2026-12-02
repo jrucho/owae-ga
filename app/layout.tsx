@@ -5,7 +5,7 @@ import "./globals.css";
 const siteUrl = "https://owae.ga";
 const title = "owae.ga — Music, Visuals & Creative Tools";
 const description =
-  "The multimedia practice of Carlos Abeijón Martínez: music releases, live visuals, and browser-based creative tools from Lausanne and Galicia.";
+  "Electronic records, live visuals, books and browser instruments by Carlos Abeijón Martínez, based in Lausanne with roots in Galicia.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

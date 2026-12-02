@@ -28,7 +28,7 @@ const projects = [
     name: "YT Beatmaker Cues",
     kind: "Browser instrument",
     description:
-      "A browser-based beatmaking instrument that turns YouTube videos into playable cue points, loops, drum pads, and MIDI-controlled samples.",
+      "Set cue points in a YouTube video, then play or loop them from pads or a MIDI controller.",
     href: "https://github.com/jrucho/YTbeatmakercues-v2",
     cta: "Open on GitHub",
   },
@@ -37,18 +37,18 @@ const projects = [
     name: "un-released",
     kind: "Music platform",
     description:
-      "A platform for presenting independent music as complete visual releases.",
+      "Put an independent release, its artwork and its visuals in one place.",
     href: "https://un-released.ch/",
-    cta: "Open platform",
+    cta: "Visit un-released",
   },
   {
     index: "03",
     name: "un-bound",
     kind: "Book platform",
     description:
-      "A digital space for collecting, presenting, reading, and sharing independent books and private editions.",
+      "Read, collect and share independent books and private editions.",
     href: "https://un-bound.ai.studio/",
-    cta: "Open platform",
+    cta: "Visit un-bound",
   },
   {
     index: "04",
@@ -56,16 +56,16 @@ const projects = [
     anchor: "epoch-writer",
     kind: "Writing tool",
     description:
-      "A distraction-free browser writing environment built around focus, rhythm, and long-form work.",
+      "A quiet browser editor for long drafts.",
     href: "https://epochwriter.ch/",
-    cta: "Open writing tool",
+    cta: "Open editor",
   },
   {
     index: "05",
     name: "TerraSynth",
     kind: "Generative synth",
     description:
-      "A generative browser synthesizer for exploring evolving tones, textures, and musical accidents.",
+      "A browser synth for tones that don’t sit still.",
     href: "https://terrasynth-533197959751.us-west1.run.app/",
     cta: "Open synth",
   },
@@ -74,7 +74,7 @@ const projects = [
     name: "TwinSampler",
     kind: "Dual sampler",
     description:
-      "A dual-sampler instrument for chopping, layering, and performing sound in one focused interface.",
+      "Chop and layer sounds across two samplers, then play them together.",
     href: "https://github.com/jrucho/schwung-twinsampler",
     cta: "Open on GitHub",
   },
@@ -83,7 +83,7 @@ const projects = [
     name: "un-framed",
     kind: "Image platform",
     description:
-      "A collaborative image space for galleries, shared sessions, and visual storytelling.",
+      "Put together an image gallery or work on a set of pictures with others.",
     href: "https://un-framed.ai.studio/",
     cta: "Open gallery",
   },
@@ -92,7 +92,7 @@ const projects = [
     name: "my-notes.ch",
     kind: "Note-taking journal",
     description:
-      "A focused space for capturing notes, shaping ideas, and keeping a personal journal.",
+      "Short notes and longer journal entries in one place.",
     href: "https://my-notes.ch/",
     cta: "Open notes",
   },
@@ -101,7 +101,7 @@ const projects = [
     name: "Second Voice",
     kind: "Audio storytelling",
     description:
-      "An interactive audio series built around voice, choice, and unfolding stories.",
+      "Listen to the story and make choices as it unfolds.",
     href: "https://ais-pre-ll4f4fqnevrqhedkohb3km-18081576561.europe-west3.run.app/",
     cta: "Open series",
   },
@@ -147,41 +147,40 @@ export default async function Home() {
         <a className="hero-brand" href="#top" aria-label="owae.ga home">
           <img src="/logo-owae.png" width="1000" height="1000" alt="owae.ga" />
         </a>
-        <p className="eyebrow">2026 audio / image system</p>
+        <p className="eyebrow">2026 / Sound &amp; image</p>
         <div className="hero-copy">
           <h1 id="hero-title">
             MAKING MUSIC.
             <span>BUILDING TOOLS.</span>
           </h1>
           <p>
-            owae.ga is the multimedia practice of Carlos Abeijón Martínez—music
-            releases, live visuals, and browser-based creative tools built for
-            making, performing, and exploring.
+            I’m Carlos Abeijón Martínez. I make electronic records and live visuals,
+            and build instruments you can play in a browser.
           </p>
           <div className="hero-actions">
             <a className="button button-acid" href="#salthick">
               SALTHICK / Listen &amp; watch ↓
             </a>
             <a className="button button-line" href="#projects">
-              Explore projects ↓
+              Projects ↓
             </a>
           </div>
         </div>
         <div className="hero-footer">
-          <span>Music / tools</span>
-          <span>Releases / visuals</span>
+          <span>Records / films</span>
+          <span>Books / tools</span>
           <span>Lausanne / Galicia</span>
         </div>
       </section>
 
       <section className={salthickStyles.section} id="salthick" aria-labelledby="salthick-title" tabIndex={-1}>
         <header className={salthickStyles.heading}>
-          <p className="section-label">01 / CURRENT TRANSMISSION</p>
+          <p className="section-label">01 / FEATURED RELEASE</p>
           <p className={`section-label ${salthickStyles.status}`}>Out now</p>
         </header>
         <div className={salthickStyles.layout}>
           <div className={salthickStyles.copy}>
-            <p className="section-label">OWAE.GA / Single + official film</p>
+            <p className="section-label">OWAE.GA / Single + film</p>
             <h2 id="salthick-title">{salthick.title}</h2>
             <p className={salthickStyles.intro}>{salthick.description}</p>
             <a className={`button button-acid ${salthickStyles.listen}`} href={salthick.spotify} target="_blank" rel="noreferrer">
@@ -216,7 +215,7 @@ export default async function Home() {
       <VisualReels />
 
       <section className="current-release" id="music" aria-labelledby="current-title" tabIndex={-1}>
-        <div className="section-label">ALBUM FEATURE</div>
+        <div className="section-label">ALBUM / SOFIÁNIMA</div>
         <div className="album-cover-wrap">
           <picture>
             <source srcSet="/sofianima-cover.avif" type="image/avif" />
@@ -226,18 +225,14 @@ export default async function Home() {
           <span>Album / 15.05.2026</span>
         </div>
         <div className="album-copy">
-          <p className="kicker">Music / image / object</p>
+          <p className="kicker">Record / booklet</p>
           <h2 id="current-title">SOFIÁNIMA</h2>
           <p className="album-intro">
-            An audiovisual work exploring electronic music, memory,
-            distance, and the signals we send—or imagine receiving.
+            Heavy drums and Atlantic ambience, with bits of melody coming through the distortion.
           </p>
           <p>
-            Built around memory, projection, and inner transformation, the sound
-            moves through dark electronic textures, heavy drums, Atlantic
-            ambience, distorted details, and intimate melodic fragments. The
-            dialogue between Sofía and Ánima turns the record into a space for
-            inner wisdom, projection, and return.
+            Sofía and Ánima are in dialogue across the nine tracks. It’s a record about
+            memory, distance and the signals we only think we receive.
           </p>
           <div className="album-links">
             <a href={links.bandcamp} target="_blank" rel="noreferrer">Bandcamp <ExternalArrow /></a>
@@ -250,9 +245,9 @@ export default async function Home() {
 
       <section className="sofianima-sequence" aria-labelledby="sequence-title">
         <div className="sequence-heading">
-          <p className="section-label">02 / THE SEQUENCE</p>
+          <p className="section-label">02 / TRACKLIST</p>
           <h2 id="sequence-title">OUTWARD<br />TO INWARD.</h2>
-          <p>Nine pieces. 12-inch vinyl with booklet. Sound, visual language, text, texture, and silence.</p>
+          <p>Nine tracks. The 12-inch vinyl edition includes a booklet.</p>
         </div>
         <ol className="tracklist">
           {sofianimaTracks.map((track, index) => (
@@ -275,7 +270,7 @@ export default async function Home() {
           <p className="section-label">BOOKS / UN-BOUND ARCHIVE</p>
           <h2 id="books-title">LATEST BOOKS.</h2>
           <a href={links.book} target="_blank" rel="noreferrer">
-            View full archive <ExternalArrow />
+            Full archive on un-bound <ExternalArrow />
           </a>
         </div>
         <div className="book-rail">
@@ -306,9 +301,9 @@ export default async function Home() {
             <span>K</span><span>S</span><span>H</span><span>LOOP</span>
           </div>
           <div>
-            <p>Browser-based instrument</p>
+            <p>YouTube cue pads</p>
             <h3>Beatmaker Cues</h3>
-            <span>Open full instrument <ExternalArrow /></span>
+            <span>Play in the browser <ExternalArrow /></span>
           </div>
         </a>
         <a className="live-tool swiss-vj" id="swiss-vj" href="/Swiss-VJ.html" target="_blank" rel="noreferrer">
@@ -316,9 +311,9 @@ export default async function Home() {
             <i /><i /><i />
           </div>
           <div>
-            <p>Audio-reactive / 30 presets</p>
+            <p>30 audio-reactive presets</p>
             <h3>Swiss VJ</h3>
-            <span>Open visual instrument <ExternalArrow /></span>
+            <span>Open Swiss VJ <ExternalArrow /></span>
           </div>
         </a>
       </section>
@@ -331,18 +326,14 @@ export default async function Home() {
 
       <section className="about" id="about" aria-labelledby="about-title" tabIndex={-1}>
         <p className="section-label">04 / ABOUT</p>
-        <h2 id="about-title">ONE PRACTICE.<br />MANY FORMS.</h2>
+        <h2 id="about-title">LAUSANNE.<br />GALICIA.</h2>
         <div className="about-copy">
           <p>
-            owae.ga is the multimedia practice of Carlos Abeijón Martínez,
-            based in Lausanne and rooted in Galicia. His work moves between
-            music, moving image, live performance, and creative technology.
+            I’m based in Lausanne, with roots in Galicia. I put out records as owae.ga.
           </p>
           <p>
-            Alongside his releases and audiovisual projects, he builds
-            browser-based instruments designed for direct interaction and
-            experimentation. Each project explores a different way of making,
-            performing, presenting, or experiencing creative work.
+            I make the software here, too. You can play a YouTube clip from cue pads,
+            run sound-reactive visuals or master a mix without uploading it.
           </p>
           <nav className="practice-tags" aria-label="Areas of practice">
             <a href="#releases">Music releases <span aria-hidden="true">→</span></a>
@@ -357,7 +348,7 @@ export default async function Home() {
         <div className="projects-heading">
           <p className="section-label">05 / PROJECTS</p>
           <h2 id="projects-title">TOOLS FOR<br />MAKING.</h2>
-          <p>Platforms and tools for music, images, books, writing, synthesis, and storytelling.</p>
+          <p>Instruments, publishing sites and writing tools I’ve built.</p>
         </div>
         <div className="project-grid">
           {projects.map((project) => (
@@ -380,14 +371,14 @@ export default async function Home() {
         <div className="releases-heading">
           <p className="section-label">06 / LATEST RELEASES</p>
           <h2 id="releases-title">THE<br />CATALOGUE.</h2>
-          <p>Recent owae.ga releases. Each cover opens its Bandcamp page.</p>
+          <p>Records, singles and beat tapes. Pick a cover to listen on Bandcamp.</p>
         </div>
         <div className="release-grid">
           {releases.map((release, index) => (
             <a className={`release-card release-${index + 1}`} href={release.href} target="_blank" rel="noreferrer" key={release.title}>
               <div className="release-image">
                 <img src={release.cover} width="700" height="700" alt="" loading="lazy" />
-                <span>Open <ExternalArrow /></span>
+                <span>Bandcamp <ExternalArrow /></span>
               </div>
               <div className="release-info">
                 <h3>{release.title}</h3>
@@ -408,14 +399,14 @@ export default async function Home() {
       <footer id="contact" tabIndex={-1}>
         <div className="footer-top">
           <img src="/logo-owae.png" width="1000" height="1000" loading="lazy" alt="owae.ga" />
-          <p>Multimedia practice<br />Lausanne / Galicia</p>
+          <p>Carlos Abeijón Martínez<br />Lausanne / Galicia</p>
         </div>
         <div className="footer-links">
           <a href={links.bandcamp} target="_blank" rel="noreferrer">Bandcamp <ExternalArrow /></a>
           <a href={links.spotifyArtist} target="_blank" rel="noreferrer">Spotify <ExternalArrow /></a>
           <a href={links.vinyl} target="_blank" rel="noreferrer">Vinyl / CD <ExternalArrow /></a>
           <a href={links.instagram} target="_blank" rel="noreferrer">Instagram <ExternalArrow /></a>
-          <a href="mailto:tympaproject@gmail.com">Business inquiries <ExternalArrow /></a>
+          <a href="mailto:tympaproject@gmail.com">Work inquiries <ExternalArrow /></a>
         </div>
         <div className="footer-bottom">
           <span>© 2026 owae.ga — All rights reserved</span>

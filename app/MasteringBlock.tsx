@@ -379,8 +379,8 @@ export default function MasteringBlock() {
         <p className="section-label">MASTER / LOCAL AUDIO</p>
         <h2 id="master-title">MASTER IN<br />THE BROWSER.</h2>
         <div className={styles.intro}>
-          <p>Shape tone, width, dynamics and loudness without uploading your mix.</p>
-          <span>Private by design / processing stays on this device</span>
+          <p>EQ, compress and set a loudness target, then switch between the original and the master.</p>
+          <span>Processing stays on this device</span>
         </div>
       </div>
 
@@ -510,7 +510,7 @@ export default function MasteringBlock() {
       </div>
 
       <div className={styles.footnotes}>
-        <p>Nothing is uploaded. Closing or refreshing the page clears the session.</p>
+        <p>Closing or refreshing the page clears the session.</p>
         <p>* Import codec support varies by browser. MP3 uses LAME (LGPL-3.0); FLAC uses libFLAC-based open-source software.</p>
       </div>
     </section>

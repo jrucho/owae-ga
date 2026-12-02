@@ -68,12 +68,12 @@ export default function BeatmakerCues() {
         <div className={styles.copy}>
           <h2 id="beatmaker-title">BEATMAKER<br /><span>CUES.</span></h2>
           <p className={styles.description}>
-            Turn tracks into playable cue pads in the standalone app or your DAW.
-            Also available for phone and tablet.
+            Set cue points in a track and play them from pads. Use Beatmaker Cues on its own,
+            as a DAW plug-in, or on a phone or tablet.
           </p>
           <div className={styles.actions}>
             <a className="button button-acid" href="#beatmaker-downloads">Downloads <span aria-hidden="true">↓</span></a>
-            <a className={styles.textLink} href="/Beatmaker_Cues.html" target="_blank" rel="noreferrer">Try in browser <ExternalArrow /></a>
+            <a className={styles.textLink} href="/Beatmaker_Cues.html" target="_blank" rel="noreferrer">Try in the browser <ExternalArrow /></a>
           </div>
         </div>
         <BeatmakerCuesPreview />
