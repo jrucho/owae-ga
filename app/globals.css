@@ -269,7 +269,10 @@ footer { min-height: 72vh; padding: 7vh 2.2vw max(28px, env(safe-area-inset-bott
   .about { grid-template-columns: 1fr; min-height: auto; padding-top: 80px; padding-bottom: 80px; }
   .about h2, .about-copy { grid-column: 1; }
   .about h2 { font-size: 15vw; }
-  .projects-heading, .releases-heading { grid-template-columns: 1fr; min-height: 620px; }
+  .projects-heading, .releases-heading { grid-template-columns: minmax(0, 1fr); gap: 22px; min-height: 0; }
+  .projects-heading { padding-block: 48px 40px; }
+  .releases { padding-top: 48px; }
+  .releases-heading { margin-bottom: 36px; }
   .projects-heading h2, .projects-heading > p:last-child, .releases-heading h2, .releases-heading > p:last-child { grid-column: 1; }
   .projects-heading h2, .releases-heading h2 { font-size: 16vw; }
   .project-grid { grid-template-columns: 1fr; }
