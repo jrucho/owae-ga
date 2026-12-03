@@ -141,7 +141,7 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.ok(playStart > -1 && playStart < beatmakerStart);
     assert.ok(beatmakerStart < masteringStart);
     const browserTools = homepage.slice(playStart, beatmakerStart);
-    assert.match(browserTools, /href="\/Beatmaker_Cues\.html"[\s\S]*?No installation<\/p><h3>Beatmaker Cues Web<\/h3>/);
+    assert.match(browserTools, /href="\/Beatmaker_Cues\.html"[\s\S]*?Nothing to install<\/p><h3>Beatmaker Cues Web<\/h3>/);
     assert.match(browserTools, /Beatmaker Cues Web<\/h3><p class="live-tool-description">Jump between cue points/);
     assert.match(browserTools, /Swiss VJ<\/h3><p class="live-tool-description">Swiss graphic design in motion/);
     const beatmaker = homepage.slice(beatmakerStart, masteringStart);
@@ -307,7 +307,7 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.doesNotMatch(sitemap, /owae_ga_anime|Console%20Booth/);
 
     for (const [locale, heading, introduction, aboutLine, aboutLabel] of [
-      ["fr", "FAIRE DU SON.", "Je suis Carlos Abeijón Martínez.", "Je vis à Lausanne. Mes racines sont en Galice. Je signe mes disques sous le nom owae.ga.", "À propos"],
+      ["fr", "FAIRE DU SON.", "Je suis Carlos Abeijón Martínez.", "Je vis à Lausanne et mes racines sont en Galice. Je signe mes disques sous le nom d’owae.ga.", "À propos"],
       ["gl", "FACER MÚSICA.", "Son Carlos Abeijón Martínez.", "Vivo en Lausana e teño raíces en Galicia.", "Sobre min"],
       ["es", "HACER MÚSICA.", "Soy Carlos Abeijón Martínez.", "Vivo en Lausana y tengo raíces en Galicia.", "Sobre mí"],
     ]) {

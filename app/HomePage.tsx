@@ -92,7 +92,7 @@ const projects = [
   {
     index: "08",
     name: "my-notes.ch",
-    kind: "Note-taking journal",
+    kind: "Notes & journal",
     description:
       "Short notes and longer journal entries in one place.",
     href: "https://my-notes.ch/",
@@ -238,7 +238,7 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
             {t("Heavy drums and Atlantic ambience, with bits of melody coming through the distortion.")}
           </p>
           <p>
-            {t("Sofía and Ánima are in dialogue across the nine tracks. It’s a record about memory, distance and the signals we only think we receive.")}
+            {t("Sofía and Ánima answer each other across nine tracks. It’s a record about memory, distance and the signals we only think we’re picking up.")}
           </p>
           <div className="album-links">
             <a href={links.bandcamp} target="_blank" rel="noreferrer">Bandcamp <ExternalArrow /></a>
@@ -307,7 +307,7 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
             <span>K</span><span>S</span><span>H</span><span>LOOP</span>
           </div>
           <div>
-            <p className="live-tool-kicker">{t("No installation")}</p>
+            <p className="live-tool-kicker">{t("Nothing to install")}</p>
             <h3>Beatmaker Cues Web</h3>
             <p className="live-tool-description">{t("Jump between cue points in a YouTube video and play drums over it.")}</p>
             <span>{t("Play in the browser")} <ExternalArrow /></span>
@@ -413,7 +413,7 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
           <a href={links.spotifyArtist} target="_blank" rel="noreferrer">Spotify <ExternalArrow /></a>
           <a href={links.vinyl} target="_blank" rel="noreferrer">{t("Vinyl / CD")} <ExternalArrow /></a>
           <a href={links.instagram} target="_blank" rel="noreferrer">Instagram <ExternalArrow /></a>
-          <a href="mailto:tympaproject@gmail.com">{t("Work inquiries")} <ExternalArrow /></a>
+          <a href="mailto:tympaproject@gmail.com">{t("Get in touch")} <ExternalArrow /></a>
         </div>
         <div className="footer-bottom">
           <span>{t("© 2026 owae.ga — All rights reserved")}</span>
