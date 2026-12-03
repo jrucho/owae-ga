@@ -337,10 +337,16 @@ test("serves the homepage and every preserved legacy route", async () => {
       assert.doesNotMatch(html, /puntos de corte/i);
     }
 
-    const detected = await fetch(baseUrl, { redirect: "manual", headers: { "Accept-Language": "de-DE,gl-ES;q=0.9,fr-CH;q=0.8" } });
-    assert.equal(detected.status, 307);
-    assert.equal(new URL(detected.headers.get("location"), baseUrl).pathname, "/gl");
-    assert.match(detected.headers.get("cache-control") ?? "", /no-store/);
+    for (const [preference, path] of [
+      ["es-ES,es;q=0.9", "/es"],
+      ["fr-CH,fr;q=0.9", "/fr"],
+      ["de-DE,gl-ES;q=0.9,fr-CH;q=0.8", "/gl"],
+    ]) {
+      const detected = await fetch(baseUrl, { redirect: "manual", headers: { "Accept-Language": preference } });
+      assert.equal(detected.status, 307);
+      assert.equal(new URL(detected.headers.get("location"), baseUrl).pathname, path);
+      assert.match(detected.headers.get("cache-control") ?? "", /no-store/);
+    }
     const savedLocale = await fetch(baseUrl, { redirect: "manual", headers: { "Accept-Language": "fr-CH", Cookie: "owae-language=es" } });
     assert.equal(savedLocale.status, 307);
     assert.equal(new URL(savedLocale.headers.get("location"), baseUrl).pathname, "/es");

@@ -299,8 +299,11 @@ html:is([lang="gl"], [lang="es"]) .closing-statement p:nth-child(3) { font-size:
   html:is([lang="gl"], [lang="es"]) .hero h1 span { font-size: min(1em, 11.2vw); }
 }
 
+@media (max-width: 680px), (hover: none) {
+  .release-image > span { display: none; }
+}
+
 @media (hover: none) {
-  .release-image > span { transform: translateY(0); }
   .button:hover { transform: none; }
   .tracklist li:hover .track-link { padding-left: 2.2vw; color: inherit; background: transparent; }
   .tracklist li:hover .track-duration { color: var(--muted); }
