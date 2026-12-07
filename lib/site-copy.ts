@@ -127,7 +127,11 @@ const copy: Record<string, readonly [string, string, string]> = {
   "Short notes and longer journal entries in one place.": ["Vos notes rapides et votre journal au même endroit.", "Notas breves e páxinas de diario no mesmo sitio.", "Notas breves y páginas de diario en el mismo lugar."],
   "Open notes": ["Ouvrir le carnet", "Abrir as notas", "Abrir las notas"],
   "Audio storytelling": ["Récit audio", "Relato sonoro", "Relato sonoro"],
-  "Listen to the story and make choices as it unfolds.": ["Comme un livre dont vous êtes le héros, mais à écouter\u00a0: vos choix décident de la suite.", "Escoita o relato e decide por onde segue.", "Escucha el relato y decide por dónde sigue."],
+  "An interactive audio miniseries on the web where you’re the voice that helps.": [
+    "Une mini-série audio interactive en ligne\u00a0: vous êtes la voix qui aide.",
+    "Unha miniserie sonora interactiva na web: ti es a voz que axuda.",
+    "Una miniserie sonora interactiva en la web: tú eres la voz que ayuda.",
+  ],
   "Open series": ["Ouvrir la série", "Abrir a serie", "Abrir la serie"],
   "Latest releases": ["Sorties récentes", "Últimos lanzamentos", "Últimos lanzamientos"],
   "THE": ["LE", "O", "EL"],

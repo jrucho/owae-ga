@@ -103,7 +103,7 @@ const projects = [
     name: "Second Voice",
     kind: "Audio storytelling",
     description:
-      "Listen to the story and make choices as it unfolds.",
+      "An interactive audio miniseries on the web where you’re the voice that helps.",
     href: "https://ais-pre-ll4f4fqnevrqhedkohb3km-18081576561.europe-west3.run.app/",
     cta: "Open series",
   },
