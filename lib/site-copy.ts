@@ -11,8 +11,8 @@ const copy: Record<string, readonly [string, string, string]> = {
   "Skip to content": ["Aller au contenu", "Saltar ao contido", "Saltar al contenido"],
   "owae.ga home": ["Accueil owae.ga", "Inicio de owae.ga", "Inicio de owae.ga"],
   "2026 / Sound & image": ["2026 / Son et image", "2026 / Son e imaxe", "2026 / Sonido e imagen"],
-  "SOUND YOU CAN SEE.": ["VOIR LE SON.", "O SON VESE.", "MÚSICA QUE SE\u00a0VE."],
-  "TOOLS YOU CAN PLAY.": ["JOUER DE\u00a0L’OUTIL.", "A FERRAMENTA SOA.", "HERRAMIENTAS QUE\u00a0SUENAN."],
+  "SOUND YOU CAN SEE.": ["DU SON QUI SE VOIT.", "SON QUE SE VE.", "SONIDO QUE SE VE."],
+  "TOOLS YOU CAN PLAY.": ["DES OUTILS QUI SONNENT.", "FERRAMENTAS QUE SOAN.", "HERRAMIENTAS QUE SUENAN."],
   "I’m Carlos Abeijón Martínez. I make electronic records and visuals for live sets, and build instruments you can play in your browser.": [
     "Je suis Carlos Abeijón Martínez. Je produis de la musique électronique et je crée des images pour la scène. Vous pouvez jouer de mes instruments directement dans votre navigateur.",
     "Son Carlos Abeijón Martínez. Fago música electrónica e visuais para os directos. Tamén programo instrumentos para tocar no navegador.",
