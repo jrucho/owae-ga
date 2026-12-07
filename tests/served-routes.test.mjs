@@ -307,7 +307,7 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.doesNotMatch(sitemap, /owae_ga_anime|Console%20Booth/);
 
     for (const [locale, heading, introduction, aboutLine, aboutLabel] of [
-      ["fr", "FAIRE DU SON.", "Je suis Carlos Abeijón Martínez.", "Je vis à Lausanne et mes racines sont en Galice. Je signe mes disques sous le nom d’owae.ga.", "À propos"],
+      ["fr", "J’IMAGINE DES SONS.", "Je suis Carlos Abeijón Martínez.", "Je vis à Lausanne et mes racines sont en Galice. Je signe mes disques sous le nom d’owae.ga.", "À propos"],
       ["gl", "FACER MÚSICA.", "Son Carlos Abeijón Martínez.", "Vivo en Lausana e teño raíces en Galicia.", "Sobre min"],
       ["es", "HACER MÚSICA.", "Soy Carlos Abeijón Martínez.", "Vivo en Lausana y tengo raíces en Galicia.", "Sobre mí"],
     ]) {
