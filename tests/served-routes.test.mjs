@@ -82,7 +82,7 @@ test("serves the homepage and every preserved legacy route", async () => {
   try {
     await waitForServer();
     const homepage = (await (await fetch(baseUrl)).text()).replaceAll("<!-- -->", "");
-    assert.match(homepage, /<h1 id="hero-title">SOUND\nYOU CAN SEE<span>TOOLS\nYOU CAN PLAY\.<\/span><\/h1>/);
+    assert.match(homepage, /<h1 id="hero-title">SOUND\nYOU CAN SEE\.<span>TOOLS\nYOU CAN PLAY\.<\/span><\/h1>/);
     assert.match(homepage, /<link rel="canonical" href="https:\/\/owae\.ga\/?"/);
     assert.match(homepage, /property="og:image" content="https:\/\/owae\.ga\/owae-ga-social\.jpg"/);
     assert.match(homepage, /name="twitter:card" content="summary_large_image"/);
@@ -308,9 +308,9 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.doesNotMatch(sitemap, /owae_ga_anime|Console%20Booth/);
 
     for (const [locale, [firstLine, secondLine], introduction, aboutLine, aboutLabel] of [
-      ["fr", ["DU SON\nQUI SE VOIT", "DES OUTILS\nQUI SONNENT."], "Je suis Carlos Abeijón Martínez.", "Je vis à Lausanne et mes racines sont en Galice. Je signe mes disques sous le nom d’owae.ga.", "À propos"],
-      ["gl", ["SON QUE SE VE.", "FERRAMENTAS\nQUE SOAN."], "Son Carlos Abeijón Martínez.", "Vivo en Lausana e teño raíces en Galicia.", "Sobre min"],
-      ["es", ["SONIDO QUE SE VE.", "HERRAMIENTAS\nQUE SUENAN."], "Soy Carlos Abeijón Martínez.", "Vivo en Lausana y tengo raíces en Galicia.", "Sobre mí"],
+      ["fr", ["DU SON\nQUI SE VOIT.", "DES OUTILS\nQUI SONNENT."], "Je suis Carlos Abeijón Martínez.", "Je vis à Lausanne et mes racines sont en Galice. Je signe mes disques sous le nom d’owae.ga.", "À propos"],
+      ["gl", ["SON\nQUE SE VE.", "FERRAMENTAS\nQUE SOAN."], "Son Carlos Abeijón Martínez.", "Vivo en Lausana e teño raíces en Galicia.", "Sobre min"],
+      ["es", ["SONIDO\nQUE SE VE.", "HERRAMIENTAS\nQUE SUENAN."], "Soy Carlos Abeijón Martínez.", "Vivo en Lausana y tengo raíces en Galicia.", "Sobre mí"],
     ]) {
       const response = await fetch(`${baseUrl}/${locale}`, { headers: { "Accept-Language": "en-US" } });
       assert.equal(response.status, 200);

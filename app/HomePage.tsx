@@ -158,7 +158,7 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
         <p className="eyebrow">{t("2026 / Sound & image")}</p>
         <div className="hero-copy">
           <h1 id="hero-title">
-            {t("SOUND\nYOU CAN SEE")}
+            {t("SOUND\nYOU CAN SEE.")}
             <span>{t("TOOLS\nYOU CAN PLAY.")}</span>
           </h1>
           <p>

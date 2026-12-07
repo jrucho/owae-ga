@@ -56,7 +56,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .eyebrow { margin: 0; color: var(--acid); }
 .hero-copy { align-self: center; max-width: 1080px; padding: 5vh 0; }
-.hero h1 { margin: 0; font-size: clamp(4.8rem, 10.8vw, 11rem); line-height: .78; letter-spacing: -.09em; font-weight: 900; }
+.hero h1 { margin: 0; font-size: clamp(1.75rem, min(12vw, 11svh), 9rem); line-height: .78; letter-spacing: -.09em; font-weight: 900; white-space: pre-line; }
 .hero h1 span { display: block; color: transparent; -webkit-text-stroke: 1px rgba(239,238,231,.9); }
 .hero-copy > p { max-width: 640px; margin: 5vh 0 0; font-size: clamp(17px, 1.55vw, 24px); line-height: 1.3; letter-spacing: -.02em; }
 .hero-actions { display: flex; gap: 12px; margin-top: 34px; }
@@ -236,7 +236,7 @@ footer { min-height: 72vh; padding: 7vh 2.2vw max(28px, env(safe-area-inset-bott
   .hero { min-height: max(720px, 100svh); padding-top: calc(108px + env(safe-area-inset-top)); }
   .hero::before { right: -25vw; width: 80vw; }
   .hero-grid { right: -8vw; width: 55vw; }
-  .hero h1 { font-size: clamp(3.1rem, 14vw, 5rem); line-height: .82; }
+  .hero h1 { line-height: .82; }
   .hero-copy > p { margin-top: 6vh; font-size: 16px; }
   .hero-actions { flex-direction: column; }
   .button { width: 100%; }
@@ -294,19 +294,6 @@ footer { min-height: 72vh; padding: 7vh 2.2vw max(28px, env(safe-area-inset-bott
 }
 
 html:is([lang="gl"], [lang="es"]) .closing-statement p:nth-child(3) { font-size: clamp(2rem, 10.8vw, 12rem); }
-
-@media (max-width: 680px) {
-  html:is([lang="gl"], [lang="es"]) .hero h1 span { font-size: min(1em, 11.2vw); }
-}
-
-@media (max-width: 680px) and (orientation: portrait) {
-  html:is([lang="en"], [lang="fr"]) .hero h1 { font-size: clamp(2rem, 12.2vw, 5rem); white-space: pre-line; }
-}
-
-@media (orientation: landscape) {
-  .hero h1 { font-size: clamp(1.75rem, min(9vw, 14svh), 6.75rem); }
-  html:is([lang="fr"], [lang="gl"], [lang="es"]) .hero h1 span { white-space: pre-line; }
-}
 
 @media (max-width: 680px), (hover: none) {
   .release-image > span { display: none; }
