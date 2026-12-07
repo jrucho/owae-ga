@@ -307,9 +307,9 @@ test("serves the homepage and every preserved legacy route", async () => {
     assert.doesNotMatch(sitemap, /owae_ga_anime|Console%20Booth/);
 
     for (const [locale, heading, introduction, aboutLine, aboutLabel] of [
-      ["fr", "FAIRE DU SON.", "Je suis Carlos Abeijón Martínez.", "Je vis à Lausanne et mes racines sont en Galice. Je signe mes disques sous le nom d’owae.ga.", "À propos"],
-      ["gl", "FACER MÚSICA.", "Son Carlos Abeijón Martínez.", "Vivo en Lausana e teño raíces en Galicia.", "Sobre min"],
-      ["es", "HACER MÚSICA.", "Soy Carlos Abeijón Martínez.", "Vivo en Lausana y tengo raíces en Galicia.", "Sobre mí"],
+      ["fr", "VOIR LE SON.", "Je suis Carlos Abeijón Martínez.", "Je vis à Lausanne et mes racines sont en Galice. Je signe mes disques sous le nom d’owae.ga.", "À propos"],
+      ["gl", "O SON VESE.", "Son Carlos Abeijón Martínez.", "Vivo en Lausana e teño raíces en Galicia.", "Sobre min"],
+      ["es", "MÚSICA QUE SE\u00a0VE.", "Soy Carlos Abeijón Martínez.", "Vivo en Lausana y tengo raíces en Galicia.", "Sobre mí"],
     ]) {
       const response = await fetch(`${baseUrl}/${locale}`, { headers: { "Accept-Language": "en-US" } });
       assert.equal(response.status, 200);
