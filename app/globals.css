@@ -295,6 +295,10 @@ footer { min-height: 72vh; padding: 7vh 2.2vw max(28px, env(safe-area-inset-bott
 
 html:is([lang="gl"], [lang="es"]) .closing-statement p:nth-child(3) { font-size: clamp(2rem, 10.8vw, 12rem); }
 
+@media (max-width: 320px) {
+  html[lang="en"] .hero h1 { font-size: max(1.75rem, min(11vw, 11svh)); }
+}
+
 @media (max-width: 680px), (hover: none) {
   .release-image > span { display: none; }
 }

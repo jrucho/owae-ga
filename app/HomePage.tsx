@@ -159,7 +159,7 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
         <div className="hero-copy">
           <h1 id="hero-title">
             {t("SOUND\nYOU CAN SEE.")}
-            <span>{t("TOOLS\nYOU CAN PLAY.")}</span>
+            <span>{t("TOOLS\nTHAT RESONATE.")}</span>
           </h1>
           <p>
             {t("I’m Carlos Abeijón Martínez. I make electronic records and visuals for live sets, and build instruments you can play in your browser.")}
