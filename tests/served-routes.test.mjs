@@ -33,10 +33,10 @@ async function waitForServer() {
 }
 
 const indexCopy = {
-  en: { headings: ["Music", "Images and books", "Tools", "Info"], imageLinks: ["Audiovisual Reels", "Recent books"] },
-  fr: { headings: ["Musique", "Images et livres", "Outils", "Infos"], imageLinks: ["Vidéos courtes", "Livres récents"] },
-  gl: { headings: ["Música", "Imaxes e libros", "Ferramentas", "Información"], imageLinks: ["Vídeos curtos", "Libros recentes"] },
-  es: { headings: ["Música", "Imágenes y libros", "Herramientas", "Información"], imageLinks: ["Vídeos cortos", "Libros recientes"] },
+  en: { headings: ["Music", "Images and books", "Tools", "Info"], imageLinks: ["Audiovisual Reels", "DUALFRAME", "Recent books"] },
+  fr: { headings: ["Musique", "Images et livres", "Outils", "Infos"], imageLinks: ["Vidéos courtes", "DUALFRAME", "Livres récents"] },
+  gl: { headings: ["Música", "Imaxes e libros", "Ferramentas", "Información"], imageLinks: ["Vídeos curtos", "DUALFRAME", "Libros recentes"] },
+  es: { headings: ["Música", "Imágenes y libros", "Herramientas", "Información"], imageLinks: ["Vídeos cortos", "DUALFRAME", "Libros recientes"] },
 };
 
 function assertThematicIndex(html, locale, aboutLabel) {
@@ -50,7 +50,7 @@ function assertThematicIndex(html, locale, aboutLabel) {
   const groups = lists.map(([, , list]) => [...list.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id));
   assert.deepEqual(groups, [
     ["salthick", "music", "releases"],
-    ["visual-reels", "books"],
+    ["visual-reels", "dualframe", "books"],
     ["play", "swiss-vj", "beatmaker-cues", "master", "owae-master", "decay-engine", "projects"],
     ["about", "contact"],
   ]);
@@ -261,6 +261,15 @@ test("serves the homepage and every preserved legacy route", async () => {
     const renderedCovers = [...reels.matchAll(/<img\b[^>]*loading="lazy"[^>]*src="([^"]+)"/g)].map(([, src]) => src);
     assert.deepEqual(renderedCovers, reelCovers);
 
+    const study = homepage.match(/<section\b[^>]* id="dualframe"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(study, "The DUALFRAME study should be rendered");
+    assert.ok(homepage.indexOf(reels) < homepage.indexOf(study) && homepage.indexOf(study) < homepage.indexOf('id="music"'));
+    assert.match(study, /<h2 class="section-label" id="dualframe-title">Photographic Studies \/ 001<\/h2>/);
+    assert.match(study, /href="https:\/\/www\.instagram\.com\/p\/Dgzo5heiPVL\/"/);
+    assert.doesNotMatch(study, /<(?:video|iframe)\b/, "The gallery should render posters before it is in view");
+    const studyCovers = [...study.matchAll(/<img\b[^>]*loading="lazy"[^>]*src="([^"]+)"/g)].map(([, src]) => src);
+    assert.deepEqual(studyCovers, Array.from({ length: 9 }, (_, index) => `/dualframe/study-001/0${index + 1}.webp`));
+
     const catalogue = homepage.match(/<section\b[^>]* id="releases"[\s\S]*?<\/section>/)?.[0];
     assert.ok(catalogue);
     assert.equal([...catalogue.matchAll(/<h3>SALTHICK<\/h3>/g)].length, 1);
@@ -275,7 +284,7 @@ test("serves the homepage and every preserved legacy route", async () => {
       "/beatmaker-cues/portrait-home.webp", "/beatmaker-cues/portrait-search.webp", "/beatmaker-cues/portrait-library.webp",
       "/beatmaker-cues/landscape-home.webp", "/beatmaker-cues/landscape-search.webp", "/beatmaker-cues/landscape-library.webp",
       "/owae-master-v1.4.0.webp",
-      ...reelCovers,
+      ...reelCovers, ...studyCovers,
     ];
     for (const asset of images) {
       if (asset.startsWith("/salthick-")) assert.ok(salthick.includes(`src="${asset}"`));
@@ -285,8 +294,12 @@ test("serves the homepage and every preserved legacy route", async () => {
       await response.body?.cancel();
     }
 
-    for (const number of inlineReels) {
-      const response = await fetch(`${baseUrl}/visual-reels/${reelCodes[number - 1]}.mp4`, {
+    const videos = [
+      ...reelCovers.map((cover) => cover.replace(/\.webp$/, ".mp4")),
+      ...["02", "03", "04", "05", "07", "09"].map((number) => `/dualframe/study-001/${number}.mp4`),
+    ];
+    for (const video of videos) {
+      const response = await fetch(`${baseUrl}${video}`, {
         headers: { Range: "bytes=0-63" },
       });
       assert.equal(response.status, 206);

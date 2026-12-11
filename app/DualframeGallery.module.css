@@ -1,0 +1,65 @@
+.heading { margin-bottom: clamp(12px, 1.5vw, 22px); padding-inline-end: 52px; }
+
+.rail {
+  --gap: clamp(10px, 1.5vw, 22px);
+  --frame-width: min(79vw, 350px, 70svh);
+  position: relative;
+  display: flex;
+  align-items: start;
+  gap: var(--gap);
+  width: 100%;
+  margin: 0;
+  padding: 0 0 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  contain: layout paint;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--acid) transparent;
+}
+
+/* Keep the last frame reachable at the same snap point as the others. */
+.rail::after { content: ""; flex: 0 0 max(0px, calc(100% - var(--frame-width) - var(--gap))); }
+.rail:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+
+.slide {
+  position: relative;
+  flex: 0 0 var(--frame-width);
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  background: #141413;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.media { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.clip { position: absolute; inset: 0; }
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.source:hover, .source:focus-visible { color: var(--acid); }
+.controls { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); color: var(--acid); font-size: 18px; cursor: pointer; }
+.controls svg { width: 15px; height: 15px; fill: currentColor; }
+.controls button:enabled:hover, .controls button:focus-visible { color: var(--ink); background: var(--acid); }
+.controls button:disabled { color: var(--muted); opacity: .45; cursor: default; }
+.position { min-width: 46px; color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }

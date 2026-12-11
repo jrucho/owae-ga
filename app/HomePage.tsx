@@ -7,6 +7,7 @@ import BeatmakerCues from "./BeatmakerCues";
 import SalthickDirectorCredit from "./SalthickDirectorCredit";
 import SalthickFilm from "./SalthickFilm";
 import VisualReels from "./VisualReels";
+import DualframeGallery from "./DualframeGallery";
 import salthickStyles from "./SalthickFeature.module.css";
 import { beatmakerChromeRepository } from "@/lib/beatmaker-cues";
 import { getLatestBooks, getLatestReleases } from "@/lib/feeds";
@@ -220,6 +221,8 @@ export default async function HomePage({ locale }: { locale: SiteLocale }) {
       </section>
 
       <VisualReels locale={locale} />
+
+      <DualframeGallery locale={locale} />
 
       <section className="current-release" id="music" aria-labelledby="current-title" tabIndex={-1}>
         <div className="section-label">{t("ALBUM / SOFIÁNIMA")}</div>

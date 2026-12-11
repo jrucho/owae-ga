@@ -182,6 +182,23 @@ const copy: Record<string, readonly [string, string, string]> = {
   "Exit full screen": ["Quitter le plein écran", "Saír da pantalla completa", "Salir de pantalla completa"],
   "Full-screen reel viewer": ["Vidéos en plein écran", "Vídeos en pantalla completa", "Vídeos en pantalla completa"],
 
+  "Photographic Studies / 001": ["Études photographiques / 001", "Estudos fotográficos / 001", "Estudios fotográficos / 001"],
+  "A door handle and its shadow on the DUALFRAME cover.": ["Une poignée de porte et son ombre, en couverture de DUALFRAME.", "Unha manilla e a súa sombra na portada de DUALFRAME.", "Un picaporte y su sombra en la portada de DUALFRAME."],
+  "Motion: an open hand seen from shifting angles.": ["Motion\u00a0: une main ouverte sous des angles qui changent.", "Motion: unha man aberta vista desde ángulos que van cambiando.", "Motion: una mano abierta desde distintos ángulos."],
+  "Motion mode in DUALFRAME, aimed at a table.": ["Le mode Motion de DUALFRAME, avec une table dans le cadre.", "Modo Motion de DUALFRAME, coa cámara apuntando a unha mesa.", "Modo Motion de DUALFRAME con una mesa en el encuadre."],
+  "Exposure: two views of a room overlaid.": ["Exposure\u00a0: deux vues d’une pièce se superposent.", "Exposure: dúas vistas superpostas dun cuarto.", "Exposure: dos vistas de una habitación superpuestas."],
+  "Exposure mode in DUALFRAME, blending two views live.": ["Le mode Exposure de DUALFRAME mélange deux vues en direct.", "O modo Exposure de DUALFRAME mestura dúas vistas en directo.", "El modo Exposure de DUALFRAME mezcla dos vistas en directo."],
+  "Capture: a hand holding a small cup.": ["Capture\u00a0: une main tient un petit gobelet.", "Capture: unha man sostén un vaso pequeno.", "Capture: una mano sostiene un vaso pequeño."],
+  "Dual Capture: two views of the same table in the camera preview.": ["Dual Capture\u00a0: deux vues de la même table à l’écran.", "Dual Capture: dúas vistas da mesma mesa na pantalla da cámara.", "Dual Capture: dos vistas de la misma mesa en la pantalla de la cámara."],
+  "A glass on a table in the Motion preview.": ["Un verre sur une table dans l’aperçu du mode Motion.", "Un vaso sobre unha mesa na vista previa de Motion.", "Un vaso sobre una mesa en la vista previa de Motion."],
+  "DUALFRAME logo and Coming soon to TestFlight.": ["Logo de DUALFRAME. Bientôt sur TestFlight.", "Logotipo de DUALFRAME. En breve en TestFlight.", "Logotipo de DUALFRAME. Próximamente en TestFlight."],
+  "Pause motion": ["Mettre l’animation en pause", "Pausar o movemento", "Pausar la animación"],
+  "Enable motion": ["Activer l’animation", "Activar o movemento", "Activar la animación"],
+  "View original post": ["Voir la publication originale", "Ver a publicación orixinal", "Ver la publicación original"],
+  "Previous frame": ["Image précédente", "Imaxe anterior", "Imagen anterior"],
+  "Next frame": ["Image suivante", "Seguinte imaxe", "Siguiente imagen"],
+  "Frame {number} of {total}": ["Image {number} sur {total}", "Imaxe {number} de {total}", "Imagen {number} de {total}"],
+
   // Beatmaker Cues, native downloads and gallery. The original file names never change.
   "DOWNLOADS / STANDALONE & PLUG-INS": ["TÉLÉCHARGEMENTS / APPLICATION ET PLUG-INS", "DESCARGAS / APLICACIÓN E PLUG-INS", "DESCARGAS / APLICACIÓN Y PLUG-INS"],
   "Use Beatmaker Cues on its own or load the plug-in in your DAW. There are also builds for phones and tablets.": [

@@ -24,6 +24,7 @@ const groups: IndexGroup[] = [
     heading: "Images and books",
     links: [
       { id: "visual-reels", label: "Audiovisual Reels" },
+      { id: "dualframe", label: "DUALFRAME" },
       { id: "books", label: "Recent books" },
     ],
   },
